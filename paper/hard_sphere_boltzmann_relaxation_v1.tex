@@ -1,0 +1,1109 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Hard-Sphere Boltzmann Gases Varying in One Direction Relax Exponentially Fast, However Far From Equilibrium They Start},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Linf}{L^\infty_{x,v}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Meq}{\mathcal{M}}
+\newcommand{\eps}{\varepsilon}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Exponential relaxation far from equilibrium]{Hard-Sphere Boltzmann Gases Varying in One Direction Relax Exponentially Fast, However Far From Equilibrium They Start}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q20; Secondary 82C40, 35B40, 76P05}
+\keywords{Boltzmann equation, hard spheres, convergence to equilibrium, large data, entropy dissipation, Boltzmann--Grad limit, Newtonian particle systems}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25767900}{December 29, 2026, 20:40 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/ZFVCH.ZNZDB}{mathpreprints.org/ZFVCH.ZNZDB}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that solutions of the hard-sphere Boltzmann equation on the torus converge exponentially fast to equilibrium, however far from equilibrium they start, if the data are planar, that is, if they depend on one space variable and on all three velocity variables. The data are nonnegative and bounded, with positive mass and with velocity decay of order greater than six. They may be arbitrarily large and discontinuous, and may contain vacuum. The convergence to the Maxwellian holds in the weighted supremum norm of the data, and this norm stays bounded uniformly in time. To our knowledge, for inhomogeneous data convergence with a rate far from equilibrium was known before only for data close to spatially homogeneous states, for data whose deviation from equilibrium is small in some integral sense, or under bounds assumed for all time along the solution. Each planar datum as above also has a neighborhood of nonnegative, fully three-dimensional data whose solutions are global and converge exponentially. If the planar datum has Gaussian velocity decay, we prove a Gaussian bound uniform in time. If its spatial derivative has Gaussian velocity decay as well, the theorem of Deng, Hani and Ma then gives relaxation for a gas of Newtonian hard spheres started from this profile, normalized to unit mass. In the Boltzmann--Grad limit its correlation functions of each fixed order approach the tensor powers of the Maxwellian along times that tend slowly to infinity. The key step is the bound uniform in time. The total entropy dissipation is finite. So if time is divided into windows of a fixed length, collisions nearly balance on all but finitely many of them. There a one-dimensional flux identity and a comparison of gain and loss make the norm contract up to an additive constant.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/ZFVCH.ZNZDB}{mathpreprints.org/ZFVCH.ZNZDB} and \href{https://github.com/david44hello/paper_hard_sphere_boltzmann_relaxation/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 20:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25767900}{doi:10.5281/zenodo.25767900} (latest \href{https://doi.org/10.5281/zenodo.25767899}{25767899}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hard_sphere_boltzmann_relaxation/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_hard_sphere_boltzmann_relaxation/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+We prove that a gas of hard spheres, described by the Boltzmann equation on the torus, relaxes exponentially fast to equilibrium, however far from equilibrium it starts, if its data are planar, that is, if they depend on one space variable and on all three velocity variables. The data are nonnegative and bounded, with positive mass and with velocity decay of order greater than six. They may be arbitrarily large and discontinuous, and may contain vacuum. Our results are the following.
+
+\begin{itemize}
+\item \textbf{Relaxation without smallness or assumed regularity.} For all such data the solution converges exponentially fast to its Maxwellian, in the weighted supremum norm of the data (Theorem~\ref{thm:B}). For inhomogeneous data of arbitrary size, the theorem of Desvillettes and Villani \cite{DV} assumes bounds on smoothness, decay and positivity that hold uniformly in time along the solution. Here the hypotheses concern the initial data only.
+\item \textbf{A bound uniform in time.} The weighted supremum norm stays bounded for all time (Theorem~\ref{thm:A}). Zhu \cite{Zhu} recently proved global existence with a bound that grows exponentially in time. We remove the growth.
+\item \textbf{Three-dimensional data near planar data.} Each such datum has a neighborhood, in the weighted supremum norm, such that all nonnegative three-dimensional data in it have global solutions that converge exponentially (Theorem~\ref{thm:C}). For normalized data near a spatially homogeneous distribution this is due to Gualdani, Mischler and Mouhot \cite[Theorem 5.5]{GMM}, after earlier work of Arkeryd, Esposito and Pulvirenti \cite{AEP}. In \cite{GMM} the data are close in the norm of $L^1_vL^\infty_x$ with a polynomial weight, and the convergence holds in this norm with the quadratic weight. Here the reference state may itself be strongly inhomogeneous.
+\item \textbf{Relaxation from Newtonian dynamics.} Suppose that the planar datum and its spatial derivative have Gaussian velocity decay. Normalize the profile to unit mass, and start a gas of hard spheres from the grand canonical ensemble that belongs to it, possibly far from equilibrium. In the Boltzmann--Grad limit its correlation functions of each fixed order approach the tensor powers of the Maxwellian along times that tend slowly to infinity (Theorem~\ref{thm:D}). This combines the theorem of Deng, Hani and Ma \cite{DHM} with Theorem~\ref{thm:B} and with a Gaussian bound uniform in time (Theorem~\ref{thm:G}), which needs no assumption on the derivative.
+\end{itemize}
+
+\subsection{Background}
+Boltzmann's $H$-theorem suggests that a gas in a box approaches the Maxwellian with the same conserved quantities. For large inhomogeneous data, global renormalized solutions are due to DiPerna and Lions \cite{DL}. Arkeryd \cite{Ark} proved strong $L^1$ convergence to global Maxwellians, for hard and soft forces with angular cutoff.
+According to the survey of Andr\'easson \cite{And}, for periodic data this is convergence along sequences of times, and it was not known whether the limiting Maxwellian depends on the sequence. For the solutions considered here, the uniform bound shows that the limit is the Maxwellian with the conserved quantities of the data.
+
+Exponential convergence is known near equilibrium, in particular in the large spaces of Gualdani, Mischler and Mouhot \cite{GMM}, and for data close to a spatially homogeneous distribution. Duan, Huang, Wang and Yang \cite{DHWY} write the data as $\mu+\sqrt\mu\,g_0$ with the reference Maxwellian $\mu$. They allow $g_0$ of large amplitude in a weighted supremum norm if the sum of a functional of the defect mass, energy and entropy and of the norm of $g_0$ in $L^1_xL^\infty_v$ is small. On the torus they obtain rates if, in addition, the data have the mass, momentum and energy of $\mu$. Without a smallness condition of this kind, the known results with a rate are conditional. For solutions that stay smooth, with bounds uniform in time, Desvillettes and Villani \cite{DV} obtained polynomial rates of every order, and \cite[Theorem 5.7]{GMM} gives an exponential rate if, in addition, enough velocity moments are bounded and the initial density is bounded below by a positive constant. Two recent works do not assume smoothness. He, Jiang, Kim, Lee and Park \cite{HJKLP} prove exponential convergence of mild solutions under criteria on the velocity tail. For instance, \cite[Theorem 1.20]{HJKLP} assumes that $\int\ang v^2\sup_xf(t,x,v)\dd v$ is bounded uniformly in time and that $f$ has a sufficiently high weighted supremum bound on each finite time interval. Lee \cite{Lee} assumes a Gaussian lower bound and a polynomially weighted upper bound along the solution. For hard spheres this gives algebraic rates in relative entropy and in $L^1$ if the weight has order larger than $7$, and exponential rates in a weighted supremum norm if it is large enough. All these conditional results assume some bound along the solution for all time.
+
+Theorem~\ref{thm:A} supplies such a bound for planar data. If $p$ is large enough, exponential convergence therefore also follows from Theorem~\ref{thm:A} and \cite[Corollary 1.17]{HJKLP}, whose proof needs a weight of order larger than $\max\{11,\beta_\infty\}$, with a constant $\beta_\infty$ that depends only on the collision kernel and is given in their Theorem 7.26. We give a direct proof that covers every $p>6$. Its last two steps, stability near the Maxwellian and the recovery of the full weight, are also used in the proof of Theorem~\ref{thm:C}.
+
+In one space dimension, interaction functionals control collisions. The method goes back to Tartar \cite{Tar} and Bony \cite{Bony}, and Cercignani \cite{Cer} used it for the Boltzmann equation. Biryuk, Craig and Panferov \cite{BCP} and Wynter \cite{Wyn} obtained global bounds for large data and collision kernels that exclude hard spheres. Zhu \cite{Zhu} treated hard spheres by combining interaction functionals with entropy dissipation and a pointwise comparison of gain and loss. This paper builds on that work, and our proof starts from its estimates.
+
+\subsection{Idea of the proof}
+Zhu's bound grows because each unit of time may cost a fixed factor. We show that this happens only finitely often.
+The total entropy dissipation over all time is finite. By the Cauchy--Schwarz inequality and Zhu's bound for the total collision rate, the $L^1$ norm of $Q(f,f)$ over a time window is controlled by the square root of the dissipation in that window. Divide time into consecutive windows of a fixed length. On all but finitely many of them, $f$ is almost transported freely in $L^1$.
+
+Two things then follow from the one-dimensional flux identity. First, over every time interval of sufficient length the loss term acts at a definite average rate along almost every characteristic, with one constant for all of them, even if the gas contains vacuum. Second, on a window with little dissipation, the part of the gain that the loss does not absorb is a small multiple of the norm, up to an additive constant. In Zhu's pointwise comparison the loss absorbs the rest of the gain with a factor less than one. The weighted norm therefore contracts, up to that constant, on all but finitely many windows. This step uses no compactness.
+
+With the uniform bound, compactness gives convergence to equilibrium in $L^1$, the flux identity turns this into convergence in the supremum norm with a smaller weight, a comparison of gain and loss at large velocities recovers the full weight, and stability near the Maxwellian gives the exponential rate. The flux estimate at a point has no direct counterpart in three dimensions. There we compare with the planar solution in $L^1$ up to a time at which it is close to equilibrium, and the free flow turns this into a bound that is uniform in space. For the Gaussian bound we construct a barrier with a Gaussian tail and show, by iterating the gain term, that the solution stays below it.
+
+\subsection{Scope}
+The solutions depend on one space variable, apart from the perturbations in Theorem~\ref{thm:C}. The bound in Theorem~\ref{thm:A} is explicit in principle. The time needed to come close to equilibrium is found by compactness. So the constant in front of the exponential in Theorem~\ref{thm:B} and the size of the neighborhood in Theorem~\ref{thm:C} are not explicit, and both depend on the datum. The rate depends only on $p$ and the Maxwellian, but our proof does not give its value. The Knudsen number is fixed, and our constants are not uniform in the fluid limit. In Theorem~\ref{thm:D} the time grows slowly as the diameter of the spheres tends to zero. We make no claim about a fixed number of spheres for large times.
+
+
+\section{Statements}\label{sec:statements}
+
+\subsection{Setting}
+Let $\T=\R/\mathbb{Z}$. We consider nonnegative solutions $f=f(t,x,v)$, $x\in\T$, $v\in\R^3$, of
+\begin{equation}\label{eq:B}
+\partial_t f+v_1\partial_x f=Q(f,f),\qquad f(0,x,v)=f_0(x,v),
+\end{equation}
+with the hard-sphere collision operator
+\begin{equation}\label{eq:Q}
+Q(f,f)=\int_{\R^3\times\Sph}|v-w|\,\bigl(f'f'_*-ff_*\bigr)\dd w\dd\sigma .
+\end{equation}
+Here $\dd\sigma$ is the uniform probability measure on $\Sph$, the outgoing velocities are $v'=\frac{v+w}2+\frac{|v-w|}2\sigma$ and $w'=\frac{v+w}2-\frac{|v-w|}2\sigma$, and $f,f_*,f',f'_*$ are the values of $f(t,x,\cdot)$ at $v,w,v',w'$.
+These are the solutions on $\T^3\times\R^3$ that depend on one space variable.
+We write $\ang v=(1+|v|^2)^{1/2}$ and $\norm{g}_p=\norm{\ang v^p g}_{\Linf}$, also for functions on $\T^3\times\R^3$.
+
+\emph{Standing assumptions.} Throughout, $p>6$, and $f_0\ge0$ is measurable with positive mass $\int f_0\dd x\dd v$ and $\norm{f_0}_p<\infty$. Let $\Meq$ be the Maxwellian with the mass, momentum and energy of $f_0$, and let
+$H_0=\int f_0\log(f_0/\Meq)\dd x\dd v$. This is finite and nonnegative.
+
+\emph{Solutions.} Solutions are nonnegative, bounded in $\norm\cdot_p$ on bounded time intervals, and mild: for almost every $(x,v)$ the function $t\mapsto f(t,x+tv_1,v)$ is locally absolutely continuous and satisfies \eqref{eq:B} for almost every $t$.
+We always use this representative. At each time, bounds on $f(t)$ hold for almost every $(x,v)$, and suprema in $x$, in $v$ or in $(x,v)$ are essential suprema. Statements along characteristics hold for almost every $(x,v)$, with one exceptional set for all times. The same conventions apply on $\T^3\times\R^3$.
+Global existence and uniqueness in this class are due to Zhu \cite{Zhu}, with a bound that grows exponentially in time. Local existence and uniqueness are also proved in Lemma~\ref{lem:Cloc}.
+
+\emph{Mean velocity.} The estimates in \cite{Zhu} are written for a Gaussian centered at the origin. This costs no generality. If $f_0$ has mean velocity $u$, then $\tilde f(t,x,v)=f(t,x+u_1t,v+u)$ is again a solution on $\T$, with mean velocity zero and the same mass and relative entropy. The norms $\norm{\cdot}_p$ of $f$ and $\tilde f$ are comparable, with constants depending only on $p$ and $|u|$. We therefore assume $u=0$ whenever we use \cite{Zhu}.
+
+\subsection{Results}
+
+\begin{theorem}[Uniform bound]\label{thm:A}
+Let $p>6$. There is a constant $C$, depending only on $p$, $H_0$ and the mass, momentum and energy of $f_0$, such that
+\[
+\sup_{t\ge0}\norm{f(t)}_p\le C\bigl(1+\norm{f_0}_p\bigr).
+\]
+\end{theorem}
+
+\begin{theorem}[Exponential relaxation]\label{thm:B}
+Let $p>6$. There are constants $C,\lambda>0$ such that
+\[
+\norm{f(t)-\Meq}_p\le C e^{-\lambda t}\qquad\text{for all }t\ge0 .
+\]
+The rate $\lambda$ depends only on $p$ and $\Meq$. The constant $C$ depends on $f_0$.
+\end{theorem}
+
+\begin{theorem}[Three-dimensional perturbations]\label{thm:C}
+Let $p>6$, and let $f$ be a solution as above, viewed as a function on $[0,\infty)\times\T^3\times\R^3$.
+There is $r>0$, depending on $f$, such that for every measurable $h_0\ge0$ on $\T^3\times\R^3$ with $\norm{h_0-f_0}_p<r$,
+the three-dimensional equation $\partial_th+v\cdot\nabla_xh=Q(h,h)$ has a global solution $h\ge0$ with datum $h_0$. It is unique among nonnegative solutions that are bounded in $\norm\cdot_p$ on bounded time intervals.
+If $\Meq_h$ is the Maxwellian with the mass, momentum and energy of $h_0$, then $\norm{h(t)-\Meq_h}_p\le Ce^{-\lambda t}$ for all $t\ge0$, with constants $C,\lambda>0$. The rate $\lambda$ depends only on $p$ and $\Meq_h$, and $C$ depends on $h_0$.
+\end{theorem}
+
+\begin{theorem}[Gaussian bound]\label{thm:G}
+Suppose in addition that $f_0(x,v)\le K_0e^{-\beta_0|v|^2}$ for almost every $(x,v)$, with some $K_0,\beta_0>0$.
+Then there are $K<\infty$ and $\beta\in(0,\beta_0]$ with
+\[
+f(t,x,v)\le Ke^{-\beta|v|^2}\qquad\text{for all }t\ge0\text{ and almost every }(x,v)\in\T\times\R^3 .
+\]
+\end{theorem}
+
+For the last theorem we recall the ensemble of \cite[Definitions 1.1 and 1.3]{DHM}. Let $\alpha>0$, let $\eps>0$ be the diameter of the spheres, and let $n_0\ge0$ be a function on $\T^3\times\R^3$ with integral one, the profile. The number $N$ of spheres is random. We write $z_j=(x_j,v_j)$ for the position and the velocity of the $j$-th sphere. A configuration $(z_1,\dots,z_N)$ is admissible if the centers $x_j$ have mutual distance at least $\eps$. For a set $A$ of admissible configurations of $N$ spheres, the probability that the initial configuration lies in $A$ is
+\[
+\frac1{Z\,N!}\int_A\prod_{j=1}^N\alpha\eps^{-2}n_0(z_j)\dd z_1\cdots\dd z_N ,
+\]
+with a normalizing constant $Z$. The mean number of spheres $\mathbb E(N)$ satisfies $\mathbb E(N)\,\eps^2\approx\alpha$, up to an error of order $\eps$. This is the Boltzmann--Grad scaling, and $\alpha$ fixes the collision rate in the limit. The spheres move freely between elastic collisions. Let $W_N(t,\cdot)/N!$ be the density of the configurations of $N$ spheres at time $t$. The rescaled $s$-particle correlation functions are
+\[
+f_s(t,z_1,\dots,z_s)=(\alpha^{-1}\eps^2)^s\sum_{n\ge0}\frac1{n!}\int W_{s+n}(t,z_1,\dots,z_{s+n})\dd z_{s+1}\cdots\dd z_{s+n} .
+\]
+We write $g^{\otimes s}(z_1,\dots,z_s)=g(z_1)\cdots g(z_s)$ for the tensor powers of a function $g$.
+
+\begin{theorem}[Relaxation for Newtonian hard spheres]\label{thm:D}
+Fix $\alpha>0$. Let $n_0=n_0(x_1,v)\ge0$ have $\int_{\T^3\times\R^3}n_0=1$ and a weak derivative in $x_1\in\T$ with, for some $\beta_0,K_0>0$,
+\[
+n_0(x_1,v)+|\partial_{x_1}n_0(x_1,v)|\le K_0e^{-\beta_0|v|^2}\qquad\text{for almost every }(x_1,v).
+\]
+Consider hard spheres of diameter $\eps$ on $\T^3$, started from the grand canonical ensemble with profile $n_0$ in the scaling
+$\mathbb{E}(N)\,\eps^{2}\approx\alpha$, as in \textup{\cite[Definitions 1.1 and 1.3]{DHM}}. Let $f_s(t)$ be the rescaled $s$-particle correlation functions, and let $\Meq$ be the Maxwellian with the mass, momentum and energy of $n_0$.
+Let $T(\eps)\to\infty$ with $T(\eps)=o\bigl((\log|\log\eps|)^{1/2}\bigr)$.
+Then there are $C,\lambda,\theta>0$, with $\theta$ absolute and $C,\lambda$ independent of $\eps$, $t$ and $s$, such that for all small $\eps$, all $t\in[0,T(\eps)]$ and all integers $1\le s\le|\log\eps|$,
+\begin{equation}\label{eq:newton}
+\norm{f_s(t)-\Meq^{\otimes s}}_{L^1(\T^{3s}\times\R^{3s})}\le \eps^{\theta}+C\,s\,e^{-\lambda t}.
+\end{equation}
+In particular, for each fixed $s$, $f_s(T(\eps))\to\Meq^{\otimes s}$ in $L^1$ as $\eps\to0$.
+\end{theorem}
+
+Here ``small $\eps$'' means that $\eps$ lies below a threshold that depends on $n_0$, $\alpha$ and the function $T(\cdot)$. The constants $C$ and $\lambda$ depend on $n_0$ and $\alpha$.
+
+The Hamiltonian dynamics is reversible. The limit $\eps\to0$ is taken before, or together with, the slowly growing time.
+Nothing is claimed for fixed $\eps$ as $t\to\infty$.
+
+\section{The uniform bound}\label{sec:A}
+
+In this section we prove Theorem~\ref{thm:A}. Write $Q(f,f)=Q^+(f,f)-f\nu_f$ with
+\[
+Q^+(g,h)(v)=\int_{\R^3\times\Sph}|v-w|\,g(v')h(w')\dd w\dd\sigma,\qquad \nu_f(t,x,v)=\int_{\R^3}|v-w|f(t,x,w)\dd w ,
+\]
+and $m(t)=\norm{f(t)}_p$. Let $m_0$ be the mass of $f_0$. For $g\ge0$ let
+\[
+H(g|\Meq)=\int\Bigl(g\log\frac g\Meq-g+\Meq\Bigr)\dd v\dd x .
+\]
+The integrand is nonnegative. Since $f_0$ and $\Meq$ have the same mass, $H(f_0|\Meq)=H_0$.
+
+\begin{lemma}[Conservation laws and entropy]\label{lem:H}
+The mass, momentum and energy of $f(t)$ do not depend on $t$, and for $0\le a\le t$
+\begin{equation}\label{eq:H}
+H(f(t)|\Meq)+\int_a^t\mathfrak D(s)\dd s\le H(f(a)|\Meq),\qquad
+\mathfrak D=\frac14\int|v-w|\,(ff_*-f'f'_*)\log\frac{ff_*}{f'f'_*}\dd\sigma\dd w\dd v\dd x .
+\end{equation}
+Here $(y-z)\log(y/z)$ is $0$ if $y=z=0$ and $+\infty$ if exactly one of $y,z$ is zero.
+\end{lemma}
+\begin{proof}
+This is classical for smooth positive solutions. We check it for the solutions considered here, which may be discontinuous and may vanish. Fix $t$ and let $C_t$ depend also on $\sup_{[0,t]}m$. On $[0,t]$ we have
+$f\le C_t\ang v^{-p}$ and, by the velocity estimate \eqref{eq:41} below, $Q^+(f,f)+f\nu_f\le C_t\ang v^{1-p}$. Since $p>6$, the function $\ang v^{3-p}$ is integrable. So we may integrate the equation along characteristics against $1$, $v$ and $|v|^2$ and exchange velocities in the
+collision integral. This gives the conservation laws.
+
+For $\epsilon\in(0,1)$ let $f_\epsilon=f+\epsilon\Meq$. Since $Q(\Meq,\Meq)=0$,
+\[
+Q(f,f)=Q(f_\epsilon,f_\epsilon)-\epsilon\mathcal R,\qquad\mathcal R=2Q^+(f,\Meq)-f\nu_\Meq-\Meq\nu_f,\qquad|\mathcal R|\le C_t\ang v^{1-p}.
+\]
+Along almost every characteristic $f_\epsilon$ is absolutely continuous, and $f_\epsilon\ge\epsilon\Meq$. So $f_\epsilon\log(f_\epsilon/\Meq)-f_\epsilon+\Meq$ is absolutely continuous, with derivative $\log(f_\epsilon/\Meq)\,Q(f,f)$. Moreover
+$|\log(f_\epsilon/\Meq)|\le C_t(1+\log\frac1\epsilon+|v|^2)$, and all integrals below converge absolutely because $p>6$. Integrate over $(x,v)$ and over $[a,t]$ and exchange velocities in $Q(f_\epsilon,f_\epsilon)$. With $\mathfrak D_\epsilon$ defined as $\mathfrak D$ for $f_\epsilon$,
+\[
+H(f_\epsilon(t)|\Meq)+\int_a^t\mathfrak D_\epsilon(s)\dd s=H(f_\epsilon(a)|\Meq)-\epsilon\int_a^t\int\mathcal R\log\frac{f_\epsilon}\Meq\dd v\dd x\dd s .
+\]
+The last term is at most $C_t\,\epsilon(1+\log\frac1\epsilon)$. Let $\epsilon\to0$. The entropies converge by dominated convergence, with the majorant $C_t\ang v^{2-p}$. For the dissipation use Fatou's lemma, since $(y-z)\log(y/z)$ is nonnegative and lower semicontinuous on $[0,\infty)^2$.
+\end{proof}
+
+By \eqref{eq:H}, $H(f(a)|\Meq)\le H_0$ for every $a\ge0$, and the total dissipation is at most $H_0$. So every bound in \cite{Zhu} that depends on the datum only through $\Meq$ and an upper bound $H_0$ for the entropy
+holds from any starting time with the same constant. In particular, \cite[Theorem 1.1]{Zhu} gives a finite function $\Lambda\ge1$, depending only on
+$p,H_0,\Meq$, with
+\begin{equation}\label{eq:zhu}
+\sup_{s\in[a,a+T]}m(s)\le\Lambda(T)\,m(a)\qquad\text{for all }a\ge0,\ T>0 .
+\end{equation}
+In this section $C,c>0$ depend only on $p$, $H_0$ and $\Meq$. Any other dependence is shown.
+
+The idea is as follows. Cut the time axis into windows of a fixed length. The total entropy dissipation is finite, so on all but finitely many of
+these windows collisions nearly balance. On those windows the one-dimensional flux identity shows that fast or highly concentrated particles have a small flux along
+almost every characteristic, and the loss term then beats the gain. On the few remaining windows \eqref{eq:zhu} costs a fixed factor.
+
+\subsection{Three tools}
+
+\begin{lemma}[Collisions nearly balance]\label{lem:K}
+For a bounded interval $I\subset[0,\infty)$ with $|I|\ge1$ let
+$K(I)=\int_I\int|v-w|\,|f'f'_*-ff_*|\dd\sigma\dd w\dd v\dd x\dd t$. Then
+\[
+\int_I\int|v-w|\,ff_*\dd w\dd v\dd x\dd t\le C|I|,\qquad K(I)\le C\Bigl(|I|\int_I\mathfrak D(t)\dd t\Bigr)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $g$ be the fixed Gaussian of \cite[Section 2]{Zhu}. By \cite[Lemma 3.2]{Zhu}, started at the left end of $I$, the integral over $I$ of
+$\int|v-w|(f-g)_+(f_*-g_*)_+\dd w\dd v\dd x$ is at most $C|I|$. Since $f\le g+(f-g)_+$ and $\int\ang vf\dd v\dd x\le C$, the other products contribute at
+most $C|I|$. This is the first bound. For $a,b\ge0$ we have $2(a-b)^2\le(a+b)(a-b)\log(a/b)$. The Cauchy--Schwarz inequality and the exchange of incoming
+and outgoing velocities give the second.
+\end{proof}
+
+\begin{lemma}[Flux along a characteristic]\label{lem:flux}
+Let $F=F(t,y,w)\ge0$ be a mild solution of $\partial_tF+w_1\partial_yF=q$ on $[0,\infty)\times\T\times\R^3$, where $q$ is integrable on bounded time intervals and
+$\sup_{t\ge0}\int\ang wF(t,y,w)\dd w\dd y<\infty$. Let $b\in\R$. For almost every $x\in\T$ the flux integrals below are finite, by Fubini's theorem, and the following holds for all intervals
+$I=[t_0,t_1]\subset[0,\infty)$. With $x_t=x+bt$ and
+$\mathcal A=\int_I\int_\T\int_{\R^3}|w_1-b|\,F(t,y,w)\dd w\dd y\dd t$,
+\[
+\Bigl|\int_I\int_{\R^3}|w_1-b|\,F(t,x_t,w)\dd w\dd t-\mathcal A\Bigr|\le\sup_{t\in I}\norm{F(t)}_{L^1_{x,v}}+\frac12\int_I\norm{q(t)}_{L^1_{x,v}}\dd t .
+\]
+\end{lemma}
+\begin{proof}
+This is \cite[(2.5)]{Zhu} integrated in time. We give the argument, to make clear which $x$ are allowed. Let $\psi$ have period one, with
+$\psi(z)=\frac12-z$ on $(0,1)$, and let
+\[
+\Phi_x(t)=\int\psi(y-x-bt)\,\mathrm{sgn}(w_1-b)\,F(t,y,w)\dd w\dd y,\qquad|\Phi_x(t)|\le\tfrac12\norm{F(t)}_{L^1_{x,v}} .
+\]
+For $\chi\in C(\T)$ the function $\psi_\chi(z)=\int_\T\chi(x)\psi(z-x)\dd x$ is $C^1$, with $\psi_\chi'=\chi-\int_\T\chi$. For almost every $(y,w)$ the
+product $\psi_\chi(y+(w_1-b)t)F(t,y+w_1t,w)$ is absolutely continuous in $t$. Differentiate it, multiply by $\mathrm{sgn}(w_1-b)$ and integrate
+over $(y,w)$ and over $I$. By Fubini's theorem, both sides of
+\[
+\int_I\int_{\R^3}|w_1-b|\,F(t,x_t,w)\dd w\dd t-\mathcal A=\Phi_x(t_1)-\Phi_x(t_0)-\int_I\int\psi(y-x_t)\,\mathrm{sgn}(w_1-b)\,q(t,y,w)\dd w\dd y\dd t
+\]
+have the same integral against $\chi(x)$. Since $\chi$ is arbitrary, they agree for almost every $x$, and the inequality follows for this interval. So
+for almost every $x$ it holds for all intervals with rational endpoints. The norm $\norm{F(t)}_{L^1_{x,v}}$ is continuous in $t$, because it changes by at
+most the integral of $\norm q_{L^1_{x,v}}$. Hence both sides are continuous in the endpoints, and the inequality holds for all intervals.
+\end{proof}
+We use this lemma for $F=f\mathbf 1_{\{w\in S\}}$ with a Borel set $S\subset\R^3$ and for $F=(f-G)_+$ with $G=G(v)$. In both cases
+$\int_I\norm{q}_{L^1}\dd t\le K(I)$. We take $b=v_1$, and $S$ may depend measurably on $v$. For each $v$ the lemma holds for almost every $x$, so by Fubini's
+theorem it holds for almost every $(x,v)$.
+
+\begin{lemma}[Loss along characteristics]\label{lem:loss}
+There are $T_0\ge1$ and $c_0>0$, depending only on $H_0$ and $\Meq$, such that for almost every $(x,v)\in\T\times\R^3$ and all $a\ge0$ and $T\ge T_0$,
+\[
+\int_a^{a+T}\nu_f(t,x+tv_1,v)\dd t\ge c_0\ang v\,T .
+\]
+Consequently $\int_a^t\exp\bigl(-\int_s^t\nu_f(\tau,x+\tau v_1,v)\dd\tau\bigr)\dd s\le C$ for almost every $(x,v)$ and all $t\ge a\ge0$.
+\end{lemma}
+\begin{proof}
+By the energy bound there is $R_1$ such that $\{|w|>R_1\}$ carries mass at most $m_0/4$ at every time. The entropy bound gives
+$\int f\log^+f\dd v\dd x\le C$. So there is $\kappa\in(0,1)$ such that $\{|w|\le R_1,\ |w_1-b|<\kappa\}$ carries mass at most $m_0/4$ for every $b\in\R$ and
+every time. Let $F=f\mathbf 1_{\{|w|\le R_1\}}$ and $b=v_1$. Using $|w_1-v_1|\ge\kappa$ on the remaining mass if $|v_1|\le2R_1$, and
+$|w_1-v_1|\ge|v_1|/2$ otherwise, we get $\mathcal A\ge c\ang{v_1}T$. By Lemmas~\ref{lem:K} and~\ref{lem:flux},
+\[
+\int_a^{a+T}\int_{|w|\le R_1}|w_1-v_1|\,f(t,x+tv_1,w)\dd w\dd t\ge c\ang{v_1}T-m_0-C(H_0T)^{1/2}\ge\frac c2\ang{v_1}T\qquad(T\ge T_0).
+\]
+If $|v|\le2R_1$, use $|v-w|\ge|w_1-v_1|$. If $|v|>2R_1$, then for $|w|\le R_1$ we have $|v-w|\ge|v|/2$ and $|w_1-v_1|\le|v_1|+R_1$, so
+$|v-w|\ge\frac{|v|}{2(|v_1|+R_1)}|w_1-v_1|$. Both cases give the first claim. For the second, split the integral at $t-s=T_0$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:loss} is a statement about time averages. No lower bound on the density is used, and the solution may contain vacuum. The error
+term grows only like $T^{1/2}$, because the total dissipation is finite.
+\end{remark}
+
+We also use \cite[Lemma 4.1]{Zhu} and its proof, which gives the following form. There are $\eta\in(0,1/2)$ and $C_p$, depending only on $p>6$, such that for every measurable $F=F(v)\ge0$ with
+$\ang\cdot^pF\in L^\infty$,
+\begin{equation}\label{eq:41}
+\ang v^pQ^+(F,F)(v)\le\norm{\ang\cdot^pF}_{L^\infty}\Bigl[(1-\eta)\,\nu_F(v)+C_p\int_{\ang w\ge\eta\ang v}|w_1-v_1|\,F(w)\dd w\Bigr].
+\end{equation}
+
+\subsection{Contraction when little entropy is dissipated}
+
+\begin{proposition}\label{prop:contr}
+There are $T\ge T_0$, $\delta>0$ and $C_2$, depending only on $p$, $H_0$ and $\Meq$, such that if $I=[t-T,t]\subset[0,\infty)$ and
+$\int_I\mathfrak D\le\delta$, then
+\[
+m(t)\le\Bigl(1-\frac\eta2\Bigr)\sup_{s\in I}m(s)+C_2 .
+\]
+\end{proposition}
+\begin{proof}
+Let $\bar m=\sup_Im$, which is finite by \eqref{eq:zhu}. Fix $(x,v)$ outside a null set, put $x_s=x+sv_1$, and write
+\[
+N(s)=\nu_f(s,x_s,v),\qquad y(s)=\ang v^pf(s,x_s,v),\qquad y'=\ang v^pQ^+(f,f)(s,x_s,v)-Ny .
+\]
+Fix $T\ge T_0$ with $e^{-c_0T}\le1/8$. Then $e^{-\int_IN}\le1/8$ by Lemma~\ref{lem:loss}. The remaining parameters are chosen in the order
+$R_0,\lambda,\theta,\delta$.
+
+\emph{Large velocities, $|v|\ge R_0$.} Let $h(s)$ be the last integral in \eqref{eq:41} for $F=f(s,x_s,\cdot)$. Then \eqref{eq:41} gives
+\[
+y(t)\le\bar m\,e^{-\int_IN}+\bar m(1-\eta)\bigl(1-e^{-\int_IN}\bigr)+C_p\bar m\int_Ih\dd s\le\bar m\Bigl[1-\frac78\eta+C_p\int_Ih\dd s\Bigr].
+\]
+Apply Lemma~\ref{lem:flux}, for this fixed $v$, to $F=f\mathbf 1_{\{\ang w\ge\eta\ang v\}}$. On its support
+$|w_1-v_1|\le(1+\eta^{-1})\ang w$. The energy bound gives $\mathcal A\le C(\eta)T\ang v^{-1}$ and $\norm{F}_{L^1}\le C(\eta)\ang v^{-2}$. Hence
+$\int_Ih\dd s\le C(\eta,T)R_0^{-1}+\frac12K(I)$. Choose $R_0$ large. By Lemma~\ref{lem:K} there is $\delta_1>0$ such that
+$C_p\int_Ih\dd s\le\frac38\eta$ if $\delta\le\delta_1$. So $y(t)\le(1-\frac\eta2)\bar m$.
+
+\emph{Bounded velocities, $|v|\le R_0$.} Let $G=e^\lambda\Meq^{1/2}$ and $F=(f-G)_+$. On $\{f>G\}$ we have
+$\log(f/\Meq)\ge\lambda+\frac12\log(1/\Meq)$. The relative entropy is the integral of the nonnegative density $f\log(f/\Meq)-f+\Meq$. So for
+$\lambda\ge C$ it bounds $\int_{\{f>G\}}(\lambda+|v|^2)f\dd v\dd x$ by $C$, and
+\begin{equation}\label{eq:Fsmall}
+\norm{F(s)}_{L^1_{x,v}}\le C\lambda^{-1},\qquad\int\ang vF(s)\dd v\dd x\le C\lambda^{-1/2}\qquad\text{for all }s\ge0 .
+\end{equation}
+Since $f\le G+F$ and $Q^+(G,F)=Q^+(F,G)$,
+\[
+Q^+(f,f)\le Q^+(G,G)+2Q^+(F,G)+Q^+(F,F).
+\]
+
+(i) $G$ is a multiple of a Maxwellian, so $Q^+(G,G)=G\nu_G\le C(\lambda)$.
+
+(ii) By \cite[(4.1)]{Zhu},
+\begin{equation}\label{eq:carl}
+Q^+(g,h)(v)=\frac1\pi\int_{\Sph}\int_{\Sph\cap\omega^\perp}\int_0^\infty\!\!\int_0^\infty s\,g(v+s\omega)\;r\,h(v+re)\dd r\dd s\dd e\dd\omega ,
+\end{equation}
+where $\dd\omega$ and $\dd e$ are the usual area and length. The integral of $G$ over any plane is at most $C(\lambda)$. Hence $Q^+(F,G)(v)\le C(\lambda)\int F(w)|v-w|^{-1}\dd w$. Where $|w_1-v_1|<\theta$, use
+$F\le\bar m\ang w^{-p}$. This part of the integral is at most $C\theta\bar m$. Where $|w_1-v_1|\ge\theta$, we have
+$|v-w|^{-1}\le\theta^{-2}|w_1-v_1|$, and by Lemma~\ref{lem:flux} the integral of this part over $I$ is at most $C(R_0,T,\theta)$. It is not multiplied
+by $\bar m$. Thus
+\[
+\int_I2\ang v^pQ^+(F,G)(s,x_s,v)\dd s\le C(\lambda,R_0,T)\,\theta\,\bar m+C(\lambda,\theta,R_0,T).
+\]
+
+(iii) Apply \eqref{eq:41} to $F$. Since $\nu_F\le\nu_f$, we get $\ang v^pQ^+(F,F)\le\bar m\bigl[(1-\eta)N+C_p\int|w_1-v_1|F\dd w\bigr]$. By
+Lemma~\ref{lem:flux} and \eqref{eq:Fsmall}, the integral over $I$ of the last flux is at most $C(R_0,T)\lambda^{-1/2}+\frac12K(I)$.
+
+Together,
+\[
+y(t)\le\bar m\Bigl[1-\frac78\eta+C(R_0,T)\lambda^{-1/2}+C(\lambda,R_0,T)\,\theta+\frac{C_p}2K(I)\Bigr]+C(\lambda,\theta,R_0,T).
+\]
+Choose $\lambda$ large, then $\theta$ small, then $\delta\le\delta_1$ small, so that the bracket is at most $1-\frac\eta2$. The additive constant may be
+large, but it does not multiply $\bar m$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+Let $J_k=[kT,(k+1)T]$ and $a_k=\sup_{J_k}m<\infty$. Call $k\ge1$ \emph{good} if $\int_{J_{k-1}\cup J_k}\mathfrak D\le\delta$, and \emph{bad} otherwise. By
+\eqref{eq:H} at most $2H_0/\delta$ indices are bad. Put $\vartheta=1-\frac\eta2$ and $C_\infty=C_2/(1-\vartheta)$.
+
+If $k$ is good, Proposition~\ref{prop:contr} applies at every $t\in J_k$ and gives $a_k\le\vartheta\max\{a_{k-1},a_k\}+C_2$. Therefore
+\begin{equation}\label{eq:good}
+(a_k-C_\infty)_+\le\vartheta\,(a_{k-1}-C_\infty)_+ .
+\end{equation}
+If $k$ is bad, \eqref{eq:zhu} gives $a_k\le\Lambda(T)a_{k-1}$. Also $a_0\le\Lambda(T)m(0)$. By induction
+\[
+\sup_{t\ge0}m(t)=\sup_ka_k\le\Lambda(T)^{1+2H_0/\delta}\max\{m(0),C_\infty\},
+\]
+which proves the theorem. After the last bad index \eqref{eq:good} iterates, so in addition
+\begin{equation}\label{eq:limsup}
+\limsup_{t\to\infty}\norm{f(t)}_p\le C_\infty ,
+\end{equation}
+where $C_\infty$ depends only on $p$, $H_0$ and the conserved quantities, and not on $\norm{f_0}_p$. \qed
+
+\section{The Gaussian bound}\label{sec:G}
+
+In this section we prove Theorem~\ref{thm:G}. A Gaussian bound on $f_0$ gives $\norm{f_0}_{12}<\infty$. By Theorem~\ref{thm:A} with $p=12$ there is a
+constant $C_*$ with
+\begin{equation}\label{eq:poly}
+f(t,x,v)\le\tfrac12C_*\ang v^{-12}\qquad\text{for all }t\ge0\text{ and almost every }(x,v) .
+\end{equation}
+For $R\ge1$ define the barrier $\Psi=\Psi_R$ by $\Psi(v)=C_*\ang v^{-12}$ for $|v|\le R$ and
+\begin{equation}\label{eq:Psi}
+\Psi(v)=C_*\ang R^{-12}\Bigl(\frac{|v|}R\Bigr)^{-3}\exp\Bigl(-6\Bigl(\frac{|v|^2}{R^2}-1\Bigr)\Bigr)\qquad\text{for }|v|>R .
+\end{equation}
+The rate $6/R^2$ is chosen such that at $|v|=R$ the logarithmic slope of the exponential agrees to leading order with that of $\ang v^{-12}$.
+No smoothness of $\Psi$ is needed. The factor $(|v|/R)^{-3}$ serves a separate purpose. For an exact Gaussian,
+collisions between two fast particles produce a gain of relative size $|v|$. The loss rate may vanish for a while if the solution contains
+vacuum, so it cannot be used pointwise against such a term. With the extra factor this gain is bounded, and even decays like $1/|v|$.
+
+\begin{lemma}[The barrier controls the gain]\label{lem:barrier}
+There are $R_2\ge1$ and an absolute constant $C$ such that for $R\ge R_2$, every measurable $h$ with $0\le h\le\Psi$, and every $|v|\ge R$,
+\[
+Q^+(h,h)(v)\le\tfrac12\,\nu_h(v)\,\Psi(v)+C\,C_*R^{-8}\,\Psi(v).
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{eq:carl} write $a=v+s\omega$ and $b=v+re$. The formula is symmetric in $(\omega,s)$ and $(e,r)$, so we may restrict to $|b|\le|a|$ at the cost
+of a factor $2$. This restriction stays in force until the factor $(|v|/|a|)^3e^{6z^2}$ in \eqref{eq:ratio} is bounded in each of the three regions. After that the integral in $s$ may run
+over $(0,\infty)$. Since $e\perp\omega$, we have $|a|^2+|b|^2=|v|^2+|v+s\omega+re|^2$, and therefore $|a|^2\ge|v|^2/2$. With
+$\beta=b\cdot\omega=v\cdot\omega$,
+\begin{equation}\label{eq:a2}
+|a|^2=|v|^2+s^2+2s\beta\ge|v|^2-\beta^2 .
+\end{equation}
+
+\emph{Comparison of $\Psi(a)$ with $\Psi(v)$.} Let $z=(1-|a|^2/R^2)_+$. By \eqref{eq:a2} and $|v|\ge R$ we have $0\le z\le\min\{\frac12,\beta^2/R^2\}$. If
+$|a|<R$, then $\ang a^{-12}\le\ang R^{-12}(R/|a|)^{12}\le\ang R^{-12}e^{6z+6z^2}$, because $-\log(1-z)\le z+z^2$ on $[0,\frac12]$. In all cases
+\begin{equation}\label{eq:ratio}
+\Psi(a)\le\Bigl(\frac{|v|}{|a|}\Bigr)^3e^{6z^2}\exp\Bigl(-\frac{6(s^2+2s\beta)}{R^2}\Bigr)\Psi(v).
+\end{equation}
+Put $J(\kappa)=\int_0^\infty u\,e^{-6u^2+12\kappa u}\dd u$. This is continuous in $\kappa$, and $J(0)=\frac1{12}$.
+
+\emph{Region 1, $|b|\le\kappa R$.} Here $|a|^2\ge(1-\kappa^2)|v|^2$ and $z\le\kappa^2$. By \eqref{eq:ratio} the integral of $s\Psi(a)$ in $s$ is at most
+$(1-\kappa^2)^{-3/2}e^{6\kappa^4}J(\kappa)R^2\Psi(v)$. For fixed $e$ the directions $\omega\perp e$ have total length $2\pi$, and
+$r\dd r\dd e=|v-b|^{-1}\dd b$. So this region contributes at most
+\[
+4(1-\kappa^2)^{-3/2}e^{6\kappa^4}J(\kappa)\,R^2\,\Psi(v)\int_{|b|\le\kappa R}\frac{h(b)}{|v-b|}\dd b .
+\]
+On this set $|v-b|\ge(1-\kappa)|v|$, so the last integral is at most $(1-\kappa)^{-2}|v|^{-2}\nu_h(v)$. Since $R\le|v|$ and $4J(0)=\frac13$, we can fix a small
+absolute $\kappa$ for which the contribution is at most $\frac12\nu_h(v)\Psi(v)$.
+
+\emph{Region 2, $\kappa R\le|b|\le R$.} This includes all remaining cases in which $a$ and $b$ are both below $R$. Here $|v|/|a|\le\sqrt2$, $z\le\frac12$
+and $|\beta|\le R$, so the integral of $s\Psi(a)$ in $s$ is at most $CR^2\Psi(v)$. Also $h(b)\le C_*(\kappa R)^{-12}$ and
+$\int_{|b|\le R}|v-b|^{-1}\dd b\le CR^2$. The contribution is at most $CC_*R^{-8}\Psi(v)$.
+
+\emph{Region 3, $|b|\ge R$.} Then $|a|\ge|b|\ge R$, so $z=0$, and $|v|/|a|\le\sqrt2$ as before. Completing the square in \eqref{eq:ratio}, the integral of $s\Psi(a)$ in $s$ is at most
+$Ce^{6\beta^2/R^2}(R^2+R|\beta|)\Psi(v)$. For fixed $\omega$ the point $b$ runs over the plane $v+\omega^\perp$ with area element $r\dd r\dd e$, and
+$|b|^2=\beta^2+|b_\perp|^2$. Hence
+\[
+e^{6\beta^2/R^2}\int\!\!\int r\,\Psi(b)\,\mathbf 1_{\{|b|\ge R\}}\dd r\dd e\le CC_*R^{-12}\,R^2\max\Bigl\{1,\frac{|\beta|}R\Bigr\}^{-3}.
+\]
+Under the surface measure in $\omega$ the variable $|\beta|=|v\cdot\omega|$ is uniformly distributed on $[0,|v|]$. The contribution is at most
+\[
+CC_*R^{-12}\,\Psi(v)\,\frac R{|v|}\int_0^\infty R^4(1+\zeta)\max\{1,\zeta\}^{-3}\dd\zeta\le CC_*\frac{R^{-7}}{|v|}\Psi(v)\le CC_*R^{-8}\Psi(v).\qedhere
+\]
+\end{proof}
+
+If $0\le h\le\Psi$ holds in Lemma~\ref{lem:barrier} only almost everywhere, then the conclusion holds for almost every $v$ with $|v|\ge R$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}]
+By Lemma~\ref{lem:loss} there is $C_4$, depending only on $H_0$ and $\Meq$, with
+\begin{equation}\label{eq:C4}
+\int_0^t\exp\Bigl(-\int_s^t\nu_f(\tau,x+\tau v_1,v)\dd\tau\Bigr)\dd s\le C_4\qquad\text{for all }t\ge0\text{ and almost every }(x,v) .
+\end{equation}
+Choose $R\ge R_2$ so large that $CC_*R^{-8}C_4\le\frac14$, with $C$ from Lemma~\ref{lem:barrier}, and so large that $f_0\le\frac12\Psi$. The second is possible.
+For $|v|\le R$ it is \eqref{eq:poly}. For $|v|>R$ it follows from $f_0\le K_0e^{-\beta_0|v|^2}$ once $\beta_0R^2$ is large compared with $\log R$.
+
+We do not know beforehand that $f/\Psi$ is bounded. So we freeze the loss rate of $f$ and iterate the gain. Let $g_0=0$ and let $g_{n+1}$ solve
+\[
+(\partial_t+v_1\partial_x)g_{n+1}+\nu_f\,g_{n+1}=Q^+(g_n,g_n),\qquad g_{n+1}(0)=f_0 .
+\]
+
+\emph{Step 1. $0\le g_n\le g_{n+1}\le f$.} This follows by induction, since $Q^+$ is monotone in each argument and
+$(\partial_t+v_1\partial_x)f+\nu_ff=Q^+(f,f)$.
+
+\emph{Step 2. $g_n\le\Psi$ for all $n$.} Suppose this holds for $n$. For $|v|\le R$ we have $g_{n+1}\le f\le\frac12\Psi$ by \eqref{eq:poly}. For $|v|>R$ let
+$y=g_{n+1}/\Psi$ along a characteristic. Lemma~\ref{lem:barrier} with $h=g_n$ and $\nu_{g_n}\le\nu_f$ give $y'\le\nu_f(\frac12-y)+CC_*R^{-8}$. As
+$y(0)\le\frac12$, \eqref{eq:C4} gives $y\le\frac12+\frac14$. So $g_{n+1}\le\Psi$.
+
+\emph{Step 3. The limit is $f$.} Let $g=\lim g_n\le\min\{f,\Psi\}$. By monotone convergence $g$ is a mild solution of
+$(\partial_t+v_1\partial_x)g+\nu_fg=Q^+(g,g)$ with $g(0)=f_0$. Let $d=f-g\ge0$. Since $|v|^2+|w|^2$ is conserved in collisions,
+$\int\ang v^2Q^+(h,h)\dd v=\int\ang v^2h\,\nu_h\dd v$ for $h=f$ and $h=g$. All integrals converge by \eqref{eq:poly}. Therefore
+\[
+\frac{\mathrm d}{\mathrm dt}\int\ang v^2d\dd v\dd x
+=\int\ang v^2\bigl[f\nu_f-g\nu_g-\nu_f(f-g)\bigr]\dd v\dd x
+=\int\ang v^2g\,\nu_d\dd v\dd x .
+\]
+By $|v-w|\le\ang v\ang w$ the right side is at most $\sup_{t,x}\bigl(\int\ang v^3g\dd v\bigr)\int\ang w\,d\dd w\dd x$, and the supremum is finite by
+\eqref{eq:poly}. Gronwall's inequality and $d(0)=0$ give $d=0$.
+
+Hence $f(t)=g(t)\le\Psi$ almost everywhere, for every $t\ge0$. Since $\Psi(v)\le C(R)C_*e^{-6|v|^2/R^2}$ for all $v$, Theorem~\ref{thm:G} holds with $\beta=\min\{6/R^2,\beta_0\}$.
+\end{proof}
+
+\begin{remark}
+The rate $\beta$ is small and depends on $f_0$, but not on time. Theorem~\ref{thm:D} needs only this.
+\end{remark}
+
+\section{Exponential relaxation}\label{sec:B}
+
+We prove Theorem~\ref{thm:B}. The proof has four steps: convergence in $L^1$, convergence in weighted
+supremum norm with a smaller weight, stability near a Maxwellian, and recovery of the full weight. The last two steps are stated on $\T^3$, because
+Section~\ref{sec:C} uses them. We write $\norm{g}_q=\sup\ang v^q|g|$ also on $\T^3\times\R^3$, and
+\[
+Q(g,h)=\tfrac12\bigl(Q^+(g,h)+Q^+(h,g)-g\nu_h-h\nu_g\bigr)
+\]
+for the symmetric bilinear operator. By symmetry in $\sigma$, $Q^+(g,h)=Q^+(h,g)$. Fix $p>6$ and put $W=\sup_{t\ge0}\norm{f(t)}_p$, which is finite by
+Theorem~\ref{thm:A}. In this section $C$ may depend on $W$.
+
+Two bounds are used throughout. For $q>6$,
+\begin{equation}\label{eq:B-quad}
+\ang v^q\bigl(Q^+(|g|,|h|)+|g|\nu_{|h|}+|h|\nu_{|g|}\bigr)\le C_q\ang v\,\norm g_q\norm h_q,
+\end{equation}
+which follows from \eqref{eq:41} for $F=|g|/\norm g_q+|h|/\norm h_q$ and $\nu_F\le C\ang v$. If $0\le h\le P\ang v^{-q}$ almost everywhere, then the integrals of this majorant over all planes are at most $CP$, and \eqref{eq:carl} gives
+\begin{equation}\label{eq:B-kernel}
+Q^+(|g|,h)(v)\le CP\int_{\R^3}\frac{|g(w)|}{|v-w|}\dd w .
+\end{equation}
+
+\subsection{Convergence in $L^1$}
+
+\begin{proposition}\label{prop:L1}
+$\norm{f(t)-\Meq}_{L^1(\T\times\R^3)}\to0$ as $t\to\infty$.
+\end{proposition}
+
+Arkeryd \cite{Ark} proved strong $L^1$ convergence to global Maxwellians for forces with angular cutoff. For mild solutions with bounded moments, He, Jiang, Kim, Lee and Park \cite[Section 4.1]{HJKLP} prove the corresponding steps on $\T^3$: small collision imbalance (Lemma 4.2), rigidity of transported Maxwellians (Lemma 4.3), identification
+of the limit (Proposition 4.4) and strong convergence of the gain (Lemma 4.5). Our Steps 1, 2 and 5 are parallel to theirs. Step 3 reaches the same conclusion as a part of their Proposition 4.4 by another route, and Step 4 is a different proof of the rigidity for planar functions. We give a proof in our setting, where the uniform bound makes it short.
+
+\begin{proof}
+Let $t_n\to\infty$ and $f_n(t)=f(t_n+t)$ for $t\in[0,1]$. It suffices to find a subsequence with $f(t_n)\to\Meq$ in $L^1$.
+
+\emph{Step 1. Compactness of averages.} By Lemma~\ref{lem:K}, $\int_0^1\norm{Q(f_n,f_n)}_{L^1}\dd t\le C\bigl(\int_{t_n}^{t_n+1}\mathfrak D\bigr)^{1/2}\to0$.
+Hence
+\begin{equation}\label{eq:B-free}
+f_n(t,x,v)=f(t_n,x-tv_1,v)+r_n(t,x,v),\qquad \sup_{0\le t\le1}\norm{r_n(t)}_{L^1}\to0 .
+\end{equation}
+Pass to a subsequence with $\ang v^pf_n\rightharpoonup\ang v^pG$ weakly-$*$ in $L^\infty$. Then $G\ge0$, $\norm{G(t)}_p\le W$ for almost every $t$, and $\partial_tG+v_1\partial_xG=0$. By the
+velocity averaging lemma for the free part \cite{GLPS}, $\int f_n\varphi\dd v\to\int G\varphi\dd v$ in $L^1((0,1)\times\T)$ for $\varphi\in C_c(\R^3)$. (Use a cutoff in time. The uniform bound controls the ends of the interval.)
+By the uniform weight this holds for continuous $\varphi$ with $|\varphi|\le C\ang v^{a}$, $a<p-3$. Approximating by sums of products, we get for
+continuous $\Psi$ with $|\Psi(v,w)|\le C\ang v\ang w$
+\[
+\iint f_n(v)f_n(w)\Psi(v,w)\dd v\dd w\to\iint G(v)G(w)\Psi(v,w)\dd v\dd w\quad\text{in }L^1((0,1)\times\T).
+\]
+
+\emph{Step 2. Strong convergence.} The last limit gives strong convergence of $\int Q^+(f_n,f_n)\varphi\dd v$ for $\varphi\in C_c$. For hard spheres in dimension three $Q^+$ gains
+one derivative in $v$: \cite[Theorem 2.1]{BD} with the exponent $\alpha=1$ gives $\norm{\nabla_vQ^+(g,g)}_{L^2}\le C\int(1+|v|)^4|g|^2\dd v$. So for $R>0$ the functions $Q^+(f_n,f_n)(t,x,\cdot)$ stay in one bounded set of $H^1(B_R)$, which is
+relatively compact in $L^1(B_R)$. The bound in $L^2(B_R)$ follows from \eqref{eq:B-quad}. On such a set the identity is a uniform limit of operators of finite rank whose coefficients are integrals against functions $\varphi\in C_c$. These coefficients converge strongly. With the tail bound $Q^+(f_n,f_n)\le C\ang v^{1-p}$ we get $Q^+(f_n,f_n)\to Q^+(G,G)$ in $L^1$. Also $\nu_{f_n}\to\nu_G$ in $L^1((0,1)\times\T)$,
+locally uniformly in $v$. Therefore
+\[
+f_n\nu_{f_n}=Q^+(f_n,f_n)-Q(f_n,f_n)\to Q^+(G,G)\quad\text{in }L^1,\qquad f_n\nu_{f_n}\rightharpoonup G\nu_G ,
+\]
+so $f_n\nu_G\to G\nu_G$ in $L^1_{\mathrm{loc}}$. If $G(t,x,\cdot)\ne0$, then $\nu_G(t,x,v)>0$ for every $v$. We split $\{|v|\le R\}$ into three sets. On $\{\nu_G\ge\kappa\}$ we have $f_n\to G$ in $L^1$. The measure of $\{0<\nu_G<\kappa\}$ tends to $0$ with $\kappa$, and $f_n$, $G$ are bounded. On the set of $(t,x)$ where
+$G(t,x,\cdot)=0$ we have $\int f_n\dd v\to0$ in $L^1$ by Step 1. Letting $\kappa\to0$ and $R\to\infty$ gives $f_n\to G$ in $L^1((0,1)\times\T\times\R^3)$, and almost
+everywhere for a further subsequence.
+
+\emph{Step 3. $G$ is a local Maxwellian.} The function $(a-b)\log(a/b)$, with value $+\infty$ if exactly one argument vanishes and $0$ if both do, is lower
+semicontinuous and nonnegative. The exchange of the directions $\frac{v-w}{|v-w|}$ and $\sigma$, with $v+w$ and $|v-w|$ fixed, preserves null sets of $(v,w,\sigma)$. So the products $f_n'f_{n*}'$ converge almost everywhere as well. By Fatou's lemma the entropy dissipation of $G$ on $(0,1)$ is at most $\liminf\int_{t_n}^{t_n+1}\mathfrak D=0$. So $GG_*=G'G'_*$ almost
+everywhere, and for almost every $(t,x)$ the function $G(t,x,\cdot)$ is a Maxwellian or zero \cite[Chapter 3]{CIP}. The statement there is for positive functions. If $G(t,x,\cdot)\ne0$ vanishes somewhere, convolve it with a Gaussian. The relation $GG_*=G'G'_*$ is preserved, because the product of the two Gaussians depends only on $|v+w|$ and $|v-w|$. So the smooth positive functions are Maxwellians, and so is their limit as the variance of the Gaussian tends to zero.
+
+\emph{Step 4. $G$ is constant in $(t,x)$.} See also \cite{Des}. Let $E=\{(t,x):G(t,x,\cdot)\ne0\}$. By Step 2 the mass of $G(t)$ is $m_0>0$ for
+almost every $t$. Fix such a time $t_0$ at which, in addition, $G(t_0,x,\cdot)$ is a Maxwellian or zero for almost every $x$, and $G(t,x,v)=G(t_0,x-(t-t_0)v_1,v)$ for almost every $(t,x,v)$. For almost every $(t,x)$ with $t\ne t_0$, the set of $v_1$ with $(t_0,x-(t-t_0)v_1)\in E$ has
+positive measure, and there $G(t,x,v)>0$. So $E$ has full measure. Write
+\[
+\log G=a+b\cdot v-c|v|^2
+\]
+with finite measurable functions $a,b,c$ of $(t,x)$, extended periodically to $x\in\R$. For almost every $v$ the right side is a function of $x-tv_1$. Comparing its values at four generic points
+$(v_2,v_3)$, we see that for almost every $\alpha\in\R$ each of
+\[
+c,\quad b_2,\quad b_3,\quad A_\alpha:=a+\alpha b_1-\alpha^2c
+\]
+is a function of $x-\alpha t$ alone. For two such values $\alpha<\beta$ the variables $y=x-\alpha t$ and $z=x-\beta t$ range over the open strip
+$\Sigma=\{0<y-z<\beta-\alpha\}\subset\R^2$. A function of $y$ that equals a function of $z$ almost everywhere in $\Sigma$ is constant, by Fubini's theorem on overlapping rectangles. So $c,b_2,b_3$ are constant, and
+$B_\alpha:=a+\alpha b_1$ is a $1$-periodic function of $x-\alpha t$ for almost every $\alpha$. Take a third value $\gamma=(1-\mu)\alpha+\mu\beta$ with $0<\mu<1$ from the same set of full measure. Then
+\[
+B_\gamma\bigl((1-\mu)y+\mu z\bigr)=(1-\mu)B_\alpha(y)+\mu B_\beta(z)\qquad\text{for almost every }(y,z)\in\Sigma .
+\]
+Replace $(y,z)$ by $(y+\mu k,z-(1-\mu)k)$ with $k$ small. The left side does not change. So $B_\alpha(y+\mu k)-B_\alpha(y)$ equals a function of $z$ in a smaller strip,
+and is a constant $\kappa(k)$. For $s\in\R$ let $u_s=e^{isB_\alpha}$, a function on the circle. Then $u_s(\cdot+\mu k)=e^{is\kappa(k)}u_s$ for all small $k$, so $u_s$ has exactly one nonzero Fourier
+coefficient, with index $n(s)\in\mathbb Z$. Since $u_su_{s'}=u_{s+s'}$, the map $n:\R\to\mathbb Z$ is additive, and hence $n=0$ because $\R$ is divisible. Thus every $u_s$ is constant. Taking $s=1/j$, $j=1,2,\dots$, we see that
+$B_\alpha$ is constant. Two values of $\alpha$ show that $a$ and $b_1$ are constant.
+
+\emph{Step 5. Conclusion.} $G$ is a Maxwellian that does not depend on $(t,x)$. Since $p>5$, the bound $\norm{f_n}_p\le W$ and Step 2 allow us to pass to the limit in
+mass, momentum and energy. So $G=\Meq$. By \eqref{eq:B-free} and because $\Meq$ is invariant under free transport,
+$\norm{f(t_n)-\Meq}_{L^1}\le\norm{f_n(t)-\Meq}_{L^1}+\norm{r_n(t)}_{L^1}$ for every $t\in[0,1]$. Average over $t$.
+\end{proof}
+
+\subsection{Convergence in weighted supremum norm}
+
+\begin{proposition}\label{prop:sup}
+For every $q<p$, $\norm{f(t)-\Meq}_q\to0$ as $t\to\infty$.
+\end{proposition}
+\begin{proof}
+Let $d=f-\Meq$. Then $|d|\le C\ang v^{-p}$, and for $|v|\ge R$ we have $\ang v^q|d|\le CR^{q-p}$. So it is enough to show that
+$\sup_{x,\,|v|\le R}|d(t)|\to0$ for each $R$. From $\partial_td+v_1\partial_xd=Q^+(d,f)+Q^+(\Meq,d)-d\nu_f-\Meq\nu_d$ we get
+\begin{equation}\label{eq:B-d}
+(\partial_t+v_1\partial_x)|d|\le-\nu_f|d|+Q^+(|d|,f+\Meq)+\Meq\nu_{|d|}.
+\end{equation}
+Let $T\ge T_0$ and $I=[t-T,t]$. By Lemma~\ref{lem:loss} and \eqref{eq:B-kernel}, for $|v|\le R$ and $x_s=x-(t-s)v_1$,
+\[
+|d(t,x,v)|\le Ce^{-c_0T}+C(R)\int_I\int_{\R^3}\Bigl(\frac1{|v-w|}+|v-w|\Bigr)|d(s,x_s,w)|\dd w\dd s .
+\]
+Let $\theta\in(0,1)$. Since $|d|\le C\ang w^{-p}$, the part $|w_1-v_1|<\theta$ of the last integral is at most $C(R)T\theta$. On the part
+$|w_1-v_1|\ge\theta$ the kernel is at most $C(R)\theta^{-2}|w_1-v_1|\ang w$. We apply Lemma~\ref{lem:flux} to $F=\ang w|d|$, which satisfies
+$\partial_tF+w_1\partial_xF=\ang w\,\mathrm{sgn}(d)\,Q(f,f)$ because $\Meq$ is stationary. This part is at most
+\[
+C(R,\theta,T)\Bigl(\sup_{s\in I}\int\ang w^2|d(s)|\dd w\dd x+\int_I\int\ang w\,|Q(f,f)|\dd w\dd x\dd s\Bigr).
+\]
+Both terms tend to $0$ as $t\to\infty$ for fixed $R,\theta,T$. Indeed $\norm{d(s)}_{L^1}\to0$ by Proposition~\ref{prop:L1}, and
+$\int_I\norm{Q(f,f)}_{L^1}\dd s\to0$ by Lemma~\ref{lem:K}. The weights are harmless, because $\ang w^2|d|\le C\ang w^{2-p}$ and
+$\ang w|Q(f,f)|\le C\ang w^{2-p}$ have uniformly small tails for $p>5$. Let $t\to\infty$, then $\theta\to0$, then $T\to\infty$.
+\end{proof}
+
+\subsection{Stability near a Maxwellian}
+
+Here $M$ is a Maxwellian on $\R^3$ with positive mass and temperature, and $\nu=\nu_M\ge\nu_0\ang v$ with $\nu_0>0$. Solutions are mild solutions as in Section~\ref{sec:statements}, bounded in the norm $\norm\cdot_q$ of the statement at hand. On $\T^3$ consider
+\begin{equation}\label{eq:B3d}
+\partial_th+v\cdot\nabla_xh=Q(h,h),\qquad h(0)=h_0 .
+\end{equation}
+
+\begin{lemma}[Stability in $L^1$ and uniqueness]\label{lem:L1stab}
+Let $q>6$, and let $h,k\ge0$ be solutions of \eqref{eq:B3d} on $[0,T]$ with $\norm{h(t)}_q,\norm{k(t)}_q\le P$. Then
+\[
+\int\ang v^2|h-k|(t)\dd x\dd v\le e^{C_qPt}\int\ang v^2|h_0-k_0|\dd x\dd v .
+\]
+\end{lemma}
+\begin{proof}
+Let $d=h-k$, $s=h+k\ge0$ and $\psi=\ang v^2$. Since $Q(h,h)-Q(k,k)=Q(d,s)$, multiplying by $\psi\,\mathrm{sgn}(d)$ and exchanging velocities gives
+\[
+\frac{\mathrm d}{\mathrm dt}\int\psi|d|\le\frac12\int|v-w|\,|d|\,s_*\bigl(\psi'+\psi'_*-\psi+\psi_*\bigr)\dd\sigma\dd w\dd v\dd x
+=\int|v-w|\,|d|\,s_*\psi_*\dd w\dd v\dd x .
+\]
+We used that $\psi'+\psi'_*=\psi+\psi_*$. The right side is at most $C\sup_x\int\ang w^3s\dd w\int\psi|d|$, and
+$\int\ang w^{3-q}\dd w<\infty$ because $q>6$. All integrals converge for the same reason.
+\end{proof}
+
+\begin{lemma}\label{lem:gainlarge}
+Let $q>6$. There are $\eta_1\in(0,1/4)$ and $R\ge1$ such that for $g\ge0$ and $|v|\ge R$
+\[
+\ang v^q\bigl(2Q^+(M,g)+M\nu_g\bigr)(v)\le(1-2\eta_1)\,\nu(v)\norm g_q .
+\]
+\end{lemma}
+\begin{proof}
+Let $\norm g_q=1$, let $\rho$ be the mass of $M$ and let $\delta\in(0,1/2)$. Use \eqref{eq:carl} with $M$ in the first place. If $|v+s\omega|\le\delta|v|$, then
+$s\ge(1-\delta)|v|$, and $|v\cdot e|=|(v+s\omega)\cdot e|\le\delta|v|$ gives $\ang{v+re}^2\ge(1-\delta)(\ang v^2+r^2)$. Thus
+\[
+\int_0^\infty r\,g(v+re)\dd r\le\frac{\ang v^{2-q}}{(1-\delta)^{q/2}(q-2)} .
+\]
+Since $\int_{\Sph}\int_0^\infty s\,M(v+s\omega)\mathbf 1_{\{|v+s\omega|\le\delta|v|\}}\dd s\dd\omega\le\rho/((1-\delta)|v|)$ and $|\Sph\cap\omega^\perp|=2\pi$, this
+part of $2\ang v^qQ^+(M,g)$ is at most $\frac{4}{q-2}(1-\delta)^{-q/2-1}\ang v^2\rho/|v|$. The part with $|v+s\omega|>\delta|v|$ and the term $M\nu_g$ are at most
+$C(\delta)e^{-c(\delta)|v|^2}$. Finally $\nu(v)\ge\rho|v|-C$, and $4/(q-2)<1$. Choose $\delta$ small and then $R$ large.
+\end{proof}
+
+Let $Lg=2Q(M,g)=-\nu g+Kg$ with $Kg=2Q^+(M,g)-M\nu_g$. Let $\Pi$ be the projection onto $\mathrm{span}\{M,v_iM,|v|^2M\}$ determined
+by the total mass, momentum and energy on $\T^3\times\R^3$. Let $\norm g_{X}=\sup\ang v^{2}M^{-1/2}|g|$, and let $Y$ be the space $L^2(\T^3\times\R^3;M^{-1}\dd x\dd v)$. Since
+$\int\ang v^{-4}\dd v<\infty$, $\norm g_Y\le C\norm g_X$.
+
+The next lemma collects two classical facts of Grad \cite{Grad}. For part (i) see also \cite[Lemma 7]{Guo}. We include the short proof, which works for every mass.
+
+\begin{lemma}[Grad]\label{lem:grad}
+Let $k(v,w)$ be the kernel of $K$ conjugated with $M^{-1/2}$, that is,
+\[
+M^{-1/2}K(M^{1/2}u)(v)=\int k(v,w)u(w)\dd w .
+\]
+\begin{enumerate}
+\item[(i)] $\sup_v\int\frac{\ang v^2}{\ang w^2}|k(v,w)|\dd w<\infty$. For every $N$ there is a bounded kernel $k_N$ with compact support in $\R^3\times\R^3$ such that
+$\sup_v\int\frac{\ang v^2}{\ang w^2}|k-k_N|(v,w)\dd w\le1/N$.
+\item[(ii)] There is $c>0$ with $-\langle Lg,g\rangle\ge c\int\nu|(1-\mathsf P)g|^2M^{-1}\dd v$, where the scalar product is that of $L^2(M^{-1}\dd v)$ and $\mathsf P$ is the orthogonal projection
+in this space onto $\mathrm{span}\{M,v_iM,|v|^2M\}$, the kernel of $L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A shift and a scaling of $v$ reduce the claims to $M=\rho(2\pi)^{-3/2}e^{-|v|^2/2}$.
+
+(i) The term $-M\nu_g$ gives the kernel $-M^{1/2}(v)|v-w|M^{1/2}(w)$, for which both claims are clear. For $2Q^+(M,g)$ use \eqref{eq:carl} with $w=v+s\omega$ as the argument of $g$. Then
+$s\dd s\dd\omega=|v-w|^{-1}\dd w$, and the other argument runs over the plane through $v$ orthogonal to $\omega$. The integral of $M$ over this plane is
+$\rho(2\pi)^{-1/2}e^{-(v\cdot\omega)^2/2}$. Since $|w|^2=|v|^2+2s\,v\cdot\omega+s^2$,
+\[
+-\tfrac12(v\cdot\omega)^2+\tfrac14|v|^2-\tfrac14|w|^2=-\tfrac18s^2-\tfrac12\bigl(v\cdot\omega+\tfrac s2\bigr)^2 .
+\]
+So this part of the kernel is
+\[
+k_2(v,w)=C_\rho\,\frac1{|v-w|}\exp\Bigl(-\frac{|v-w|^2}8-\frac12\Bigl(v\cdot\omega+\frac s2\Bigr)^2\Bigr),\qquad s=|v-w| .
+\]
+As $\ang v^2\le2\ang w^2\ang{v-w}^2$, the weighted integral of $k_2$ in $w$ is at most
+\[
+C\int_0^\infty s\,\ang s^2e^{-s^2/8}\int_{\Sph}e^{-\frac12(v\cdot\omega+s/2)^2}\dd\omega\dd s\le\frac C{1+|v|},
+\]
+because $v\cdot\omega$ is uniformly distributed on $[-|v|,|v|]$. This is bounded, and it tends to $0$ as $|v|\to\infty$. For $|v|\le V$ the parts with $|v-w|<\kappa$ and with $|w|>V'$ are small,
+uniformly in $v$, for small $\kappa$ and large $V'$. So cutting the kernel to $|v|\le V$, $|w|\le V'$ and $|v-w|\ge\kappa$ gives $k_N$.
+
+(ii) Let $g=Mu$ with $\int\nu|g|^2M^{-1}\dd v<\infty$. The usual symmetrization gives
+\[
+-\langle Lg,g\rangle=\frac14\int|v-w|\,MM_*\,|u'+u'_*-u-u_*|^2\dd\sigma\dd w\dd v .
+\]
+So $L$ is symmetric and $-L\ge0$. Its kernel consists of the functions $Mu$ with a collision invariant $u$, which is $\mathrm{span}\{M,v_iM,|v|^2M\}$ \cite[Chapter 3]{CIP}. In particular $k$ is symmetric. The proof of (i) also works without the weight. By Schur's test, $k$ is then a limit in operator norm on $L^2(\dd v)$ of Hilbert--Schmidt operators. Here $k_N$ need not be symmetric. It is
+enough that $\int|k-k_N|\dd w$ is small, because $\int|k-k_N|\dd v\le\int|k|\dd v$ is bounded. So $K$ is
+compact on $L^2(M^{-1}\dd v)$, and $L=-\nu+K$ is self-adjoint. By Weyl's theorem the spectrum of $-L=\nu-K$ below $\inf\nu>0$ consists of isolated eigenvalues. As $-L\ge0$ with kernel $\mathrm{span}\{M,v_iM,|v|^2M\}$,
+there is $c_1>0$ with $-\langle Lg,g\rangle\ge c_1\norm{(1-\mathsf P)g}^2$. Also $-\langle Lg,g\rangle\ge\int\nu|(1-\mathsf P)g|^2M^{-1}\dd v-\norm K\norm{(1-\mathsf P)g}^2$. A convex combination of the two
+bounds gives (ii).
+\end{proof}
+
+\emph{The linear semigroup.} On $Y$ the operator $-v\cdot\nabla_x-\nu$ generates the contraction semigroup $U(t)g(x,v)=e^{-\nu(v)t}g(x-tv,v)$, and $K$ is bounded by the proof of Lemma~\ref{lem:grad}. So $-v\cdot\nabla_x+L$ generates a strongly continuous semigroup $S(t)$ on $Y$. It commutes with $\Pi$. By Lemma~\ref{lem:grad}(i) $K$ is also bounded on $X$, and Duhamel's
+series gives $\norm{S(t)g}_X\le e^{\norm K_{X\to X}t}\norm g_X$ for $g\in X$. Translations are not strongly continuous in the norm of $X$. Therefore integrals over time are always taken in $Y$ or along characteristics, and are then estimated in the supremum norms.
+
+\begin{lemma}[Linear decay]\label{lem:linear}
+There are $\lambda_0>0$ and $C$, depending only on $M$, such that $\norm{S(t)g_0}_X\le Ce^{-\lambda_0t}\norm{g_0}_X$ for all $t\ge0$ and all $g_0\in X$ with $\Pi g_0=0$.
+\end{lemma}
+This is classical and goes back to Ukai \cite{Ukai}. See also \cite[Lemma 4.2]{DHWY}. We include a proof, which follows Vidav's iteration as in \cite{Guo}, because we need the estimate for every mass on the
+unit torus.
+\begin{proof}
+\emph{Decay in $Y$.} The operator $L$ is self-adjoint and nonpositive in $L^2(M^{-1}\dd v)$, with kernel $\mathrm{span}\{M,v_iM,|v|^2M\}$. We apply $\mathsf P$ for each $x$. For $g(t)=S(t)g_0$,
+\[
+\norm{g(1)}_Y^2+2\int_0^1\langle-Lg,g\rangle_Y\dd t=\norm{g_0}_Y^2 .
+\]
+Here $\langle-Lg,g\rangle_Y$ is the quadratic form of $-L$. The identity holds first for $g_0$ in the domain of the generator, and then for all $g_0\in Y$ by density.
+We claim that $\norm{g(1)}_Y\le\vartheta\norm{g_0}_Y$ for some $\vartheta<1$ and all $g_0\in Y$ with $\Pi g_0=0$. If not, there are solutions $g_n$ with $\norm{g_n(0)}_Y=1$, $\norm{g_n(1)}_Y\to1$ and
+$\int_0^1\int\nu|(1-\mathsf P)g_n|^2M^{-1}\to0$ by Lemma~\ref{lem:grad}(ii). Pass to a weak limit $g$ in $L^2(0,1;Y)$. The source $Lg_n=L(1-\mathsf P)g_n$ tends to zero in the norm of $L^2$ with weight $\nu^{-1}M^{-1}$, so
+$\mathsf Pg_n\to\mathsf Pg$ strongly by velocity averaging \cite{GLPS}, where the bound $\norm{g_n(t)}_Y\le1$ controls the ends of the time interval. Hence $g_n\to g=\mathsf Pg$ strongly. Since $\norm{g_n(t)}_Y$ is nonincreasing in $t$, it tends to $1$ for each $t\in[0,1]$, and $g\ne0$. Moreover
+$g=(a+b\cdot v+c|v|^2)M$ solves $\partial_tg+v\cdot\nabla_xg=0$ and $\Pi g=0$. Comparing powers of $v$,
+\[
+\nabla c=0,\qquad\partial_tc\,\delta_{ij}+\tfrac12(\partial_ib_j+\partial_jb_i)=0,\qquad\partial_tb+\nabla a=0,\qquad\partial_ta=0 .
+\]
+Integrating over $\T^3$ gives $\partial_tc=0$ and $\partial_t\int b=0$. So the symmetric gradient of $b$ vanishes, and $b$ does not depend on $x$ by periodicity. Then $\partial_tb=0$ and $\nabla a=0$. So $g=\Pi g=0$, a contradiction. The claim gives
+$\norm{S(t)g_0}_Y\le Ce^{-\lambda_1t}\norm{g_0}_Y$ for $\Pi g_0=0$, with $\lambda_1>0$.
+
+\emph{From $Y$ to $X$.} Duhamel's formula, used twice, gives for $g(t)=S(t)g_0$
+\[
+g(t)=U(t)g_0+\int_0^tU(t-s)KU(s)g_0\dd s+\int_0^t\!\int_0^sU(t-s)KU(s-s')Kg(s')\dd s'\dd s .
+\]
+In the norm of $X$ the operator $K$ has the kernel $\frac{\ang v^2}{\ang w^2}k(v,w)$. By Lemma~\ref{lem:grad}(i) its absolute integral in $w$ is bounded uniformly in $v$, and replacing $k$ by $k_N$ costs at most $1/N$. Let $0<\lambda_0<\min\{\nu_0,\lambda_1\}$ and $G(t)=\sup_{s\le t}e^{\lambda_0s}\norm{g(s)}_X$. The first two terms are at most
+$Ce^{-\lambda_0t}\norm{g_0}_X$. In the last term we replace both kernels by $k_N$ and remove the times with $s-s'<\kappa$. The error is at most $C(N^{-1}+\kappa)e^{-\lambda_0t}G(t)$, with $C$ independent of $N$ and $\kappa$. In what remains, for bounded $w$, the
+substitution $z=x-(t-s)v-(s-s')w$ has Jacobian $(s-s')^3\ge\kappa^3$, and the Cauchy--Schwarz inequality gives the bound
+\[
+C(N,\kappa)\int_0^t\!\int_0^se^{-\nu_0(t-s')}(1+s-s')^{3}\norm{g(s')}_Y\dd s'\dd s\le C(N,\kappa)e^{-\lambda_0t}\norm{g_0}_Y .
+\]
+Choose $N$ large and $\kappa$ small. Then $G(t)\le C\norm{g_0}_X+\frac12G(t)$, and $G(t)$ is finite for each $t$ by the bound on $S(t)$ in $X$.
+\end{proof}
+
+\begin{proposition}\label{prop:near}
+Let $q>6$. There are $r_0,\lambda>0$ and $C$, depending only on $q$ and $M$, with the following property. Let $h_0\ge0$ be measurable on $\T^3\times\R^3$ with
+$\norm{h_0-M}_q\le r_0$, and let $M_h$ be the Maxwellian with the mass, momentum and energy of $h_0$. Then \eqref{eq:B3d} has a global solution $h\ge0$, unique among nonnegative solutions that are
+bounded in $\norm\cdot_q$ on bounded time intervals, and
+\[
+\norm{h(t)-M_h}_q\le Ce^{-\lambda t}\norm{h_0-M_h}_q .
+\]
+\end{proposition}
+
+For data whose mass, momentum and energy are normalized and equal to those of $M$, stability in such norms is due to Gualdani, Mischler and Mouhot \cite[Theorem 5.3]{GMM}. We include a short proof for all $M$ and for measurable mild solutions, because the
+Newtonian application needs every mass. It uses the same splitting idea and Lemma~\ref{lem:linear}.
+
+\begin{proof}
+\emph{Reformulation.} Let $b=M_h-M$, so $\norm b_q\le C\norm{h_0-M}_q$, and $e=h-M_h$. Then $\Pi e(t)=0$ and
+\[
+\partial_te+v\cdot\nabla_xe=-\nu e+Ke+N(e),\qquad N(e)=2Q(b,e)+Q(e,e).
+\]
+By \eqref{eq:B-quad}, $\ang v^q|N(e)|\le C\nu(\norm b_q+\norm e_q)\norm e_q$. With $R$ from Lemma~\ref{lem:gainlarge}, let $K_s=\mathbf 1_{\{|v|\ge R\}}K$ and
+$K_c=\mathbf 1_{\{|v|<R\}}K$. Then $\ang v^q|K_sg|\le(1-2\eta_1)\nu\norm g_q$ and $\norm{K_cg}_X\le C\norm g_q$.
+
+\emph{Linear problem with a source.} Let $\lambda=\frac12\min\{\eta_1\nu_0,\lambda_0\}$ and $|||g|||=\sup_{t\ge0}e^{\lambda t}\norm{g(t)}_q$. We use the measurable functions $g$ that are continuous in $t$ along almost every characteristic and have $|||g|||<\infty$. If we identify functions that agree at all times for almost every characteristic, they form a complete space. Given $e_0$ and $N$ with
+$\Pi e_0=\Pi N=0$ and $\ang v^q|N(t)|\le\nu\,n\,e^{-\lambda t}$, we solve $\partial_te+v\cdot\nabla_xe=Le+N$ as $e=e_1+e_2$ with
+\begin{align*}
+\partial_te_1+v\cdot\nabla_xe_1&=-\nu e_1+K_se_1+N, & e_1(0)&=e_0,\\
+\partial_te_2+v\cdot\nabla_xe_2&=Le_2+K_ce_1, & e_2(0)&=0 .
+\end{align*}
+Integrating the first equation along characteristics, and using $\int_0^t e^{-(\nu-\lambda)(t-s)}\nu\dd s\le\nu/(\nu-\lambda)\le(1-\eta_1)^{-1}$, we get
+\[
+|||e_1|||\le\norm{e_0}_q+\frac{1-2\eta_1}{1-\eta_1}|||e_1|||+\frac{n}{1-\eta_1},\qquad\text{so}\qquad|||e_1|||\le C(\norm{e_0}_q+n).
+\]
+The same bound gives existence of $e_1$ by a contraction. The function $e_2$ is given by Duhamel's formula in $Y$. Since $K$ is bounded on $Y$, it satisfies
+$e_2(t)=\int_0^tU(t-s)(Ke_2+K_ce_1)(s)\dd s$. By Fubini's theorem the integrand is integrable in time along almost every characteristic. So this formula gives a representative of $e_2$ that is continuous in $t$ along almost every characteristic, as our space requires. Integrating the two equations against $1$, $v$ and $|v|^2$ we get $\frac{\mathrm d}{\mathrm dt}\Pi e_1=-\Pi K_ce_1$ and $\frac{\mathrm d}{\mathrm dt}\Pi e_2=\Pi K_ce_1$, because $\Pi L=0$ and $\Pi N=0$. So $\Pi e_2=-\Pi e_1$, and $\norm{\Pi e_1}_q\le C\norm{e_1}_q$. Since $S$ commutes
+with $\Pi$,
+\[
+(1-\Pi)e_2(t)=\int_0^tS(t-s)(1-\Pi)K_ce_1(s)\dd s ,
+\]
+and Lemma~\ref{lem:linear} with $\lambda<\lambda_0$ gives $|||(1-\Pi)e_2|||\le C|||e_1|||$. The integral is taken in $Y$, because $S(t)$ is not strongly continuous on $X$. Closed balls of $X$ are closed and convex in $Y$, and so the bounds of the integrand in $X$ can be integrated. Altogether $|||e|||\le C(\norm{e_0}_q+n)$.
+
+\emph{Nonlinear problem.} We have $\Pi N(e)=0$, and $N(e)$ satisfies the hypothesis with $n\le C(\norm b_q+|||e|||)|||e|||$. The differences $N(e)-N(\tilde e)$ satisfy it with
+$n\le C(\norm b_q+|||e|||+|||\tilde e|||)|||e-\tilde e|||$. For $r_0$ small the map that sends $e$ to the solution of the linear problem with source $N(e)$ is a
+contraction on $\{|||e|||\le2C\norm{e_0}_q\}$. Its fixed point gives a solution $h=M_h+e$ with the stated decay.
+
+\emph{Sign and uniqueness.} It remains to show that $h\ge0$. Then uniqueness is Lemma~\ref{lem:L1stab}. Put $k_0=M$ and solve
+\[
+\partial_tk_{n+1}+v\cdot\nabla_xk_{n+1}+\nu_{k_n}k_{n+1}=Q^+(k_n,k_n),\qquad k_{n+1}(0)=h_0 .
+\]
+All $k_n$ are nonnegative. The difference $d_n=k_n-M$ satisfies
+\[
+\partial_td_{n+1}+v\cdot\nabla_xd_{n+1}+\nu_{k_n}d_{n+1}=Q^+(d_n,2M+d_n)-M\nu_{d_n}.
+\]
+Suppose $\norm{d_n}_q\le2\epsilon$ on $[0,\tau]$, where $\norm{h_0-M}_q\le\epsilon$. Then $\nu_{k_n}\ge(1-C\epsilon)\nu$. By Lemma~\ref{lem:gainlarge} and \eqref{eq:B-quad}, $\ang v^q$ times the right side is at most
+$(1-2\eta_1+C\epsilon)\nu\,2\epsilon$ for $|v|\ge R$ and at most $C(R)\epsilon$ for $|v|\le R$. Integrate along characteristics. For $\epsilon$ small, $\ang v^q|d_{n+1}|\le\max\{\epsilon,(1-\eta_1)2\epsilon\}$ if $|v|\ge R$, and
+$\ang v^q|d_{n+1}|\le\epsilon+C(R)\tau\epsilon$ if $|v|\le R$. So there are $\epsilon,\tau>0$, depending only on $q$ and $M$, such that $\norm{d_{n+1}}_q\le2\epsilon$ on $[0,\tau]$, and by induction this holds for all $n$.
+The differences $\delta_n=k_{n+1}-k_n$ satisfy the same type of equation. The one for $\delta_{n+1}$ has loss rate $\nu_{k_{n+1}}$ and right side $Q^+(\delta_n,k_{n+1}+k_n)-k_{n+1}\nu_{\delta_n}$, and the same estimate, with $\tau$ also so small that $C(R)\tau\le1-\eta_1$, gives
+$\sup_{[0,\tau]}\norm{\delta_{n+1}}_q\le(1-\eta_1)\sup_{[0,\tau]}\norm{\delta_n}_q$. Hence $k_n$ converges to a nonnegative solution $k$. The same estimate for the difference of
+two solutions with the same initial data that stay within $2\epsilon$ of $M$ in $\norm\cdot_q$ shows that they agree on $[0,\tau]$. For $r_0$ small we have $\norm{h(t)-M}_q\le\norm b_q+\norm{e(t)}_q\le\epsilon$ for all $t\ge0$. So $h=k\ge0$ on $[0,\tau]$. Now $h(\tau)\ge0$ and $\norm{h(\tau)-M}_q\le\epsilon$, and we repeat the argument from time $\tau$, with the same $\epsilon$ and $\tau$.
+\end{proof}
+
+\subsection{Recovery of the full weight}
+
+\begin{lemma}\label{lem:upgrade}
+Let $6<q<p$. Let $h\ge0$ be a solution of \eqref{eq:B3d} on $[0,\infty)$ that is bounded in $\norm\cdot_p$ on bounded time intervals, and let
+$\norm{h(t)-M}_q\to0$. Then $\norm{h(t)-M}_p\to0$.
+\end{lemma}
+\begin{proof}
+Let $d=h-M$ and $\epsilon(a)=\sup_{s\ge a}\norm{d(s)}_q$. As in \eqref{eq:B-d}, and since $h+M\le2M+|d|$,
+\[
+(\partial_t+v\cdot\nabla_x)|d|\le-\nu_h|d|+2Q^+(M,|d|)+M\nu_{|d|}+Q^+(|d|,|d|).
+\]
+Let $a$ be so large that $\epsilon(a)$ is small, and consider times $s\ge a$. Since $q>4$, we have $\nu_{|d|}\le C\epsilon(a)\ang v$ and $\nu_h\ge(1-C\epsilon(a))\nu$. By \eqref{eq:41}, with $|w_1-v_1|$ replaced by $|w-v|$,
+$\ang v^pQ^+(|d|,|d|)\le C\epsilon(a)\nu\norm d_p$. Lemma~\ref{lem:gainlarge} with weight $p$ now gives, for $|v|\ge R$ and $y=\ang v^p|d|$ along a characteristic,
+\[
+y'\le-(1-C\epsilon(a))\nu y+(1-2\eta_1+C\epsilon(a))\nu\norm d_p .
+\]
+For $|v|\le R$ we have $y\le C(R)\epsilon(a)$. Integrating from time $a$,
+\[
+\norm{d(t)}_p\le e^{-\nu_0(t-a)/2}\norm{d(a)}_p+(1-\eta_1)\sup_{a\le s\le t}\norm{d(s)}_p+C\epsilon(a).
+\]
+So $\norm d_p$ is bounded on $[a,\infty)$. Taking the upper limit as $t\to\infty$, and then $a\to\infty$ with $t-a\to\infty$, we get
+$\limsup\norm d_p\le(1-\eta_1)\limsup\norm d_p$. Hence the upper limit is $0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+Let $q=\frac{6+p}2$. By Proposition~\ref{prop:sup} and Lemma~\ref{lem:upgrade}, applied to $f$ as a function on $\T^3\times\R^3$, $\norm{f(t)-\Meq}_p\to0$. Choose $t_1$ with
+$\norm{f(t_1)-\Meq}_p\le r_0$, where $r_0$ belongs to the weight $p$ and $M=\Meq$. Proposition~\ref{prop:near}, started at time $t_1$, and uniqueness give
+\[
+\norm{f(t)-\Meq}_p\le Ce^{-\lambda(t-t_1)}\qquad(t\ge t_1).
+\]
+On $[0,t_1]$ use Theorem~\ref{thm:A}. This proves the theorem. \qed
+
+\begin{remark}
+The rate $\lambda$ depends only on $p$ and $\Meq$. The time $t_1$ comes from the compactness argument in Proposition~\ref{prop:L1}, so the constant in front of
+the exponential is not explicit. The bound in Theorem~\ref{thm:A} does not use compactness.
+\end{remark}
+
+\section{Three-dimensional perturbations}\label{sec:C}
+
+We prove Theorem~\ref{thm:C}, with convergence in $\norm\cdot_p$ itself. Let $p>6$, let $f$ be the planar solution, viewed as a function on
+$[0,\infty)\times\T^3\times\R^3$, and let $W=\sup_{t\ge0}\norm{f(t)}_p$. Let $h_0\ge0$ with $\norm{h_0-f_0}_p<r\le1$.
+
+The flux identity of Section~\ref{sec:A} has no direct counterpart in three space dimensions. Instead we use that the two solutions are close in $L^1$ on bounded time intervals, and that the free
+flow turns this into a bound that is uniform in $x$. We do not compare the solutions directly in $\norm\cdot_p$. Where both are close to vacuum, the
+loss term does not control their difference in that norm.
+
+\subsection{Local solutions and growth}
+
+By rotation, \eqref{eq:41} holds with $|w_1-v_1|$ replaced by $|(w-v)\cdot e|$ for any unit vector $e$, and so also with $|w-v|$. For $\ang w\ge\eta\ang v$ we have
+$|w-v|\le(1+\eta^{-1})\ang w$. Put
+\[
+\mathfrak n[g]=\sup_{x}\int_{\R^3}\ang w\,|g(x,w)|\dd w .
+\]
+After enlarging $C_p$ we have, for every $g\ge0$ with $\norm g_p<\infty$,
+\begin{equation}\label{eq:C41}
+\ang v^pQ^+(g,g)\le\norm g_p\bigl[(1-\eta)\nu_g+C_p\,\mathfrak n[g]\bigr],\qquad \mathfrak n[g]\le C\norm g_p .
+\end{equation}
+
+\begin{lemma}\label{lem:Cloc}
+For every $P\ge1$ there is $\tau=\tau(p,P)>0$ such that for every measurable $h_0\ge0$ with $\norm{h_0}_p\le P$, equation \eqref{eq:B3d} has a solution
+$h\ge0$ on $[0,\tau]$ with $\norm{h(t)}_p\le2P/\eta$. It is unique among nonnegative solutions that are bounded in $\norm\cdot_p$. Every nonnegative solution on
+$[0,t_1]$ that is bounded in $\norm\cdot_p$ satisfies
+\begin{equation}\label{eq:Cgrow}
+\norm{h(t)}_p\le\eta^{-1}\norm{h_0}_p\exp\Bigl(\eta^{-1}C_p\int_0^t\mathfrak n[h(s)]\dd s\Bigr),\qquad0\le t\le t_1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Growth.} Let $\bar m(t)=\sup_{s\le t}\norm{h(s)}_p$ and let $y=\ang v^ph$ along a characteristic. For $s\le t$, \eqref{eq:C41} gives
+\[
+y'(s)\le\bigl[(1-\eta)\bar m(t)-y(s)\bigr]\nu_h+C_p\bar m(s)\,\mathfrak n[h(s)] .
+\]
+Hence $y(t)\le\norm{h_0}_p+(1-\eta)\bar m(t)+C_p\int_0^t\bar m(s)\mathfrak n[h(s)]\dd s$. Take suprema, absorb $(1-\eta)\bar m(t)$ and use Gronwall's inequality.
+
+\emph{Approximate solutions.} For $\epsilon\in(0,1)$ let $k=k^\epsilon$ solve
+\begin{equation}\label{eq:delay}
+\partial_tk+v\cdot\nabla_xk+\nu_{k_\epsilon}k=Q^+(k_\epsilon,k_\epsilon),\quad k(0)=h_0,\qquad
+k_\epsilon(t,x,v)=\begin{cases}k(t-\epsilon,x-\epsilon v,v)&(t\ge\epsilon),\\ h_0(x-tv,v)&(t<\epsilon).\end{cases}
+\end{equation}
+On each interval $[j\epsilon,(j+1)\epsilon]$ the function $k_\epsilon$ is known from earlier times, so \eqref{eq:delay} is an explicit linear equation along
+characteristics, and $k\ge0$. Let $B=2P/\eta$ and suppose $\norm{k_\epsilon}_p\le B$ on this interval. As above,
+\[
+\norm{k(t)}_p\le P+(1-\eta)B+C\tau B^2\le B\qquad(t\le\tau),
+\]
+if $\tau$ is so small that $C\tau B^2\le P$. By induction on $j$ the bound $B$ holds on $[0,\tau]$ for every $\epsilon$.
+
+\emph{Convergence.} By \eqref{eq:B-quad} the function $\partial_tk+v\cdot\nabla_xk$ is at most $CB^2\ang v^{1-p}$ in absolute value. So
+\begin{equation}\label{eq:delayerr}
+|k-k_\epsilon|\le CB^2\min\{\epsilon\ang v,1\}\ang v^{-p}.
+\end{equation}
+Write \eqref{eq:delay} as $\partial_tk+v\cdot\nabla_xk=Q(k,k)+E_\epsilon$. The error satisfies
+\[
+\int_{\T^3\times\R^3}\ang v^2|E_\epsilon|\dd v\dd x\le CB\sup_{t,x}\int\ang v^3|k-k_\epsilon|\dd v=o(1)\qquad(\epsilon\to0),
+\]
+by \eqref{eq:delayerr} and $p>6$. The proof of Lemma~\ref{lem:L1stab}, applied to $k^\epsilon$ and $k^{\epsilon'}$ with the two errors as sources, shows that $k^\epsilon$ is a Cauchy family in
+$L^\infty([0,\tau];L^1(\ang v^2\dd x\dd v))$. The limit $h$ is nonnegative and satisfies $\norm{h}_p\le B$. Since
+\[
+\int|Q(k,k)-Q(h,h)|\dd x\dd v\le CB\int\ang v|k-h|\dd x\dd v ,
+\]
+we can pass to the limit in the mild form of the equation, and $h$ solves \eqref{eq:B3d}. Uniqueness is Lemma~\ref{lem:L1stab}.
+\end{proof}
+
+\subsection{Closeness on bounded time intervals}
+
+\begin{lemma}\label{lem:Cclose}
+Let $P\ge W+1$ and $t_2>0$. There is a function $\omega$ with $\omega(r)\to0$ as $r\to0$, depending only on $p,P,t_2$, such that the following holds. Let $0<T\le t_2$. If $h\ge0$ is a
+solution of \eqref{eq:B3d} on $[0,T]$ with $\norm{h(t)}_p\le P$ and $\norm{h_0-f_0}_p<r$, then for all $t\in[0,T]$
+\[
+\mathfrak n[h(t)-f(t)]\le\omega(r),\qquad \sup_{x,v}|h(t)-f(t)|\le\omega(r).
+\]
+\end{lemma}
+\begin{proof}
+Let $d=h-f$. By Lemma~\ref{lem:L1stab},
+\begin{equation}\label{eq:CX}
+\sup_{t\le T}\int\ang v^2|d(t)|\dd x\dd v\le C(P,t_2)\,r .
+\end{equation}
+Since $Q(h,h)-Q(f,f)=Q^+(d,h+f)-\nu_hd-f\nu_d$, we have
+\[
+(\partial_t+v\cdot\nabla_x)|d|\le\mathcal R:=Q^+(|d|,h+f)+f\nu_{|d|} .
+\]
+Let $\Theta(t,x)=\int\ang w|d(t,x,w)|\dd w$. There are two bounds for $\mathcal R$. First, $\mathcal R\le C(P)\ang v^{1-p}$ by \eqref{eq:B-quad}. Second, for every
+$\delta\in(0,1)$, \eqref{eq:B-kernel} and a splitting at $|v-w|=\delta$ give
+\begin{equation}\label{eq:CR}
+\mathcal R(t,x,v)\le C(P)\bigl(\delta^{-1}\Theta(t,x)+\delta^2\bigr).
+\end{equation}
+Integrate along characteristics, multiply by $\ang v$ and integrate in $v$:
+\[
+\Theta(t,x)\le Cr+\int_0^t\int_{\R^3}\ang v\,\mathcal R(s,x-(t-s)v,v)\dd v\dd s .
+\]
+Let $\kappa\in(0,1)$ and $A\ge1$. By the first bound and $p>5$, the part with $t-s<\kappa$ is at most $C(P)\kappa$, and the part with $|v|>A$ is at most
+$C(P)t_2A^{5-p}$. For $t-s\ge\kappa$ and $|v|\le A$ substitute $z=x-(t-s)v$. The ball $\{|z-x|\le A(t-s)\}$ is covered by at most $C(1+A(t-s))^3$ unit cubes, so
+\[
+\int_{|v|\le A}\Theta(s,x-(t-s)v)\dd v\le C\,\frac{(1+A(t-s))^3}{(t-s)^3}\int_{\T^3}\Theta(s,z)\dd z\le C(\kappa^{-1}+A)^3\,C(P,t_2)\,r ,
+\]
+where we used \eqref{eq:CX}. With \eqref{eq:CR} this part is at most $C(P,t_2,A,\kappa)\delta^{-1}r+C(P,t_2)A^4\delta^2$. Choose $A$ large, $\kappa$ small, then $\delta$
+small, then $r$ small. This proves the first claim. For the second, integrate $\mathcal R$ along characteristics and use \eqref{eq:CR} with $\Theta\le\omega(r)$. For given
+$r$ take $\delta=\min\{(\omega(r)+r)^{1/2},\tfrac12\}$, and rename $\omega$. All bounds depend on $t_2$ and not on $T$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+
+Let $q=\frac{6+p}2$. Let $r_0$ be the radius in Proposition~\ref{prop:near} for the weight $q$ and $M=\Meq$. By Theorem~\ref{thm:B} there is $t_1$ with
+$\norm{f(t_1)-\Meq}_q\le r_0/2$.
+
+\emph{The solution exists up to $t_1$.} Let $C_W=\sup_t\mathfrak n[f(t)]\le CW$ and
+\[
+B_1=\eta^{-1}(W+1)\exp\bigl(\eta^{-1}C_p(C_W+1)(t_1+1)\bigr).
+\]
+Let $\tau\le1$ be the time in Lemma~\ref{lem:Cloc} for $P=B_1$, and apply Lemma~\ref{lem:Cclose} with $P=2B_1/\eta+W+1$ and $t_2=t_1+1$. Take $r$ so small that $\omega(r)\le1$. Suppose
+that the solution exists on $[0,t]$ with $t\le t_1$ and $\norm{h}_p\le B_1$ there. This holds for $t=0$. Lemma~\ref{lem:Cloc} extends it to
+$[0,t+\tau]$ with $\norm h_p\le2B_1/\eta$. By Lemma~\ref{lem:Cclose} with $T=t+\tau\le t_2$, $\mathfrak n[h]\le C_W+1$ on $[0,t+\tau]$, and \eqref{eq:Cgrow} gives $\norm h_p\le B_1$ there. After
+finitely many steps the solution exists on $[0,t_1]$ with $\norm h_p\le B_1$.
+
+\emph{It is close to $\Meq$ at time $t_1$.} For $R\ge1$ Lemma~\ref{lem:Cclose} gives
+\[
+\norm{h(t_1)-f(t_1)}_q\le C R^q\omega(r)+(B_1+W)R^{q-p}.
+\]
+Choose $R$ large and then $r$ small, so that the right side is at most $r_0/2$. Then $\norm{h(t_1)-\Meq}_q\le r_0$.
+
+\emph{Global existence and decay.} As in Lemma~\ref{lem:H}, the mass, momentum and energy of $h$ are conserved, because $p>6$. By
+Proposition~\ref{prop:near}, started at $t_1$, the solution is global and
+$\norm{h(t)-M_h}_q\le Ce^{-\lambda(t-t_1)}$, where $M_h$ is the Maxwellian with the mass, momentum and energy of $h_0$. In particular $\mathfrak n[h]$ is bounded, since $q>4$.
+By Lemma~\ref{lem:L1stab} with the weight $q$, it agrees with the solution from Lemma~\ref{lem:Cloc} as long as the latter exists. So \eqref{eq:Cgrow} and Lemma~\ref{lem:Cloc} show that $h$ stays bounded in $\norm\cdot_p$ on bounded time intervals. By Lemma~\ref{lem:upgrade} with $M=M_h$,
+$\norm{h(t)-M_h}_p\to0$. Proposition~\ref{prop:near} with the weight $p$ and $M=M_h$, started at a late time, gives exponential convergence in $\norm\cdot_p$. Uniqueness among
+nonnegative solutions that are bounded in $\norm\cdot_p$ on bounded time intervals is Lemma~\ref{lem:L1stab}. \qed
+
+\begin{remark}
+The radius $r$ depends on $f$ through $W$, through the stability radius $r_0$ of $\Meq$, and through the time $t_1$, at which $f$ is close to equilibrium. Since $t_1$ is not explicit, neither is $r$.
+\end{remark}
+
+\section{Newtonian hard spheres}\label{sec:D}
+
+In this section we prove Theorem~\ref{thm:D}.
+
+\subsection{Normalization}
+The equation in \cite[(1.15)]{DHM} reads
+\begin{equation}\label{eq:DHMeq}
+(\partial_t+v\cdot\nabla_x)n=\alpha\int_{\R^3}\int_{\Sph}\bigl((v-w)\cdot\omega\bigr)_+\,(n'n'_*-nn_*)\dd\omega\dd w ,
+\end{equation}
+where $\dd\omega$ is the surface measure, $v'=v-((v-w)\cdot\omega)\omega$ and $w'=w+((v-w)\cdot\omega)\omega$.
+For $u=v-w\neq0$ the map $\omega\mapsto\sigma=u/|u|-2\bigl((u/|u|)\cdot\omega\bigr)\omega$ sends the half sphere $\{u\cdot\omega>0\}$ to $\Sph$.
+It carries the measure $(u\cdot\omega)_+\dd\omega$ to $\pi|u|$ times the uniform probability measure.
+Indeed, if $\vartheta$ is the angle between $u$ and $\omega$, then the angle between $u$ and $\sigma$ is $\pi-2\vartheta$, and
+\[
+|u|\cos\vartheta\sin\vartheta\dd\vartheta=\tfrac{|u|}{2}\sin(2\vartheta)\dd\vartheta=\tfrac{|u|}{4}\sin(\pi-2\vartheta)\,|\mathrm{d}(\pi-2\vartheta)| ,
+\]
+so the density with respect to surface measure is $|u|/4$, whose total mass is $\pi|u|$.
+Also $v'=\tfrac{v+w}{2}+\tfrac{|v-w|}{2}\sigma$. Hence \eqref{eq:DHMeq} is
+\[
+(\partial_t+v\cdot\nabla_x)n=\pi\alpha\,Q(n,n)
+\]
+with $Q$ as in \eqref{eq:Q}. If $n$ depends on one space variable, then $f=\pi\alpha\,n$ solves \eqref{eq:B}.
+Theorems~\ref{thm:B} and~\ref{thm:G} therefore apply to $n$, with constants that also depend on $\alpha$.
+
+\subsection{The Boltzmann solution}
+The Gaussian bound on $n_0$ gives $\norm{n_0}_p<\infty$ for every $p$. Let $n$ be the planar solution with datum $n_0$, that is, $n=f/(\pi\alpha)$ where $f$ solves \eqref{eq:B} with datum $\pi\alpha n_0$. It also solves the three-dimensional equation \eqref{eq:DHMeq}. By Theorem~\ref{thm:G} there are $K$ and $\beta\in(0,\beta_0]$, independent of $t$, with
+\begin{equation}\label{eq:Gn}
+n(t,x,v)\le Ke^{-\beta|v|^2}\qquad(t\ge0).
+\end{equation}
+By Theorem~\ref{thm:B} with $p=7$,
+\begin{equation}\label{eq:L1n}
+\norm{n(t)-\Meq}_{L^1(\T^3\times\R^3)}\le \Bigl(\int_{\R^3}\ang v^{-7}\dd v\Bigr)\norm{n(t)-\Meq}_7\le C_1e^{-\lambda t}.
+\end{equation}
+
+\subsection{Smooth data}
+Theorem 1 of \cite{DHM} assumes a solution with the bounds below. Its proof uses \cite{DHM1}, where $n$ and $\nabla_xn$ are assumed to be continuous and the equation is assumed to hold along every characteristic. The condition of summability in space in \cite{DHM1} is replaced by supremum bounds on the torus in \cite{DHM}. We show that this is true if $n_0$ and $\partial_{x_1}n_0$ are continuous. For the data of Theorem~\ref{thm:D} we then argue by approximation.
+
+\begin{lemma}\label{lem:smooth}
+Let $n_0$ be as in Theorem~\ref{thm:D}, and let $n_0$ and $\partial_{x_1}n_0$ be continuous. Then $n$ has a representative for which $n\ge0$ and $\partial_{x_1}n$ are continuous on $[0,\infty)\times\T\times\R^3$. For every $(x_1,v)$ the function $t\mapsto n(t,x_1+tv_1,v)$ is continuously differentiable, and its derivative is the collision term of \eqref{eq:DHMeq}.
+\end{lemma}
+\begin{proof}
+Let $f=\pi\alpha n$, and write $Q(g,k)$ for the symmetric bilinear form that belongs to $Q$. By \eqref{eq:Gn}, $f\le K_1e^{-\beta|v|^2}$ with $K_1=\pi\alpha K$. If $|g|\le ae^{-b|v|^2}$ and $|k|\le a'e^{-b|v|^2}$ with $b\in[\beta/4,\beta]$, then conservation of energy gives
+\begin{equation}\label{eq:Qgauss}
+|Q(g,k)|\le C\,a\,a'\ang v\,e^{-b|v|^2},\qquad C=C(\beta).
+\end{equation}
+
+\emph{Continuity of $f$.} Let $\tau\in(0,1]$ and $b(t)=\beta-\beta t/(2\tau)$ for $0\le t\le\tau$. On the set of functions $g$ on $[0,\tau]\times\T\times\R^3$ with $|g(t)|\le2K_1e^{-b(t)|v|^2}$ consider
+\[
+\Phi(g)(t,x,v)=f_0(x-tv_1,v)+\int_0^tQ(g,g)(s,x-(t-s)v_1,v)\dd s .
+\]
+Since $b(s)=b(t)+\frac\beta{2\tau}(t-s)$, \eqref{eq:Qgauss} bounds the integral by
+\[
+CK_1^2e^{-b(t)|v|^2}\int_0^t\ang v\,e^{-\beta|v|^2(t-s)/(2\tau)}\dd s\le C'K_1^2\,\tau^{1/2}\,e^{-b(t)|v|^2} .
+\]
+(For $|v|\le\tau^{-1/2}$ use the length $\tau$ of the interval, otherwise the exponential.) The difference of two images is estimated in the same way. So for a small $\tau$, which depends only on $K_1$ and $\beta$, $\Phi$ is a contraction of this set, with respect to the norm $\sup e^{b(t)|v|^2}|g|$. The function $f$ is a fixed point in the class of measurable functions, and there the fixed point is unique up to null sets. If $g$ is continuous, then $Q(g,g)$ is continuous by
+dominated convergence, and so is $\Phi(g)$. Hence the fixed point is continuous, and it is a representative of $f$. In particular $f(\tau)\le K_1e^{-\beta|v|^2}$ everywhere, and we can repeat the argument on $[\tau,2\tau]$ and so on. The integrand in the fixed point equation is continuous along each characteristic. This proves the last claim.
+
+\emph{Continuity of the derivative.} Fix $T>0$. Let now $b(t)=\beta-\beta t/(2T)$ on $[0,T]$, and for $\Lambda>0$ let $|||g|||=\sup_{t\le T}e^{-\Lambda t}\sup_{x,v}e^{b(t)|v|^2}|g(t,x,v)|$. By \eqref{eq:Qgauss}, as before,
+\begin{equation}\label{eq:Lamgain}
+\Bigl|\Bigl|\Bigl|\int_0^tQ(g,k)(s,x-(t-s)v_1,v)\dd s\Bigr|\Bigr|\Bigr|\le Ca'\sup_v\frac{\ang v}{\Lambda+\frac\beta{2T}|v|^2}\;|||g|||\qquad\text{if }|k|\le a'e^{-\beta|v|^2}.
+\end{equation}
+The supremum tends to $0$ as $\Lambda\to\infty$. So for large $\Lambda$ there is exactly one $h$ with $|||h|||<\infty$ and
+\[
+h(t,x,v)=\partial_{x_1}f_0(x-tv_1,v)+2\int_0^tQ(h,f)(s,x-(t-s)v_1,v)\dd s ,
+\]
+and $h$ is continuous. For $\varrho\ne0$ let $f^\varrho(t,x,v)=f(t,x+\varrho,v)$ and $D_\varrho=(f^\varrho-f)/\varrho$. Then
+\[
+D_\varrho(t,x,v)=D_\varrho(0,x-tv_1,v)+\int_0^tQ(D_\varrho,f^\varrho+f)(s,x-(t-s)v_1,v)\dd s .
+\]
+By \eqref{eq:Lamgain}, $|||D_\varrho|||$ is bounded independently of $\varrho$, since $|D_\varrho(0)|\le\pi\alpha K_0e^{-\beta|v|^2}$. The difference $e=D_\varrho-h$ satisfies
+\[
+e(t,x,v)=e(0,x-tv_1,v)+\int_0^t\bigl(2Q(e,f)+Q(D_\varrho,f^\varrho-f)\bigr)(s,x-(t-s)v_1,v)\dd s .
+\]
+Use this in the weaker norm with $b(t)/2$ in place of $b(t)$, where \eqref{eq:Lamgain} holds in the same form for large $\Lambda$. In the corresponding weights $e(0)$ and $f^\varrho-f$ tend to $0$ uniformly as $\varrho\to0$, because $\partial_{x_1}f_0$ and $f$ are continuous and both functions are at most $Ce^{-\beta|v|^2}$. In the product $Q(D_\varrho,f^\varrho-f)$ both factors are bounded in the weaker weight $e^{b(t)|v|^2/2}$, and the second one tends to $0$ there. So $D_\varrho\to h$ uniformly, and $h=\partial_{x_1}f$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:D}}
+\emph{Step 1. Smooth approximation.} For $\kappa\in(0,1]$ let $\tilde n_0^\kappa$ be a mollification of $n_0$ in $(x_1,v)$ with a nonnegative radial kernel of integral one at scale $\kappa$. It has the mass and the momentum of $n_0$. Its energy is larger by $O(\kappa^2)$. A dilation of $v$ about the mean velocity, with a factor $1+O(\kappa^2)$ and with the density adjusted, restores the energy. The
+resulting functions $n_0^\kappa$ are smooth and have the same Maxwellian $\Meq$ as $n_0$. With constants $K_0',\beta_0'>0$ that do not depend on $\kappa$,
+\[
+n_0^\kappa+|\partial_{x_1}n_0^\kappa|\le K_0'e^{-\beta_0'|v|^2},\qquad\int\ang v^2|n_0^\kappa-n_0|\dd x\dd v\to0\quad(\kappa\to0).
+\]
+So their relative entropies are bounded as well. The constants in Theorem~\ref{thm:G} depend on the datum only through $\Meq$, the constants in its Gaussian bound and an upper bound for the relative entropy, by Theorem~\ref{thm:A} and the proof in Section~\ref{sec:G}. So \eqref{eq:Gn} holds for the solutions $n^\kappa$ with data
+$n_0^\kappa$ and for $n$ with the same $K$ and $\beta\le\beta_0'$.
+
+\emph{Step 2. The particle system for smooth data.} Apply \cite[Theorem 1]{DHM} to $n^\kappa$ with $d=3$, with their exponent equal to $\beta/2$, with $A=\max(K,K_0')$ and with $t_{\mathrm{fin}}=T(\eps)$. Its hypotheses hold.
+\begin{itemize}
+\item The mass of $n_0^\kappa$ is one. By Lemma~\ref{lem:smooth}, $n^\kappa$ and $\nabla_xn^\kappa$ are continuous and the equation holds along every characteristic.
+\item $e^{\beta|v|^2}n^\kappa(t)\le K\le A$ on $[0,T(\eps)]$ by \eqref{eq:Gn}, and $e^{\beta|v|^2}|\nabla_xn_0^\kappa|\le K_0'\le A$, since $\beta\le\beta_0'$.
+\item $\max(1,\alpha)\max(1,A)\max(1,T(\eps))=o\bigl((\log|\log\eps|)^{1/2}\bigr)$, since $\alpha$ and $A$ do not depend on $\eps$. This is where the bound uniform in time is used.
+\end{itemize}
+The smallness of $\eps$ in \cite[Theorem 1]{DHM} depends only on $\beta$ and on the constant in the last condition. So there are an absolute $\theta_0>0$ and an $\eps_0>0$ that does not depend on $\kappa$ such that, for all $\eps\le\eps_0$, all $t\in[0,T(\eps)]$ and all integers $1\le s\le|\log\eps|$, the correlation functions $f_s^\kappa$ of the particle system with profile $n_0^\kappa$ satisfy
+\begin{equation}\label{eq:DHMkappa}
+\Bigl\|f_s^\kappa(t)-n^\kappa(t)^{\otimes s}\mathbf 1_{\mathcal D_s}\Bigr\|_{L^1}\le\eps^{\theta_0}.
+\end{equation}
+Here $|\cdot|_{\T}$ is the distance to $0$ on $\T^3$, and $\mathcal D_s$ is the set of configurations with $|x_i-x_j|_{\T}\ge\eps$ for all $i\ne j$.
+
+\emph{Step 3. The limit $\kappa\to0$ for fixed $\eps$.} The number of spheres of diameter $\eps$ on $\T^3$ is at most $C\eps^{-3}$. So the grand canonical density in \cite[Definition 1.3]{DHM} consists of finitely many functions. The one for $N$ spheres is $(\alpha\eps^{-2})^N$ times a product of $N$ values of the profile, restricted to the admissible configurations and divided by a normalizing constant that is at least one. The factors $(\alpha\eps^{-2})^N$ are fixed here, because $\eps$ is fixed. As
+$n_0^\kappa\to n_0$ in $L^1$, these functions converge in $L^1$. The flow of the particle system preserves Lebesgue measure. So the densities at time $t$ converge in $L^1$, and so do their marginals. Hence $f_s^\kappa(t)\to f_s(t)$ in $L^1$. By Lemma~\ref{lem:L1stab}, $n^\kappa(t)\to n(t)$ in $L^1$. So \eqref{eq:DHMkappa} gives
+\begin{equation}\label{eq:DHMconc}
+\Bigl\|f_s(t)-n(t)^{\otimes s}\mathbf 1_{\mathcal D_s}\Bigr\|_{L^1}\le\eps^{\theta_0}
+\end{equation}
+for all $\eps\le\eps_0$, all $t\in[0,T(\eps)]$ and all integers $1\le s\le|\log\eps|$.
+
+\emph{Step 4. Removing the indicator.} By \eqref{eq:Gn} the spatial density $\int n(t,x,v)\dd v$ is at most $C_2$. Its integral over $\T^3$ is one. For each pair $i<j$ this gives
+\[
+\int_{|x_i-x_j|_{\T}<\eps}n(t)^{\otimes s}\le C_2\,\tfrac{4\pi}{3}\eps^3 .
+\]
+Summing over pairs, $\norm{n(t)^{\otimes s}\mathbf 1_{\mathcal D_s^c}}_{L^1}\le C_3s^2\eps^3\le C_3|\log\eps|^2\eps^3$.
+
+\emph{Step 5. Replacing $n(t)$ by $\Meq$.} Both have integral one, so a telescoping sum and \eqref{eq:L1n} give
+\[
+\norm{n(t)^{\otimes s}-\Meq^{\otimes s}}_{L^1}\le s\,\norm{n(t)-\Meq}_{L^1}\le C_1\,s\,e^{-\lambda t}.
+\]
+Adding the three bounds gives \eqref{eq:newton} for small $\eps$, with any fixed $\theta<\min(\theta_0,3)$. The last statement follows by taking $t=T(\eps)\to\infty$ with $s$ fixed. \qed
+
+\begin{remark}
+With a bound on $e^{\beta|v|^2}n(t)$ that grows like $e^{Ct}$, for a fixed $\beta>0$, the same theorem of \cite{DHM} would allow only times of order $\log\log|\log\eps|$. The rate in \eqref{eq:newton} comes from Theorem~\ref{thm:B}. For the data considered here an exponential rate also follows from Theorem~\ref{thm:G} and \cite[Corollary 1.17]{HJKLP}, after a Galilean shift and a scaling of $v$, $t$ and $n$ to their normalization. The mass then becomes a constant factor in the collision kernel, which their assumptions allow.
+\end{remark}
+
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{And} H. Andr\'easson, \emph{The Einstein--Vlasov system/kinetic theory}, Living Rev. Relativ. \textbf{8} (2005), 2.
+\bibitem{Ark} L. Arkeryd, \emph{On the strong $L^1$ trend to equilibrium for the Boltzmann equation}, Stud. Appl. Math. \textbf{87} (1992), 283--288.
+\bibitem{AEP} L. Arkeryd, R. Esposito and M. Pulvirenti, \emph{The Boltzmann equation for weakly inhomogeneous data}, Comm. Math. Phys. \textbf{111} (1987), 393--407.
+\bibitem{BCP} A. Biryuk, W. Craig and V. Panferov, \emph{Strong solutions of the Boltzmann equation in one spatial dimension}, C. R. Math. Acad. Sci. Paris \textbf{342} (2006), no. 11, 843--848.
+\bibitem{Bony} J.-M. Bony, \emph{Solutions globales born\'ees pour les mod\`eles discrets de l'\'equation de Boltzmann en dimension 1 d'espace}, Journ\'ees \'Equations aux d\'eriv\'ees partielles (1987), Exp. XVI.
+\bibitem{BD} F. Bouchut and L. Desvillettes, \emph{A proof of the smoothing properties of the positive part of Boltzmann's kernel}, Rev. Mat. Iberoamericana \textbf{14} (1998), 47--61.
+\bibitem{Cer} C. Cercignani, \emph{A remarkable estimate for the solutions of the Boltzmann equation}, Appl. Math. Lett. \textbf{5} (1992), no. 5, 59--62.
+\bibitem{CIP} C. Cercignani, R. Illner and M. Pulvirenti, \emph{The mathematical theory of dilute gases}, Applied Mathematical Sciences 106, Springer, 1994.
+\bibitem{DHM1} Y. Deng, Z. Hani and X. Ma, \emph{Long time derivation of the Boltzmann equation from hard sphere dynamics}, arXiv:2408.07818v4, 2026.
+\bibitem{DHM} Y. Deng, Z. Hani and X. Ma, \emph{Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory}, arXiv:2503.01800, 2025.
+\bibitem{Des} L. Desvillettes, \emph{Convergence to equilibrium in large time for Boltzmann and B.G.K. equations}, Arch. Rational Mech. Anal. \textbf{110} (1990), 73--91.
+\bibitem{DV} L. Desvillettes and C. Villani, \emph{On the trend to global equilibrium for spatially inhomogeneous kinetic systems: the Boltzmann equation}, Invent. Math. \textbf{159} (2005), 245--316.
+\bibitem{DL} R. J. DiPerna and P.-L. Lions, \emph{On the Cauchy problem for Boltzmann equations: global existence and weak stability}, Ann. of Math. (2) \textbf{130} (1989), 321--366.
+\bibitem{DHWY} R. Duan, F. Huang, Y. Wang and T. Yang, \emph{Global well-posedness of the Boltzmann equation with large amplitude initial data}, Arch. Ration. Mech. Anal. \textbf{225} (2017), 375--424, arXiv:1603.06037.
+\bibitem{GLPS} F. Golse, P.-L. Lions, B. Perthame and R. Sentis, \emph{Regularity of the moments of the solution of a transport equation}, J. Funct. Anal. \textbf{76} (1988), 110--125.
+\bibitem{Grad} H. Grad, \emph{Asymptotic theory of the Boltzmann equation. II}, in: Rarefied Gas Dynamics, Vol. I, Academic Press, 1963, 26--59.
+\bibitem{GMM} M. P. Gualdani, S. Mischler and C. Mouhot, \emph{Factorization of non-symmetric operators and exponential $H$-theorem}, M\'em. Soc. Math. Fr. (N.S.) \textbf{153} (2017), 1--137. Theorem numbers refer to arXiv:1006.5523v3.
+\bibitem{Guo} Y. Guo, \emph{Decay and continuity of the Boltzmann equation in bounded domains}, Arch. Ration. Mech. Anal. \textbf{197} (2010), 713--809. Lemma numbers refer to arXiv:0801.1121v2.
+\bibitem{HJKLP} L. He, J.-C. Jiang, J.-I. Kim, D. Lee and S. Park, \emph{A kinetic concentration criterion for large-data Boltzmann dynamics}, arXiv:2610.12093v3, 2026.
+\bibitem{Lee} D. Lee, \emph{Constructive trend to equilibrium for low-regularity Boltzmann and BGK equations}, arXiv:2611.23902, 2026.
+\bibitem{Tar} L. Tartar, \emph{Existence globale pour un syst\`eme hyperbolique semi-lin\'eaire de la th\'eorie cin\'etique des gaz}, S\'eminaire Goulaouic--Schwartz (1975--1976), Exp. I.
+\bibitem{Ukai} S. Ukai, \emph{On the existence of global solutions of mixed problem for non-linear Boltzmann equation}, Proc. Japan Acad. \textbf{50} (1974), 179--184.
+\bibitem{Wyn} D. Wynter, \emph{Global well-posedness and large data estimates for the 1D Boltzmann equation}, arXiv:2305.07626, 2023.
+\bibitem{Zhu} Y. Zhu, \emph{Unconditional pointwise bounds for the hard-sphere Boltzmann equation in space dimension one}, arXiv:2612.02164, 2026.
+\end{thebibliography}
+
+\end{document}
