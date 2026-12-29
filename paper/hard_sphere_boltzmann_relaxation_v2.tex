@@ -40,7 +40,7 @@
 \title[Exponential relaxation far from equilibrium]{Hard-Sphere Boltzmann Gases Varying in One Direction Relax Exponentially Fast, However Far From Equilibrium They Start}
 \author{Dave Goel}
 \subjclass[2020]{Primary 35Q20; Secondary 82C40, 35B40, 76P05}
-\keywords{Boltzmann equation, hard spheres, convergence to equilibrium, large data, entropy dissipation, Boltzmann--Grad limit, Newtonian particle systems}
+\keywords{Boltzmann equation, hard spheres, convergence to equilibrium, large data, weak stability, thin domains, entropy dissipation, Boltzmann--Grad limit, Newtonian particle systems}
 
 \begin{document}
 
@@ -53,24 +53,27 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove that solutions of the hard-sphere Boltzmann equation on the torus converge exponentially fast to equilibrium, however far from equilibrium they start, if the data are planar, that is, if they depend on one space variable and on all three velocity variables. The data are nonnegative and bounded, with positive mass and with velocity decay of order greater than six. They may be arbitrarily large and discontinuous, and may contain vacuum. The convergence to the Maxwellian holds in the weighted supremum norm of the data, and this norm stays bounded uniformly in time. To our knowledge, for inhomogeneous data convergence with a rate far from equilibrium was known before only for data close to spatially homogeneous states, for data whose deviation from equilibrium is small in some integral sense, or under bounds assumed for all time along the solution. Each planar datum as above also has a neighborhood of nonnegative, fully three-dimensional data whose solutions are global and converge exponentially. If the planar datum has Gaussian velocity decay, we prove a Gaussian bound uniform in time. If its spatial derivative has Gaussian velocity decay as well, the theorem of Deng, Hani and Ma then gives relaxation for a gas of Newtonian hard spheres started from this profile, normalized to unit mass. In the Boltzmann--Grad limit its correlation functions of each fixed order approach the tensor powers of the Maxwellian along times that tend slowly to infinity. The key step is the bound uniform in time. The total entropy dissipation is finite. So if time is divided into windows of a fixed length, collisions nearly balance on all but finitely many of them. There a one-dimensional flux identity and a comparison of gain and loss make the norm contract up to an additive constant.\footnotemark[2]
+We prove that solutions of the hard-sphere Boltzmann equation on the torus converge exponentially fast to equilibrium, however far from equilibrium they start, if the data are planar, that is, if they depend on one space variable and on all three velocity variables. The same holds for arbitrary three-dimensional data, without any symmetry or smoothness, in periodic tubes whose cross-section is thin, depending only on the order of velocity decay, the size and the mean density of the data. In both cases the data are nonnegative and bounded, with positive mass and with velocity decay of order greater than six. They may be arbitrarily large and discontinuous, and may contain vacuum. The convergence to the Maxwellian holds in the weighted supremum norm of the data, and this norm stays bounded uniformly in time. To our knowledge, for inhomogeneous data convergence with a rate far from equilibrium was known before only for data close to spatially homogeneous states, for data whose deviation from equilibrium is small in some integral sense, or under bounds assumed for all time along the solution. The result on tubes follows from a general principle: global existence together with convergence to equilibrium is stable under weak perturbations. If the solution with datum $f_0$ on $\mathbb T^3$ has both properties, then so does, for any given number $M$, the solution of every datum of norm at most $M$ for which finitely many suitable averages are close to those of $f_0$. The perturbation can be much larger than $f_0$ if it oscillates. The principle also covers all data on $\mathbb T^3$ whose norm is small, depending only on the order of decay and on the ratio of norm and mass, however far from equilibrium they are. If a datum $f_0$ as in the principle has Gaussian velocity decay, we prove a Gaussian bound uniform in time. If its space gradient has Gaussian velocity decay as well, the theorem of Deng, Hani and Ma then gives relaxation for a gas of Newtonian hard spheres started from this profile, normalized to unit mass, at the corresponding collision rate, and for planar data at every collision rate. In the Boltzmann--Grad limit its correlation functions of each fixed order approach the tensor powers of the Maxwellian along times that tend slowly to infinity. The key step for planar data is the bound uniform in time. The total entropy dissipation is finite. So if time is divided into windows of a fixed length, collisions nearly balance on all but finitely many of them. There a one-dimensional flux identity and a comparison of gain and loss make the norm contract up to an additive constant. A weak perturbation is carried by a damped free flow. It need not be small in the supremum norm, but its velocity averages are small in $L^2$ on bounded time intervals.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/ZFVCH.ZNZDB}{mathpreprints.org/ZFVCH.ZNZDB} and \href{https://github.com/david44hello/paper_hard_sphere_boltzmann_relaxation/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-29, 20:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25767900}{doi:10.5281/zenodo.25767900} (latest \href{https://doi.org/10.5281/zenodo.25767899}{25767899}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hard_sphere_boltzmann_relaxation/tree/v1}{GitHub v1}
+\item \textbf{2026-12-29, 22:45 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25771235}{doi:10.5281/zenodo.25771235} \textperiodcentered{} \href{https://github.com/david44hello/paper_hard_sphere_boltzmann_relaxation/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_hard_sphere_boltzmann_relaxation/tree/main/lean}}
 \setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
-We prove that a gas of hard spheres, described by the Boltzmann equation on the torus, relaxes exponentially fast to equilibrium, however far from equilibrium it starts, if its data are planar, that is, if they depend on one space variable and on all three velocity variables. The data are nonnegative and bounded, with positive mass and with velocity decay of order greater than six. They may be arbitrarily large and discontinuous, and may contain vacuum. Our results are the following.
+We prove that a gas of hard spheres, described by the Boltzmann equation on the torus, relaxes exponentially fast to equilibrium, however far from equilibrium it starts, if its data are planar, that is, if they depend on one space variable and on all three velocity variables. The data are nonnegative and bounded, with positive mass and with velocity decay of order greater than six. They may be arbitrarily large and discontinuous, and may contain vacuum. We also show that such relaxation is stable under weak perturbations, and we use this for arbitrary three-dimensional data in thin tubes and for three-dimensional data of small amplitude. Our results are the following.
 
 \begin{itemize}
 \item \textbf{Relaxation without smallness or assumed regularity.} For all such data the solution converges exponentially fast to its Maxwellian, in the weighted supremum norm of the data (Theorem~\ref{thm:B}). For inhomogeneous data of arbitrary size, the theorem of Desvillettes and Villani \cite{DV} assumes bounds on smoothness, decay and positivity that hold uniformly in time along the solution. Here the hypotheses concern the initial data only.
 \item \textbf{A bound uniform in time.} The weighted supremum norm stays bounded for all time (Theorem~\ref{thm:A}). Zhu \cite{Zhu} recently proved global existence with a bound that grows exponentially in time. We remove the growth.
 \item \textbf{Three-dimensional data near planar data.} Each such datum has a neighborhood, in the weighted supremum norm, such that all nonnegative three-dimensional data in it have global solutions that converge exponentially (Theorem~\ref{thm:C}). For normalized data near a spatially homogeneous distribution this is due to Gualdani, Mischler and Mouhot \cite[Theorem 5.5]{GMM}, after earlier work of Arkeryd, Esposito and Pulvirenti \cite{AEP}. In \cite{GMM} the data are close in the norm of $L^1_vL^\infty_x$ with a polynomial weight, and the convergence holds in this norm with the quadratic weight. Here the reference state may itself be strongly inhomogeneous.
-\item \textbf{Relaxation from Newtonian dynamics.} Suppose that the planar datum and its spatial derivative have Gaussian velocity decay. Normalize the profile to unit mass, and start a gas of hard spheres from the grand canonical ensemble that belongs to it, possibly far from equilibrium. In the Boltzmann--Grad limit its correlation functions of each fixed order approach the tensor powers of the Maxwellian along times that tend slowly to infinity (Theorem~\ref{thm:D}). This combines the theorem of Deng, Hani and Ma \cite{DHM} with Theorem~\ref{thm:B} and with a Gaussian bound uniform in time (Theorem~\ref{thm:G}), which needs no assumption on the derivative.
+\item \textbf{Weak perturbations.} A weak topology is enough. Let the solution with datum $f_0$ on $\T^3$ be global and converge to its Maxwellian, and let $M$ be any positive number. Then every datum of norm at most $M$, for which finitely many suitable averages are close to those of $f_0$, has a global solution that converges exponentially (Theorem~\ref{w:thm:weak}). The perturbation can be much larger than $f_0$ if it oscillates.
+\item \textbf{Thin tubes and small amplitude.} In a periodic tube with a thin cross-section every three-dimensional datum relaxes exponentially fast, whatever its size, and no symmetry, smoothness or closeness to a known solution is assumed. How thin the cross-section has to be depends only on $p$, the size and the mean density of the data (Theorem~\ref{w:thm:tube}). On the torus $\T^3$ the same holds if the norm of the datum is small, depending only on $p$ and on the ratio of norm and mass, however far from equilibrium the datum is (Theorem~\ref{w:thm:small}). For planar data the constants in the exponential estimate depend only on $p$, on a bound for the norm and on a lower bound for the mass (Corollary~\ref{w:cor:planar}).
+\item \textbf{Relaxation from Newtonian dynamics.} Suppose that the planar datum and its spatial derivative have Gaussian velocity decay. Normalize the profile to unit mass, and start a gas of hard spheres from the grand canonical ensemble that belongs to it, possibly far from equilibrium. In the Boltzmann--Grad limit its correlation functions of each fixed order approach the tensor powers of the Maxwellian along times that tend slowly to infinity (Theorem~\ref{thm:D}). This combines the theorem of Deng, Hani and Ma \cite{DHM} with Theorem~\ref{thm:B} and with a Gaussian bound uniform in time (Theorem~\ref{thm:G}), which needs no assumption on the derivative. The same holds for a three-dimensional profile $n_0$, if $n_0$ and its space gradient have Gaussian velocity decay and if the solution of the Boltzmann equation with datum $\pi\alpha n_0$ is global and converges to its Maxwellian, where $\alpha$ fixes the collision rate of the gas (Theorem~\ref{w:thm:newton}). By the results on weak perturbations there are such profiles far from planar ones.
 \end{itemize}
 
 \subsection{Background}
@@ -80,6 +83,8 @@ According to the survey of Andr\'easson \cite{And}, for periodic data this is co
 Exponential convergence is known near equilibrium, in particular in the large spaces of Gualdani, Mischler and Mouhot \cite{GMM}, and for data close to a spatially homogeneous distribution. Duan, Huang, Wang and Yang \cite{DHWY} write the data as $\mu+\sqrt\mu\,g_0$ with the reference Maxwellian $\mu$. They allow $g_0$ of large amplitude in a weighted supremum norm if the sum of a functional of the defect mass, energy and entropy and of the norm of $g_0$ in $L^1_xL^\infty_v$ is small. On the torus they obtain rates if, in addition, the data have the mass, momentum and energy of $\mu$. Without a smallness condition of this kind, the known results with a rate are conditional. For solutions that stay smooth, with bounds uniform in time, Desvillettes and Villani \cite{DV} obtained polynomial rates of every order, and \cite[Theorem 5.7]{GMM} gives an exponential rate if, in addition, enough velocity moments are bounded and the initial density is bounded below by a positive constant. Two recent works do not assume smoothness. He, Jiang, Kim, Lee and Park \cite{HJKLP} prove exponential convergence of mild solutions under criteria on the velocity tail. For instance, \cite[Theorem 1.20]{HJKLP} assumes that $\int\ang v^2\sup_xf(t,x,v)\dd v$ is bounded uniformly in time and that $f$ has a sufficiently high weighted supremum bound on each finite time interval. Lee \cite{Lee} assumes a Gaussian lower bound and a polynomially weighted upper bound along the solution. For hard spheres this gives algebraic rates in relative entropy and in $L^1$ if the weight has order larger than $7$, and exponential rates in a weighted supremum norm if it is large enough. All these conditional results assume some bound along the solution for all time.
 
 Theorem~\ref{thm:A} supplies such a bound for planar data. If $p$ is large enough, exponential convergence therefore also follows from Theorem~\ref{thm:A} and \cite[Corollary 1.17]{HJKLP}, whose proof needs a weight of order larger than $\max\{11,\beta_\infty\}$, with a constant $\beta_\infty$ that depends only on the collision kernel and is given in their Theorem 7.26. We give a direct proof that covers every $p>6$. Its last two steps, stability near the Maxwellian and the recovery of the full weight, are also used in the proof of Theorem~\ref{thm:C}.
+
+The perturbation results in \cite{AEP,GMM,DHWY} and Theorem~\ref{thm:C} measure the distance to a reference solution in a strong norm or by the relative entropy. See also \cite{KS} for a polyatomic gas and small relative entropy. Theorem~\ref{w:thm:weak} uses a weak topology. DiPerna and Lions \cite{DL} proved that renormalized solutions are stable under weak convergence of the data. Uniqueness is not known for them. Qi \cite{Qi} proved weak stability of unique solutions for a class of singular data, on a short time interval and for data that are equicontinuous in $x$. The data there may be much more singular in $v$, and weak convergence is obtained at every point $x$. In Theorem~\ref{w:thm:weak} the data are bounded with velocity decay, but arbitrary functions of $x$. The solution of the perturbed problem exists on every given bounded interval on which the unperturbed one exists, if the perturbation is small enough in the weak sense, depending on the interval (Corollary~\ref{w:cor:finite}). If the unperturbed solution is global and converges to its Maxwellian, then the perturbed one exists for all time and converges too.
 
 In one space dimension, interaction functionals control collisions. The method goes back to Tartar \cite{Tar} and Bony \cite{Bony}, and Cercignani \cite{Cer} used it for the Boltzmann equation. Biryuk, Craig and Panferov \cite{BCP} and Wynter \cite{Wyn} obtained global bounds for large data and collision kernels that exclude hard spheres. Zhu \cite{Zhu} treated hard spheres by combining interaction functionals with entropy dissipation and a pointwise comparison of gain and loss. This paper builds on that work, and our proof starts from its estimates.
 
@@ -91,8 +96,14 @@ Two things then follow from the one-dimensional flux identity. First, over every
 
 With the uniform bound, compactness gives convergence to equilibrium in $L^1$, the flux identity turns this into convergence in the supremum norm with a smaller weight, a comparison of gain and loss at large velocities recovers the full weight, and stability near the Maxwellian gives the exponential rate. The flux estimate at a point has no direct counterpart in three dimensions. There we compare with the planar solution in $L^1$ up to a time at which it is close to equilibrium, and the free flow turns this into a bound that is uniform in space. For the Gaussian bound we construct a barrier with a Gaussian tail and show, by iterating the gain term, that the solution stays below it.
 
+For Theorem~\ref{w:thm:weak} we argue with sequences. Let the solution $f$ with datum $f_0$ be global and converge to its Maxwellian. Let $h_0^n$ be data with $\norm{h_0^n}_p\le M$ that converge to $f_0$ in the weak-$*$ sense. We compare the solution $h^n$ with $F^n=f+g^n$, where $g^n$ is the free flow of $h_0^n-f_0$, damped by the loss term of $f$. The function $g^n$ need not become small in the supremum norm. But by velocity averaging its integrals over velocities tend to zero in $L^2$. The damping cancels the only term of the collision operator in which $g^n$ stands without such an integral. The gain operator is smoothing in $v$. So $F^n$ solves the Boltzmann equation up to an error $N^n$ that tends to zero in $L^1$, and $h^n-F^n\to0$ in $L^1$ on bounded time intervals.
+
+To continue the solution one needs a bound in the supremum norm. The difference $h^n-F^n$ need not be small in this norm, because $N^n$ can be concentrated along characteristics. But the part that comes from $N^n$ directly depends only on $f$ and $g^n$, and it decays exponentially in time. All other parts contain integrals over two independent velocities, so that velocities can be exchanged for positions and the smallness in $L^1$ can be used. This gives a bound for $\norm{h^n}_p$ that does not depend on the length of the time interval. Hence we can wait until $f$ is near equilibrium and $g^n$ has decayed, and then use the stability of the Maxwellian.
+
+Thin tubes, data of small amplitude and planar data are then treated by compactness. Data on a thin tube are regarded as data on a torus with side lengths of order one that have a small period in two directions. So in the limit of thin tubes their weak limits depend on one space variable only, and Theorem~\ref{thm:B} applies to the limit. Data of small amplitude become homogeneous in the limit after a scaling. For Theorem~\ref{w:thm:newton} we follow the proof for planar data. Its main step, the Gaussian bound for all time, needs only a polynomial bound and a bound for the loss term that are uniform in time. Both hold for every solution that is global and converges to its Maxwellian. Theorem~\ref{w:thm:weak} is used once more, because smooth approximations of the profile converge weakly and so have common constants.
+
 \subsection{Scope}
-The solutions depend on one space variable, apart from the perturbations in Theorem~\ref{thm:C}. The bound in Theorem~\ref{thm:A} is explicit in principle. The time needed to come close to equilibrium is found by compactness. So the constant in front of the exponential in Theorem~\ref{thm:B} and the size of the neighborhood in Theorem~\ref{thm:C} are not explicit, and both depend on the datum. The rate depends only on $p$ and the Maxwellian, but our proof does not give its value. The Knudsen number is fixed, and our constants are not uniform in the fluid limit. In Theorem~\ref{thm:D} the time grows slowly as the diameter of the spheres tends to zero. We make no claim about a fixed number of spheres for large times.
+The data depend on one space variable, or they belong to one of the three-dimensional classes in Theorems~\ref{thm:C}, \ref{w:thm:weak}, \ref{w:thm:tube} and~\ref{w:thm:small}. We have no theorem for all data of a given size on the unit torus $\T^3$, and none for all data in thin plates, where only one direction is short. There the limit is the equation in two space dimensions, for which large data are open. The bound in Theorem~\ref{thm:A} is explicit in principle. The time needed to come close to equilibrium is found by compactness. So the constant in front of the exponential in Theorem~\ref{thm:B} and the size of the neighborhood in Theorem~\ref{thm:C} are not explicit, and both depend on the datum. Corollary~\ref{w:cor:planar} makes the constant uniform on classes of planar data, but it uses compactness too. For the same reason we have no explicit values for the number and the closeness of the averages in Theorem~\ref{w:thm:weak}, for the width of the tubes in Theorem~\ref{w:thm:tube} and for the size of the data in Theorem~\ref{w:thm:small}. The rate in Theorems~\ref{thm:B} and~\ref{thm:C} depends only on $p$ and the Maxwellian, but our proof does not give its value. The Knudsen number is fixed, and our constants are not uniform in the fluid limit. In Theorems~\ref{thm:D} and~\ref{w:thm:newton} the time grows slowly as the diameter of the spheres tends to zero. We make no claim about a fixed number of spheres for large times.
 
 
 \section{Statements}\label{sec:statements}
@@ -151,7 +162,7 @@ f(t,x,v)\le Ke^{-\beta|v|^2}\qquad\text{for all }t\ge0\text{ and almost every }(
 \]
 \end{theorem}
 
-For the last theorem we recall the ensemble of \cite[Definitions 1.1 and 1.3]{DHM}. Let $\alpha>0$, let $\eps>0$ be the diameter of the spheres, and let $n_0\ge0$ be a function on $\T^3\times\R^3$ with integral one, the profile. The number $N$ of spheres is random. We write $z_j=(x_j,v_j)$ for the position and the velocity of the $j$-th sphere. A configuration $(z_1,\dots,z_N)$ is admissible if the centers $x_j$ have mutual distance at least $\eps$. For a set $A$ of admissible configurations of $N$ spheres, the probability that the initial configuration lies in $A$ is
+For Theorem~\ref{thm:D} we recall the ensemble of \cite[Definitions 1.1 and 1.3]{DHM}. Let $\alpha>0$, let $\eps>0$ be the diameter of the spheres, and let $n_0\ge0$ be a function on $\T^3\times\R^3$ with integral one, the profile. The number $N$ of spheres is random. We write $z_j=(x_j,v_j)$ for the position and the velocity of the $j$-th sphere. A configuration $(z_1,\dots,z_N)$ is admissible if the centers $x_j$ have mutual distance at least $\eps$. For a set $A$ of admissible configurations of $N$ spheres, the probability that the initial configuration lies in $A$ is
 \[
 \frac1{Z\,N!}\int_A\prod_{j=1}^N\alpha\eps^{-2}n_0(z_j)\dd z_1\cdots\dd z_N ,
 \]
@@ -180,6 +191,60 @@ Here ``small $\eps$'' means that $\eps$ lies below a threshold that depends on $
 
 The Hamiltonian dynamics is reversible. The limit $\eps\to0$ is taken before, or together with, the slowly growing time.
 Nothing is claimed for fixed $\eps$ as $t\to\infty$.
+
+\subsection{Weak perturbations, thin tubes and small amplitude}\label{sec:weakresults}
+We now consider data that may depend on all three space variables. So the standing assumption of planar data is not made here, and in this part $M$ is a positive number and not a Maxwellian. The equation is
+\begin{equation}\label{w:eq:B}
+\partial_th+v\cdot\nabla_xh=Q(h,h),\qquad h(0)=h_0\ge0,
+\end{equation}
+on $\T^3\times\R^3$, with $Q$ as in \eqref{eq:Q}. In this part a \emph{datum} is a measurable function $h_0\ge0$ with positive mass and $\norm{h_0}_p<\infty$, where $p>6$ as before. Solutions are mild, nonnegative, and bounded in $\norm\cdot_p$ on bounded time intervals. They are unique (Lemma~\ref{lem:L1stab}). The Maxwellian with the mass, momentum and energy of $h_0$ is called $\Meq_h$. Theorem~\ref{thm:C} is about data that are close to a planar datum in the norm $\norm\cdot_p$. We show that a weak topology is enough, and that the reference datum need not be planar.
+
+Let $\mathcal G$ be the set of all data $f_0$ whose solution is global with $\norm{f(t)-\Meq_f}_p\to0$.
+
+\begin{theorem}[Weak perturbations]\label{w:thm:weak}
+Let $f_0\in\mathcal G$ and $M>0$. There are finitely many functions $\varphi_1,\dots,\varphi_J\in C_c(\T^3\times\R^3)$ and numbers $\delta,C,\lambda>0$ with the following property. Let $h_0$ be a datum with
+\[
+\norm{h_0}_p\le M\qquad\text{and}\qquad\Bigl|\int(h_0-f_0)\varphi_j\dd x\dd v\Bigr|\le\delta\quad(j=1,\dots,J).
+\]
+Then $h_0\in\mathcal G$, and $\norm{h(t)-\Meq_h}_p\le Ce^{-\lambda t}$ for all $t\ge0$. The functions $\varphi_j$ and the numbers $J,\delta,C,\lambda$ depend only on $f_0$, $M$ and $p$.
+\end{theorem}
+So it is sufficient that finitely many averages are close. The number $M$ may be much larger than $\norm{f_0}_p$. The difference $h_0-f_0$ may be much larger than $f_0$, if it oscillates. In other words, in the set of all data of norm at most $M$, with the weak-$*$ topology, the data in $\mathcal G$ form a relatively open subset.
+
+By Theorem~\ref{thm:B} all planar data are in $\mathcal G$, that is, all data that depend on $x_1$ and $v$ only. This gives two classes of three-dimensional data without symmetry and without closeness to a given solution: data of any size in thin tubes, and data of small amplitude on the torus, whose relative variation is arbitrary.
+
+\begin{theorem}[Thin tubes]\label{w:thm:tube}
+Let $M,m_0>0$. There are $\eps_0,C,\lambda>0$, depending only on $p,M,m_0$, such that the following holds for $0<\eps\le\eps_0$. Let $h_0\ge0$ be any measurable function on $\T\times(\R/\eps\mathbb Z)^2\times\R^3$ with $\norm{h_0}_p\le M$ and mean density $\eps^{-2}\int h_0\dd x\dd v\ge m_0$. Then \eqref{w:eq:B} has a unique global solution on the tube, and $\norm{h(t)-\Meq_h}_p\le Ce^{-\lambda t}$.
+\end{theorem}
+Here $\Meq_h$ is the Maxwellian with the mean density, mean momentum and mean energy of $h_0$ per unit of volume. The tube has length one. At speeds of order one the initial collision frequency is at most $CM$, so the corresponding local mean free path is at least $c/M$. One may think of a cross-section that is thin compared with this length. The corresponding result for the Navier--Stokes equations is the theorem of Raugel and Sell \cite{RS} on global strong solutions for large data in thin domains.
+
+\begin{theorem}[Small amplitude]\label{w:thm:small}
+Let $\kappa\ge1$. There are $\delta_0,C,\lambda>0$, depending only on $p,\kappa$, such that each datum $h_0$ on $\T^3$ with $\norm{h_0}_p\le\delta_0$ and $\norm{h_0}_p\le\kappa\int h_0\dd x\dd v$ has a unique global solution, and $\norm{h(t)-\Meq_h}_p\le C\norm{h_0}_p\,e^{-\lambda\norm{h_0}_pt}$.
+\end{theorem}
+Here $\kappa$ bounds the ratio of norm and mass, and the typical mean free path is long compared with the box in all directions. The datum can be far from equilibrium and far from homogeneous data, relative to its size.
+
+\begin{corollary}[Uniform rate for planar data]\label{w:cor:planar}
+Let $M,m_0>0$. There are $C,\lambda>0$, depending only on $p,M,m_0$, such that $\norm{f(t)-\Meq_f}_p\le Ce^{-\lambda t}$ for all planar data with $\norm{f_0}_p\le M$ and mass at least $m_0$.
+\end{corollary}
+In Theorem~\ref{thm:B} the constant $C$ depends on the datum.
+
+\subsection{Newtonian hard spheres with three-dimensional profiles}
+Deng, Hani and Ma \cite{DHM} proved that a dilute gas of hard spheres that move by Newton's laws follows the Boltzmann equation, on time intervals that may grow slowly as the diameter $\eps$ tends to zero, if Gaussian bounds for the solution on them and for the initial space gradient are known. We show that a Gaussian bound holds for all time for every solution that starts in $\mathcal G$ with Gaussian decay (Proposition~\ref{w:prop:gauss}). The ensemble with profile $n_0\ge0$, the scaling $\mathbb E(N)\,\eps^2\approx\alpha$ and the rescaled correlation functions $f_s(t)$ are those defined before Theorem~\ref{thm:D}. Now $n_0$ may depend on all three space variables.
+
+\begin{theorem}[Newtonian hard spheres, three-dimensional profiles]\label{w:thm:newton}
+Let $\alpha>0$, and let $n_0\ge0$ have integral one and a weak gradient in $x$ with, for some $\beta_0,K_0>0$,
+\[
+n_0(x,v)+|\nabla_xn_0(x,v)|\le K_0e^{-\beta_0|v|^2}\qquad\text{for almost every }(x,v)\in\T^3\times\R^3 .
+\]
+Suppose that $\pi\alpha n_0\in\mathcal G$ for some weight $p>6$. Let $\Meq$ be the Maxwellian with the mass, momentum and energy of $n_0$, and let $T(\eps)\to\infty$ with $T(\eps)=o\bigl((\log|\log\eps|)^{1/2}\bigr)$. Then there are an absolute constant $\theta>0$ and constants $C,\lambda>0$ that depend only on $n_0$ and $\alpha$, such that for all sufficiently small $\eps$ (depending on $n_0$, $\alpha$ and the function $T$), all $t\in[0,T(\eps)]$ and all integers $1\le s\le|\log\eps|$
+\begin{equation}\label{w:eq:newton}
+\norm{f_s(t)-\Meq^{\otimes s}}_{L^1(\T^{3s}\times\R^{3s})}\le\eps^\theta+C\,s\,e^{-\lambda t}.
+\end{equation}
+\end{theorem}
+For planar $n_0$ this is Theorem~\ref{thm:D}. By Theorem~\ref{w:thm:weak} the hypothesis $\pi\alpha n_0\in\mathcal G$ holds for profiles that are truly three-dimensional and far from planar ones. For example, let $a\ge0$ on $\T\times\R^3$ and $b\ge0$ on $\T^2$ be smooth, let $\int a=\int b=1$, and let $a$ and $\partial_{x_1}a$ be bounded by $Ke^{-\beta|v|^2}$ for some $K,\beta>0$. Then
+\[
+n_0(x,v)=a(x_1,v)\,b(kx_2,kx_3)
+\]
+satisfies all hypotheses if the integer $k$ is large, because it converges weakly to $a$ as $k\to\infty$. The maximum of $b$ may be as large as we like. Here $a$, $b$ and $\alpha$ are fixed first and then $k$, and the smallness of $\eps$ in the theorem depends on all of them.
 
 \section{The uniform bound}\label{sec:A}
 
@@ -1076,6 +1141,299 @@ With a bound on $e^{\beta|v|^2}n(t)$ that grows like $e^{Ct}$, for a fixed $\bet
 
 
 
+\section{Weak perturbations}\label{sec:weak}
+
+In this section we prove Theorem~\ref{w:thm:weak}.
+
+\subsection{Facts that we use}\label{w:sec:facts}
+
+For the thin tubes we need tori with different side lengths. Let $a\in[1,2]$ and $v^a=(v_1,av_2,av_3)$. On $\T^3\times\R^3$ we consider
+\begin{equation}\label{w:eq:Ba}
+\partial_th+v^a\cdot\nabla_xh=Q(h,h).
+\end{equation}
+This is \eqref{w:eq:B} on the torus with side lengths $1,\frac1a,\frac1a$ in stretched variables. For planar solutions $a$ does not matter. All constants below are uniform in $a\in[1,2]$.
+
+We write $Q^+$ for the gain term, also as a symmetric bilinear operator, $\nu_g(v)=\int|v-w|g(w)\dd w$, and $Q(g,k)=Q^+(g,k)-\frac12(g\nu_k+k\nu_g)$. We use the following facts. In this order they are \eqref{eq:B-quad}, \eqref{eq:B-kernel}, the estimate \eqref{eq:41} in the form that is used for \eqref{eq:C41}, Lemma~\ref{lem:L1stab}, Lemma~\ref{lem:Cloc} and Proposition~\ref{prop:near}. They concern functions of $v$, or their proofs do not depend on $a$, except for (f), which is discussed below.
+\begin{itemize}
+\item[(a)] $\ang v^p\bigl(Q^+(|g|,|k|)+|g|\nu_{|k|}+|k|\nu_{|g|}\bigr)\le C\ang v\norm g_p\norm k_p$.
+\item[(b)] If $0\le k\le P\ang v^{-q}$ with $q>2$, then $Q^+(|g|,k)(v)\le CP\int|v-w|^{-1}|g(w)|\dd w$. (In \eqref{eq:B-kernel} this is stated for $q>6$. It holds for $q>2$ by Carleman's formula \eqref{eq:carl}, since the integrals of $\ang\cdot^{-q}$ over all planes are bounded.)
+\item[(c)] There are $\eta\in(0,\frac12)$ and $C_p$ such that for $k\ge0$
+\[
+\ang v^pQ^+(k,k)(v)\le\norm k_p\Bigl[(1-\eta)\nu_k(v)+C_p\int_{\ang w\ge\eta\ang v}\ang wk(w)\dd w\Bigr].
+\]
+This is due to Zhu \cite[Lemma 4.1 and its proof]{Zhu}.
+\item[(d)] Let $h,k\ge0$ with $\norm h_p,\norm k_p\le P$ on $[0,t]$, let $h$ be a solution of \eqref{w:eq:Ba}, let $k$ solve \eqref{w:eq:Ba} with the additional term $-N$ on the right side, and let $h(0)=k(0)$. Then
+\[
+\int\ang v^2|h-k|(t)\dd x\dd v\le e^{CPt}\int_0^t\int\ang v^2|N|\dd x\dd v\dd s .
+\]
+\item[(e)] For every $P\ge1$ there is $\tau>0$ such that each datum with $\norm{h_0}_p\le P$ has a solution on $[0,\tau]$ with $\norm{h(t)}_p\le2P/\eta$. Solutions are unique.
+\item[(f)] Let $q>6$ and let $\mathcal M$ be any Maxwellian, not only the one of a given datum. There are $r_0,\lambda,C>0$ such that for $h_0\ge0$ the bound $\norm{h_0-\mathcal M}_q\le r_0$ implies global existence and $\norm{h(t)-\Meq_h}_q\le Ce^{-\lambda t}\norm{h_0-\Meq_h}_q$.
+\end{itemize}
+In (d) the proof of Lemma~\ref{lem:L1stab} is used, with $N$ as an additional source in the equation of $h-k$. For (f) with $a\ne1$ only the decay of the linearized semigroup in $L^2$ has to be checked, that is, the first part of the proof of Lemma~\ref{lem:linear}. The proof there is by contradiction. It works for a sequence $a_n\to a$ in the same way, where $v^{a_n}$ is used as a new variable in the velocity averaging, so that the transport operator does not depend on $n$. As there, the parts of the solutions in the kernel of the linearized collision operator converge strongly by this averaging, so the limit is not zero. It is $\mathcal M$ times a polynomial of degree at most two in $v$, whose coefficients depend on $(t,x)$, and it solves $\partial_tg+v^a\cdot\nabla_xg=0$. A comparison of the powers of $v$ in each Fourier mode in $x$ shows that all modes except the mean vanish, and the mean is zero by assumption. So this decay is uniform in $a\in[1,2]$. The other steps contain substitutions of velocities by positions on the torus, whose constants are also uniform. So $r_0$, $\lambda$ and $C$ in (f) can be chosen independently of $a$. In Section~\ref{w:sec:thm} we also use the conservation laws of Lemma~\ref{lem:H}, the growth estimate \eqref{eq:Cgrow} and Lemma~\ref{lem:upgrade}. Their proofs integrate over $x$ or along characteristics, and they hold for \eqref{w:eq:Ba} without change.
+
+Recall that $\mathfrak n[g]=\sup_x\int\ang w|g(x,w)|\dd w$. Then $\mathfrak n[g]\le C\norm g_{q}$ for $q>4$, and $\nu_{|g|}\le2\ang v\,\mathfrak n[g]$.
+
+\subsection{The decomposition}\label{w:sec:dec}
+
+Let $a_n\to a$ in $[1,2]$, and let $f$ be a solution of \eqref{w:eq:Ba} with datum $f_0$, either on a bounded interval $[0,T_f]$ or on $[0,\infty)$. We assume that \emph{either $a_n=1$ for all $n$, or $f_0$ is planar}. In both cases $f$ is also a solution with $a_n$ in place of $a$. The set $\mathcal G$ was defined with $a=1$. A planar datum in $\mathcal G$ has the same solution for every $a$. Let $h_0^n$ be data with
+\[
+\norm{h_0^n}_p\le M,\qquad h_0^n\rightharpoonup f_0,
+\]
+which means that $\int(h_0^n-f_0)\varphi\to0$ for all $\varphi\in C_c(\T^3\times\R^3)$. By the bound in $\norm\cdot_p$ this then holds for all $\varphi$ with $\int\ang v^{-p}|\varphi|<\infty$. Let $h^n$ be the solution of \eqref{w:eq:Ba} with $a_n$ and with datum $h_0^n$, as long as it exists. We consider two cases.
+\begin{itemize}
+\item \emph{Case 1.} $f$ is a solution on $[0,T_f]$. Constants may depend on $T_f$, and all times are at most $T_f$.
+\item \emph{Case 2.} $f_0\in\mathcal G$. Constants do not depend on time.
+\end{itemize}
+In both cases $W=\sup_t\norm{f(t)}_p<\infty$. The letter $C$ stands for constants that depend only on $p,M$ and $f$, and in Case 1 also on $T_f$. \emph{They never depend on $n$ or on bounds for $h^n$, and in Case 2 they do not depend on the time interval.} Dependence on other quantities is indicated, except for test functions and radii that are fixed in an argument.
+
+For $k\ge0$ let
+\[
+E_k(t,s)=\exp\Bigl(-\int_s^t\nu_k(\tau,x-(t-\tau)v^{a_n},v)\dd\tau\Bigr),
+\]
+a function of $(x,v)$ that also depends on $n$, which we do not write. In Case 2 there are $t_1,c_0>0$ with $\nu_f(t,x,v)\ge c_0\ang v$ for $t\ge t_1$, because $f(t)\to\Meq_f$ in $\norm\cdot_p$. For $t<t_1$ there may be vacuum, and we have no lower bound. This costs one constant that depends on $f$. The following remark is used three times.
+\begin{equation}\label{w:eq:loss}
+\begin{minipage}{0.86\textwidth}
+\emph{If $\int_s^t\nu_k(\tau,x-(t-\tau)v^{a_n},v)\dd\tau\ge\ang v\bigl(c_0(t-s)-B\bigr)$, then $E_k(t,s)\le e^Be^{-c_0(t-s)}$.}
+\end{minipage}
+\end{equation}
+This is clear if $c_0(t-s)\ge B$, since $\ang v\ge1$. Otherwise the right side is larger than one.
+
+\emph{The function $F$.} Let $d^n=h_0^n-f_0$, and let $g^n(t,x,v)=E_f(t,0)\,d^n(x-tv^{a_n},v)$. So $g^n$ solves
+\begin{equation}\label{w:eq:g}
+(\partial_t+v^{a_n}\cdot\nabla_x)g^n=-\nu_fg^n,\qquad g^n(0)=h_0^n-f_0 .
+\end{equation}
+By \eqref{w:eq:loss} we have in Case 2
+\begin{equation}\label{w:eq:gdecay}
+\norm{g^n(t)}_p\le Ce^{-c_0t},\qquad\int_0^\infty\mathfrak n[g^n(t)]\dd t\le C .
+\end{equation}
+Let $F^n=f+g^n$. By Duhamel's formula for $f$,
+\[
+F^n(t)=E_f(t,0)h_0^n(x-tv^{a_n},v)+\int_0^tE_f(t,s)Q^+(f,f)(s,x-(t-s)v^{a_n},v)\dd s\ge0,
+\]
+and $\norm{F^n}_p\le C$. A computation gives
+\begin{equation}\label{w:eq:F}
+(\partial_t+v^{a_n}\cdot\nabla_x)F^n=Q(F^n,F^n)-N^n,\qquad N^n=2Q^+(f,g^n)+Q^+(g^n,g^n)-F^n\nu_{g^n}.
+\end{equation}
+By (a) and \eqref{w:eq:gdecay}, $|N^n(t)|\le C\ang v^{1-p}$, and in Case 2 $|N^n(t)|\le Ce^{-c_0t}\ang v^{1-p}$.
+
+\begin{lemma}[The error tends to zero]\label{w:lem:N}
+$\int_0^T\int\ang v^2|N^n|\dd x\dd v\dd t\to0$ as $n\to\infty$, for every $T<\infty$ (with $T\le T_f$ in Case 1).
+\end{lemma}
+\begin{proof}
+\emph{Averages of $g^n$.} First, $g^n\rightharpoonup0$ on $(0,T)\times\T^3\times\R^3$. Indeed, for continuous $\varphi$ with compact support
+\[
+\int g^n\varphi=\int d^n(y,v)\,\Phi_n(y,v)\dd y\dd v,\qquad\Phi_n(y,v)=\int_0^T(E_f(t,0)\varphi(t))(y+tv^{a_n},v)\dd t .
+\]
+If $a_n=1$ for all $n$, then $\Phi_n$ does not depend on $n$. If $f$ is planar, then the factor with $E_f$ depends only on $y_1,v,t$, and $\Phi_n$ converges uniformly, with supports in a fixed compact set. In both cases the integral tends to $0$. Now let $\psi\in C_c(\R^3)$. By \eqref{w:eq:g} and velocity averaging \cite{GLPS} the functions $\int g^n\psi\dd v$ are relatively compact in $L^2((0,T)\times\T^3)$. Here we first multiply by a cutoff in time, and use that $g^n$ is bounded near the ends of the interval. The constants are uniform in $a_n$, as one sees with $v^{a_n}$ as a new variable. Since the weak limit is zero,
+\begin{equation}\label{w:eq:avg}
+\int g^n\psi\dd v\to0\quad\text{in }L^2((0,T)\times\T^3).
+\end{equation}
+By the uniform bound in $\norm\cdot_p$ this holds for all continuous $\psi$ with $|\psi|\le C\ang v$.
+
+\emph{Loss terms.} For each $v$ we have $\nu_{g^n}(\cdot,v)\to0$ in $L^2((0,T)\times\T^3)$ by \eqref{w:eq:avg}. Since $F^n\le C\ang v^{-p}$ and $|\nu_{g^n}|\le C\ang v$, dominated convergence in $v$ gives $\ang v^2F^n\nu_{g^n}\to0$ in $L^1$.
+
+\emph{Gain terms.} Let $b$ be $f$ or $g^n$, let $R>0$, and let $\phi\in C_c(\R^3)$. Then
+\[
+\int Q^+(b,g^n)\phi\dd v=\int b(w)\Bigl(\int|w-w_*|\Phi(w,w_*)g^n(w_*)\dd w_*\Bigr)\dd w,\qquad\Phi(w,w_*)=\int\phi(w')\dd\sigma .
+\]
+For each $w$ the inner integral tends to zero in $L^2((0,T)\times\T^3)$ by \eqref{w:eq:avg}. It is at most $C\ang w$, and $|b|\le C\ang w^{-p}$. So the left side tends to zero in $L^1((0,T)\times\T^3)$. The operator $Q^+$ gains one derivative in $v$. By \cite[Theorem 2.1]{BD}, applied to nonnegative functions, and then by polarization and bilinearity to the positive and negative parts, the functions $Q^+(b,g^n)(t,x,\cdot)$ lie in one bounded set of $H^1(B_R)$, where the bound in $L^2(B_R)$ comes from (a). This set is relatively compact in $L^1(B_R)$, and on it the identity is a uniform limit of operators of finite rank whose coefficients are integrals against functions $\phi\in C_c(B_R)$. So $Q^+(b,g^n)\to0$ in $L^1((0,T)\times\T^3\times B_R)$. Finally $\ang v^2|N^n|\le C\ang v^{3-p}$ is integrable, since $p>6$. So the parts with $|v|>R$ are uniformly small.
+\end{proof}
+
+\emph{The remainder.} Let $r^n=h^n-F^n$, as long as $h^n$ exists. Then $r^n(0)=0$. Subtract \eqref{w:eq:F} from the equation of $h^n$. With $h=F+r$ we get, without the index $n$ (from here on $v^a$ stands for $v^{a_n}$),
+\begin{equation}\label{w:eq:r}
+(\partial_t+v^a\cdot\nabla_x+\nu_F)r=N+2Q^+(F,r)+Q^+(r,r)-(F+r)\nu_r .
+\end{equation}
+Let $r_1$ be the part that comes from $N$ directly,
+\begin{equation}\label{w:eq:r1}
+r_1(t,x,v)=\int_0^tE_F(t,s)N(s,x-(t-s)v^a,v)\dd s,\qquad\text{and let}\qquad r'=(|r|-|r_1|)_+ .
+\end{equation}
+
+\begin{lemma}\label{w:lem:r1}
+$|r_1(t)|\le C\ang v^{1-p}$, and in Case 2 $|r_1(t)|\le C(1+t)e^{-c_0t}\ang v^{1-p}$. The integral of $\mathfrak n[r_1(t)]$ over $[0,T_f]$ in Case 1 and over $[0,\infty)$ in Case 2 is at most $C$.
+\end{lemma}
+\begin{proof}
+In Case 1 use $E_F\le1$. In Case 2 $\nu_F\ge\nu_f-\nu_{|g|}\ge\nu_f-2\ang v\,\mathfrak n[g]$. By \eqref{w:eq:gdecay} the hypothesis of \eqref{w:eq:loss} holds for $k=F$ with some $B\le C$. So $E_F(t,s)\le Ce^{-c_0(t-s)}$. Insert the bound for $N$. The last claim holds because $\int\ang v^{2-p}\dd v<\infty$ for $p>5$.
+\end{proof}
+
+\begin{lemma}[The other terms]\label{w:lem:rprime}
+Let $P,T<\infty$ (with $T\le T_f$ in Case 1). There are numbers $\omega_n=\omega_n(P,T)\to0$ such that the following holds. If $h^n$ exists on $[0,T']$ with $T'\le T$ and $\norm{h^n}_p\le P$ there, then for all $t\in[0,T']$
+\[
+\sup_{x,v}\int\Bigl(\ang w+\frac1{|v-w|}\Bigr)r'(t,x,w)\dd w\le\omega_n .
+\]
+\end{lemma}
+\begin{proof}
+The proof follows that of Lemma~\ref{lem:Cclose}. We omit $n$. In this proof $C_*$ also depends on $P$ and $T$. By (d) and Lemma~\ref{w:lem:N}
+\begin{equation}\label{w:eq:L1}
+\sup_{t\le T'}\int\ang v^2|r(t)|\dd x\dd v\le C_*\int_0^T\int\ang v^2|N|\dd x\dd v\dd s=:\omega^{(1)}_n\to0 .
+\end{equation}
+The function $r-r_1$ vanishes at $t=0$, and $(\partial_t+v^a\cdot\nabla_x+\nu_F)(r-r_1)$ is the right side of \eqref{w:eq:r} without the term $N$. Since $E_F\le1$,
+\begin{equation}\label{w:eq:rprime}
+r'(t,x,v)\le\int_0^t\mathcal R(s,x-(t-s)v^a,v)\dd s,\qquad\mathcal R=2Q^+(F,|r|)+Q^+(|r|,|r|)+(F+|r|)\nu_{|r|} .
+\end{equation}
+There are two bounds for $\mathcal R$. By (a), $\mathcal R\le C_*\ang v^{1-p}$. Let $\Theta(s,x)=\int\ang w|r(s,x,w)|\dd w$ and $\delta\in(0,1)$. By (b) and a splitting at $|v-w|=\delta$, and since $(F+|r|)\nu_{|r|}\le C_*\ang v^{1-p}\Theta$,
+\[
+\mathcal R(s,x,v)\le C_*\bigl(\delta^{-1}\Theta(s,x)+\delta^2\bigr).
+\]
+Multiply \eqref{w:eq:rprime} by $\ang v$ and integrate over $v$. Let $\kappa\in(0,1)$ and $A\ge1$. By the first bound and $p>5$ the part with $t-s<\kappa$ is at most $C_*\kappa$, and the part with $|v|>A$ is at most $C_*A^{5-p}$. For $t-s\ge\kappa$ and $|v|\le A$ use the second bound and the substitution $z=x-(t-s)v^a$. The ball $|v|\le A$ is mapped to a set that is covered by at most $C(1+A(t-s))^3$ unit cubes, with Jacobian at least $(t-s)^3$. So
+\[
+\int_{|v|\le A}\Theta(s,x-(t-s)v^a)\dd v\le C\frac{(1+A(t-s))^3}{(t-s)^3}\int_{\T^3}\Theta(s,z)\dd z\le C(\kappa^{-1}+A)^3\,\omega_n^{(1)} .
+\]
+Choose $A$ large, $\kappa$ small, then $\delta$ small, and then $n$ large. This shows that $\int\ang vr'(t,x,v)\dd v$ tends to zero uniformly. For the integral with $|v-w|^{-1}$ split at $|v-w|=\delta$ once more and use $r'\le|r|\le C_*$.
+\end{proof}
+
+\subsection{A bound that does not depend on the time interval}\label{w:sec:bound}
+
+\begin{proposition}\label{w:prop:bound}
+There is $\Lambda<\infty$, depending only on $p,M$ and $f$ (and on $T_f$ in Case 1), such that for every $T<\infty$ (with $T\le T_f$ in Case 1) there is $n_0(T)$ with the following property. For $n\ge n_0(T)$ the solution $h^n$ exists on $[0,T]$, and $\norm{h^n(t)}_p\le\Lambda$ there. In Case 2 one can choose $n_0(T)$ such that also $E_{h^n}(t,s)\le Ce^{-c_0(t-s)}$ for $0\le s\le t\le T$.
+\end{proposition}
+\begin{proof}
+Let $\Lambda\ge\max\{1,M\}$ be a constant that is chosen below, $P=2\Lambda/\eta$, and let $\tau$ be the time in (e) for data of size $\Lambda$. Suppose that $h=h^n$ exists on $[0,t_0]$ with $t_0<T$ and $\norm h_p\le\Lambda$. This is true for $t_0=0$. By (e) it exists on $[0,T']$ with $T'=\min\{t_0+\tau,T\}$, and $\norm h_p\le P$ there. We show that $\norm h_p\le\Lambda$ on $[0,T']$, if $n\ge n_0(T)$, where $n_0(T)$ does not depend on $t_0$. After finitely many steps this gives the claim.
+
+By \eqref{w:eq:r1} and Lemma~\ref{w:lem:rprime}, on $[0,T']$
+\begin{equation}\label{w:eq:nr}
+|r|\le|r_1|+r',\qquad\mathfrak n[r(t)]\le\mathfrak n[r_1(t)]+\omega_n .
+\end{equation}
+
+\emph{The loss term.} In Case 2 we have $\nu_h\ge\nu_F-2\ang v\,\mathfrak n[r]$. By \eqref{w:eq:nr}, Lemma~\ref{w:lem:r1} and the proof of that lemma,
+\[
+\int_s^t\nu_h(\tau,x-(t-\tau)v^a,v)\dd\tau\ge\ang v\bigl(c_0(t-s)-C-2T\omega_n\bigr).
+\]
+Let $n$ be so large that $T\omega_n\le1$. By \eqref{w:eq:loss}, $E_h(t,s)\le Ce^{-c_0(t-s)}$, and so $\int_0^tE_h(t,s)\dd s\le C$. In Case 1 this last bound is trivial.
+
+\emph{Large velocities.} Let $m(t)=\sup_{s\le t}\norm{h(s)}_p$. By (c) and Duhamel's formula with the loss term $\nu_h$,
+\[
+\ang v^ph(t,x,v)\le M+(1-\eta)m(t)+C\int_0^tE_h(t,s)\,m(s)\int_{\ang w\ge\eta\ang v}\ang wh(s,x-(t-s)v^a,w)\dd w\dd s ,
+\]
+because $\int_0^tE_h(t,s)\nu_h\dd s\le1$, where $\nu_h$ is taken along the characteristic. In the inner integral use $h\le F+|r|$, $\norm F_p\le C$ and \eqref{w:eq:nr}. It is at most $C\ang v^{4-p}+\mathfrak n[r_1(s)]+\omega_n$. Let $|v|\ge R_0$. If $R_0$ is large, depending only on $C$ and $\eta$, and if $n$ is large, then
+\begin{equation}\label{w:eq:large}
+\ang v^ph(t,x,v)\le M+\Bigl(1-\frac\eta2\Bigr)m(t)+C\int_0^t\mathfrak n[r_1(s)]\,m(s)\dd s .
+\end{equation}
+
+\emph{Small velocities.} Let $|v|<R_0$ and $k=F+|r_1|$. Then $0\le k\le C\ang v^{1-p}$ and $h\le k+r'$. By (b), for $k$ with $q=p-1>2$, and Lemma~\ref{w:lem:rprime}
+\[
+Q^+(h,h)\le Q^+(k,k)+2Q^+(k,r')+Q^+(r',r')\le C+C(\Lambda)\int\frac{r'(w)}{|v-w|}\dd w\le C+C(\Lambda)\omega_n .
+\]
+So $h(t,x,v)\le M+\int_0^tE_h(t,s)Q^+(h,h)\dd s\le C$ for large $n$, and $\ang v^ph\le CR_0^p$.
+
+\emph{Conclusion.} The two bounds together give
+\[
+\frac\eta2m(t)\le C+C\int_0^t\mathfrak n[r_1(s)]\,m(s)\dd s ,
+\]
+where all constants are independent of $\Lambda$, $T$ and $n$. By Gronwall's inequality and Lemma~\ref{w:lem:r1}, $m(t)\le C$. We take $\Lambda$ as the maximum of this constant, $M$ and $1$.
+\end{proof}
+
+\begin{corollary}[Finite time]\label{w:cor:finite}
+Let $f$ be a solution on $[0,T_f]$. For large $n$ the solutions $h^n$ exist on $[0,T_f]$ and are uniformly bounded in $\norm\cdot_p$, and $h^n(t)\rightharpoonup f(t)$ for every $t\in[0,T_f]$.
+\end{corollary}
+\begin{proof}
+The first claim is Proposition~\ref{w:prop:bound} in Case 1. We have $h^n-f=g^n+r^n$. The second term tends to zero in $L^1$ by \eqref{w:eq:L1}, and for fixed $t$ the first one tends to zero weakly, as in the proof of Lemma~\ref{w:lem:N}.
+\end{proof}
+So the time of existence is lower semicontinuous under weak convergence of bounded data.
+
+\subsection{Proof of Theorem~\ref{w:thm:weak}}\label{w:sec:thm}
+
+\begin{proposition}\label{w:prop:seq}
+Let $a_n,f_0,h_0^n$ be as in Section~\ref{w:sec:dec}, with $f_0\in\mathcal G$. There are $n_0,C,\lambda>0$ such that for $n\ge n_0$ the solution $h^n$ is global and $\norm{h^n(t)-\Meq_{h^n}}_p\le Ce^{-\lambda t}$ for all $t\ge0$.
+\end{proposition}
+\begin{proof}
+Let $\Lambda$ be the constant in Proposition~\ref{w:prop:bound}, Case 2. Now constants may depend on $\Lambda$, but not on $T$ and $n$. Let $T<\infty$ and $n\ge n_0(T)$. Write \eqref{w:eq:r} with the loss term $\nu_h$, that is, without the term $-r\nu_r$ on the right side. With $E_h(T,s)\le Ce^{-c_0(T-s)}$, (b) and Lemmas~\ref{w:lem:r1} and~\ref{w:lem:rprime},
+\begin{align*}
+|r(T,x,v)|&\le\int_0^TE_h(T,s)\Bigl[|N|+C\int\Bigl(\ang w+\frac1{|v-w|}\Bigr)\bigl(|r_1|+r'\bigr)(s,\cdot,w)\dd w\Bigr]\dd s\\
+&\le C(1+T)^2e^{-c_0T}+C\omega_n(T).
+\end{align*}
+With \eqref{w:eq:gdecay} we get $\sup_{x,v}|h^n(T)-f(T)|\le C(1+T)^2e^{-c_0T}+C\omega_n(T)$. Let $q=\frac{6+p}2$. For $R\ge1$
+\[
+\norm{h^n(T)-f(T)}_q\le CR^q\bigl((1+T)^2e^{-c_0T}+\omega_n(T)\bigr)+CR^{q-p} .
+\]
+Let $r_0$ be the radius in (f) for the weight $q$ and the Maxwellian $\Meq_f$. First choose $R$, then $T$, and then $n_0$, such that for $n\ge n_0$ the right side is at most $r_0/2$ and also $\norm{f(T)-\Meq_f}_q\le r_0/2$. By (f), started at time $T$, the solution $h^n$ is global, and $\norm{h^n(t)-\Meq_{h^n}}_q\le Ce^{-\lambda(t-T)}$ for $t\ge T$.
+
+It remains to pass to the weight $p$. Mass, momentum and energy are conserved, by the proof of Lemma~\ref{lem:H}. By the weak convergence of the data they converge, since $p>5$. So $\Meq_{h^n}\to\Meq_f$ in every norm $\norm\cdot_{q'}$. The constants in Lemma~\ref{lem:gainlarge} depend on the Maxwellian only through its mass and through Gaussian bounds, which are uniform for large $n$. So one can choose them independently of $n$. At time $T$ the norm $\norm{h^n}_p$ is at most $\Lambda$. The proof of Lemma~\ref{lem:upgrade} gives, for $d=h^n-\Meq_{h^n}$ and all $t\ge s\ge T'$, with $T'\ge T$ and constants that do not depend on $n$,
+\[
+\norm{d(t)}_p\le Ce^{-c(t-s)}\norm{d(s)}_p+(1-\eta_1)\sup_{s\le t'\le t}\norm{d(t')}_p+Ce^{-\lambda(s-T)}
+\]
+with some $\eta_1\in(0,1)$, where $T'-T$ does not depend on $n$. As long as the norm $\norm{h^n}_p$ is finite, the growth estimate \eqref{eq:Cgrow} bounds it, because $\mathfrak n[h^n]\le C\norm{h^n}_q$ is bounded. With the local existence (e) for the weight $p$ and the uniqueness for the weight $q$ it follows that this norm is finite on every bounded time interval, and on $[T,T']$ it is bounded by a constant that does not depend on $n$. So the inequality with $s=T'$ bounds $\norm d_p$ on $[T',\infty)$, uniformly in $n$. Let $D(t)$ be the supremum of $\norm{d(t')}_p$ over all $t'\ge t$ and all $n\ge n_0$. The inequality gives $D(t)\le Ce^{-c(t-s)}D(s)+(1-\eta_1)D(s)+Ce^{-\lambda(s-T)}$ for $t\ge s\ge T'$. Let first $t\to\infty$ and then $s\to\infty$. The limit $D_\infty$ satisfies $D_\infty\le(1-\eta_1)D_\infty$, so it is zero, and $\norm{d(t)}_p\to0$ as $t\to\infty$, uniformly in $n$. Let $n$ be so large that $\norm{\Meq_{h^n}-\Meq_f}_p$ is at most half of the radius in (f) for the weight $p$ and the Maxwellian $\Meq_f$. From the time on at which $\norm d_p$ is at most the other half, (f) gives the exponential decay in $\norm\cdot_p$. Before that time $\norm d_p$ is bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{w:thm:weak}]
+Let $\varphi_1,\varphi_2,\dots$ be dense in $C_c(\T^3\times\R^3)$, in the sense that each $\varphi\in C_c$ is a uniform limit of a subsequence with supports in one compact set. If the theorem is false for $f_0$ and $M$, then for each $n$ there is a datum $h_0^n$ with $\norm{h_0^n}_p\le M$ and $|\int(h_0^n-f_0)\varphi_j|\le\frac1n$ for $j\le n$, for which the conclusion fails with $C=n$ and $\lambda=\frac1n$. Then $h_0^n\rightharpoonup f_0$, and Proposition~\ref{w:prop:seq} with $a_n=1$ gives a contradiction for large $n$.
+\end{proof}
+
+\section{Thin tubes, small amplitude and planar data}\label{w:sec:tubes}
+
+\begin{proof}[Proof of Theorem~\ref{w:thm:tube}]
+Suppose that the theorem is false for some $M,m_0$. Then there are $\eps_n\in(0,1]$ with $\eps_n\to0$ and functions $h_0^n$ on the tubes with $\norm{h_0^n}_p\le M$ and mean density at least $m_0$, for which the conclusion fails with $C=n$ and $\lambda=\frac1n$. Let $k_n$ be the integer part of $1/\eps_n$, and $L_n=k_n\eps_n\in[\frac12,1]$. We regard $h_0^n$ as a function on the torus with side lengths $1,L_n,L_n$, which has the period $\eps_n$ in $x_2$ and in $x_3$. Let $a_n=1/L_n$ and
+\[
+H_0^n(x,v)=h_0^n(x_1,L_nx_2,L_nx_3,v)\qquad\text{on }\T^3\times\R^3 .
+\]
+This function has the period $1/k_n$ in $x_2$ and in $x_3$. Pass to a subsequence with $a_n\to a$ and $H_0^n\rightharpoonup f_0$. Then $f_0\ge0$ and $\norm{f_0}_p\le M$. The mass of $f_0$ is at least $m_0$, because the function $1$ is an admissible test function by $p>3$. Since $k_n\to\infty$, the limit $f_0$ is invariant under all translations in $x_2$ and $x_3$. So it is planar, and $f_0\in\mathcal G$ by Theorem~\ref{thm:B}. By Proposition~\ref{w:prop:seq} the solutions of \eqref{w:eq:Ba} with $a_n$ and datum $H_0^n$ are global for large $n$ and satisfy $\norm{H^n(t)-\Meq_{H^n}}_p\le Ce^{-\lambda t}$ with common constants. By uniqueness they keep the period $1/k_n$. So they are solutions on the tube in stretched variables, which is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{w:thm:small}]
+If $h$ solves \eqref{w:eq:B} and $k\in\mathbb N$, then so does $H(t,x,v)=k\,h(kt,kx,v)$. In this proof $H_0$ is the datum of $H$ and not the relative entropy. Let $k$ be the smallest integer with $k\norm{h_0}_p\ge1$. For $\norm{h_0}_p\le1$ we have $1\le\norm{H_0}_p\le2$, and the mass of $H_0$ is at least $\frac1\kappa$. Also $H_0$ has the period $\frac1k$ in all space variables. We claim that there are $\delta_0\in(0,1]$ and $C,\lambda>0$ such that for $\norm{h_0}_p\le\delta_0$ the solution $H$ is global and $\norm{H(t)-\Meq_H}_p\le Ce^{-\lambda t}$. If not, then for each $n$ there is a datum $h_0^n$ in our class with $\norm{h_0^n}_p\le\frac1n$ for which this fails with $C=n$ and $\lambda=\frac1n$. Here $k_n\ge n$. As in the last proof a subsequence of $H_0^n$ converges weakly, now to a function $f_0=f_0(v)$ that does not depend on $x$ and has mass at least $\frac1\kappa$. It is a planar datum, so $f_0\in\mathcal G$. By Proposition~\ref{w:prop:seq} with $a_n=1$ the solutions $H^n$ in the subsequence are global for large $n$ and satisfy the estimate with common constants, a contradiction. This proves the claim. Since $H$ keeps the period $\frac1k$, it comes from a solution $h$ on $\T^3$, and
+\[
+\norm{h(t)-\Meq_h}_p=\tfrac1k\norm{H(t/k)-\Meq_H}_p\le\tfrac Cke^{-\lambda t/k},\qquad\tfrac12\norm{h_0}_p\le\tfrac1k\le\norm{h_0}_p .
+\]
+This is the claim of the theorem, with $\frac12\lambda$ in place of $\lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{w:cor:planar}]
+If it is false, there are planar data $f_0^n$ in this class that violate the estimate with $C=n$, $\lambda=\frac1n$. A subsequence converges weakly to a planar datum with mass at least $m_0$, which is in $\mathcal G$. Proposition~\ref{w:prop:seq} gives a contradiction.
+\end{proof}
+
+\section{Newtonian hard spheres with three-dimensional profiles}\label{w:sec:newton}
+
+In this section we prove Theorem~\ref{w:thm:newton}. The argument is the one of Section~\ref{sec:D} for planar data. We say what changes for data in $\mathcal G$ and where Theorem~\ref{w:thm:weak} is used. We write $f=\pi\alpha n$. If $n$ solves the equation in \cite[(1.15)]{DHM}, that is, \eqref{eq:DHMeq}, then $f$ solves \eqref{w:eq:B}, see the first part of Section~\ref{sec:D}. So $f_0=\pi\alpha n_0\in\mathcal G$, where $\mathcal G$ belongs to some weight $p>6$.
+
+One part of the proof is of interest in itself.
+\begin{proposition}[Gaussian bound for all time]\label{w:prop:gauss}
+Let $f_0\in\mathcal G$ with $f_0\le K_0e^{-\beta_0|v|^2}$ for some $K_0,\beta_0>0$. Then there are $K,\beta>0$ with $f(t,x,v)\le Ke^{-\beta|v|^2}$ for all $t\ge0$ and almost every $(x,v)$.
+\end{proposition}
+This is \eqref{w:eq:gauss} below for $\varrho=0$. Only Step 1 and Step 3 are needed for it. Indeed, for $\varrho=0$ the two bounds in Step 3 follow from Step 1, and the space gradient is not used.
+
+\emph{Step 1. The weight.} Since $f_0$ has Gaussian decay, we may assume $p=12$. Indeed, $\norm{f(t)-\Meq_f}_{p}\to0$ for some $p>6$. So $\mathfrak n[f(t)]$ is bounded. As long as the solution exists with a finite norm $\norm\cdot_{12}$, it is equal to $f$ by uniqueness, and the growth estimate \eqref{eq:Cgrow} bounds this norm on bounded time intervals. With the local existence for the weight $12$ this shows that $f$ is bounded in $\norm\cdot_{12}$ on every bounded time interval. If $p<12$, then $\norm{f(t)-\Meq_f}_{12}\to0$ by Lemma~\ref{lem:upgrade}. If $p\ge12$, this is clear.
+
+\emph{Step 2. Smooth data.} For $\varrho\in(0,1]$ let $n_0^\varrho$ be a mollification of $n_0$ in $(x,v)$ with a smooth nonnegative kernel of integral one, supported in the ball of radius $\varrho$. Then $n_0^\varrho$ is smooth with integral one, and with constants $K_0',\beta_0'>0$ that do not depend on $\varrho$
+\begin{equation}\label{w:eq:kappa}
+n_0^\varrho+|\nabla_xn_0^\varrho|\le K_0'e^{-\beta_0'|v|^2},\qquad\int\ang v^2|n_0^\varrho-n_0|\dd x\dd v\to0\quad(\varrho\to0).
+\end{equation}
+Let $f_0^\varrho=\pi\alpha n_0^\varrho$. These data are bounded in $\norm\cdot_{12}$ and converge to $f_0$ in $L^1$, so also weakly. By Theorem~\ref{w:thm:weak} there are $\varrho_0,C,\lambda>0$ such that for $\varrho\le\varrho_0$ the solutions $f^\varrho$ are global and
+\begin{equation}\label{w:eq:uniform}
+\norm{f^\varrho(t)-\Meq_{f^\varrho}}_{12}\le Ce^{-\lambda t}\qquad(t\ge0).
+\end{equation}
+We set $f^0=f$. For $\varrho=0$ the estimate holds as well, by the same theorem with $h_0=f_0$.
+
+\emph{Step 3. A Gaussian bound for all time.} We claim that there are $K<\infty$ and $\beta\in(0,\beta_0']$, independent of $\varrho\in[0,\varrho_0]$, with
+\begin{equation}\label{w:eq:gauss}
+f^\varrho(t,x,v)\le Ke^{-\beta|v|^2}\qquad\text{for all }t\ge0\text{ and almost every }(x,v).
+\end{equation}
+For planar data this is Theorem~\ref{thm:G}. Its proof in Section~\ref{sec:G} uses the mild equation for a nonnegative solution, the conservation laws and the Gaussian bound of the datum, and besides these only the following two bounds.
+\begin{itemize}
+\item There is $C_*$ with $f^\varrho(t)\le\frac12C_*\ang v^{-12}$ for all $t\ge0$. This follows from \eqref{w:eq:uniform}, because the Maxwellians $\Meq_{f^\varrho}$ converge to $\Meq_f$ by \eqref{w:eq:kappa}.
+\item There is $C_4$ with
+\[
+\int_0^t\exp\Bigl(-\int_s^t\nu_{f^\varrho}(\tau,x+\tau v,v)\dd\tau\Bigr)\dd s\le C_4\qquad\text{for all }t\ge0\text{ and almost every }(x,v).
+\]
+By \eqref{w:eq:uniform} there are $t_1,c_0>0$, independent of $\varrho$, with $\nu_{f^\varrho}(t,x,v)\ge c_0\ang v\ge c_0$ for $t\ge t_1$. So one can take $C_4=t_1+1/c_0$.
+\end{itemize}
+The lemma on the barrier, Lemma~\ref{lem:barrier}, concerns functions of $v$ only. One chooses the radius $R$ of the barrier $\Psi$ so large, depending on $C_*$ and $C_4$, that the conditions of the proof there hold, and such that $f_0^\varrho\le\frac12\Psi$ for all $\varrho\le\varrho_0$. The iteration there, with $v\cdot\nabla_x$ in place of $v_1\partial_x$, gives $f^\varrho(t)\le\Psi$ for all $t$. The constants depend only on $C_*$, $C_4$, $\pi\alpha K_0'$ and $\beta_0'$. This proves \eqref{w:eq:gauss}.
+
+\emph{Step 4. Regularity for $\varrho>0$.} The proof of \cite[Theorem 1]{DHM} uses \cite{DHM1}, where the solution and its space gradient are assumed to be continuous and the equation is assumed to hold along every characteristic. We check this. The functions $n^\varrho=f^\varrho/(\pi\alpha)$ and $\nabla_xn^\varrho$ are continuous on $[0,\infty)\times\T^3\times\R^3$, after a change on a null set. For every $(x,v)$ the function $t\mapsto n^\varrho(t,x+tv,v)$ is continuously differentiable, and its derivative is the collision term. For planar data this is Lemma~\ref{lem:smooth}. Its proof uses the Gaussian bound \eqref{eq:Gn}, in place of which we have \eqref{w:eq:gauss} here, a contraction along characteristics, and difference quotients in the direction $x_1$. For data in three space variables one takes the difference quotients in each of the directions $x_1,x_2,x_3$.
+
+\emph{Step 5. The particle system.} Now \cite[Theorem 1]{DHM} applies to $n^\varrho$ for $0<\varrho\le\varrho_0$, with their exponent equal to $\beta/2$, with $t_{\mathrm{fin}}=T(\eps)$, and with a constant $A$ that is independent of $\varrho$ and $\eps$ and bounds $e^{\beta|v|^2}n^\varrho(t)$ and $e^{\beta|v|^2}|\nabla_xn_0^\varrho|$. The condition
+\[
+\max(1,\alpha)\max(1,A)\max(1,T(\eps))=o\bigl((\log|\log\eps|)^{1/2}\bigr)
+\]
+holds, because $\alpha$ and $A$ do not depend on $\eps$. This is where the bound uniform in time is needed. So there are an absolute $\theta_0>0$ and $\eps_0>0$, independent of $\varrho$, such that for $\eps\le\eps_0$, $t\in[0,T(\eps)]$ and all integers $1\le s\le|\log\eps|$
+\[
+\bigl\|f_s^\varrho(t)-n^\varrho(t)^{\otimes s}\mathbf 1_{\mathcal D_s}\bigr\|_{L^1}\le\eps^{\theta_0},
+\]
+where $f_s^\varrho$ are the correlation functions for the profile $n_0^\varrho$, and $\mathcal D_s$ is the set of configurations in which the distances between the $s$ points are at least $\eps$.
+
+Let $\varrho\to0$ with $\eps$ fixed. The number of spheres is bounded, the densities of the ensemble converge in $L^1$, and the flow of the particle system preserves the measure. So $f_s^\varrho(t)\to f_s(t)$ in $L^1$, as in Step 3 of the proof of Theorem~\ref{thm:D}. By the stability in $L^1$, Lemma~\ref{lem:L1stab}, and \eqref{w:eq:kappa}, $n^\varrho(t)\to n(t)$ in $L^1$. Hence the last estimate holds for $\varrho=0$.
+
+\emph{Step 6. Conclusion.} By \eqref{w:eq:gauss} the density $\int n\dd v$ is bounded. So removing the indicator function costs at most $Cs^2\eps^3$. Since $n(t)$ and $\Meq$ have integral one, a telescoping sum and \eqref{w:eq:uniform} with $\varrho=0$ give $\norm{n(t)^{\otimes s}-\Meq^{\otimes s}}_{L^1}\le s\norm{n(t)-\Meq}_{L^1}\le Cse^{-\lambda t}$. Adding these bounds proves \eqref{w:eq:newton} with any $\theta<\min(\theta_0,3)$, for small $\eps$. \qed
+
+
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
@@ -1099,7 +1457,10 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{GMM} M. P. Gualdani, S. Mischler and C. Mouhot, \emph{Factorization of non-symmetric operators and exponential $H$-theorem}, M\'em. Soc. Math. Fr. (N.S.) \textbf{153} (2017), 1--137. Theorem numbers refer to arXiv:1006.5523v3.
 \bibitem{Guo} Y. Guo, \emph{Decay and continuity of the Boltzmann equation in bounded domains}, Arch. Ration. Mech. Anal. \textbf{197} (2010), 713--809. Lemma numbers refer to arXiv:0801.1121v2.
 \bibitem{HJKLP} L. He, J.-C. Jiang, J.-I. Kim, D. Lee and S. Park, \emph{A kinetic concentration criterion for large-data Boltzmann dynamics}, arXiv:2610.12093v3, 2026.
+\bibitem{KS} G. Ko and S. Son, \emph{Global stability of the Boltzmann equation for a polyatomic gas with initial data allowing large oscillations}, arXiv:2407.13192v3, 2025.
 \bibitem{Lee} D. Lee, \emph{Constructive trend to equilibrium for low-regularity Boltzmann and BGK equations}, arXiv:2611.23902, 2026.
+\bibitem{Qi} C. Qi, \emph{Boltzmann equation and hard sphere gas with singular initial data: well-posedness, kinetic limit, and weak stability}, arXiv:2610.31570, 2026.
+\bibitem{RS} G. Raugel and G. R. Sell, \emph{Navier--Stokes equations on thin 3D domains. I. Global attractors and global regularity of solutions}, J. Amer. Math. Soc. \textbf{6} (1993), 503--568.
 \bibitem{Tar} L. Tartar, \emph{Existence globale pour un syst\`eme hyperbolique semi-lin\'eaire de la th\'eorie cin\'etique des gaz}, S\'eminaire Goulaouic--Schwartz (1975--1976), Exp. I.
 \bibitem{Ukai} S. Ukai, \emph{On the existence of global solutions of mixed problem for non-linear Boltzmann equation}, Proc. Japan Acad. \textbf{50} (1974), 179--184.
 \bibitem{Wyn} D. Wynter, \emph{Global well-posedness and large data estimates for the 1D Boltzmann equation}, arXiv:2305.07626, 2023.
