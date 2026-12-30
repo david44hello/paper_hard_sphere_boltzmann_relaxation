@@ -1,0 +1,15 @@
+paper_claim	lean_declaration	scope_class	scope_notes	comparator
+Lemma 4.1	BoltzmannRelaxation.lem_barrier	PROVED GIVEN CITED RESULTS	For R ≥ R₂, measurable h with 0 ≤ h ≤ Ψ, and |v| ≥ R: Q⁺(h, h)(v) ≤ ½ ν_h(v) Ψ(v) + C C₊ R⁻⁸ Ψ(v). Assumes ZhuCarlemanZ5.	yes
+Theorem 2.1	BoltzmannRelaxation.thm_A	PROVED GIVEN CITED RESULTS	The uniform bound for all t ≥ 0. The constant depends only on p, H₀ ≥ 0 and the moments of the datum, which has positive mass and temperature. Assumes ZhuCollisionBoundZ2, ZhuGainLossZ4, ZhuCarlemanZ5, ZhuExpGrowthZ6.	yes
+Theorem 2.4	BoltzmannRelaxation.thm_G	PROVED GIVEN CITED RESULTS	The Gaussian bound, uniform in time, with 0 < β ≤ β₀. Assumes ZhuCollisionBoundZ2, ZhuGainLossZ4, ZhuCarlemanZ5, ZhuExpGrowthZ6.	yes
+Theorem 2.2	BoltzmannRelaxation.thm_B	PROVED GIVEN CITED RESULTS	Exponential convergence in the weighted norm. The rate depends only on p and M, the constant on the solution. Assumes the four results of Zhu, GLPSPlanar, BDGainCompactness, CIPChapter3 and GLPS3DL2.	yes
+Theorem 2.3	BoltzmannRelaxation.thm_C	PROVED GIVEN CITED RESULTS	Existence, uniqueness up to null sets among solutions bounded in the norm on bounded time intervals, and exponential convergence, for measurable data h₀ ≥ 0 on 𝕋³ × ℝ³ near a planar datum with positive mass and temperature. The rate depends only on p and the Maxwellian of the perturbed datum. Assumes the same eight results as Theorem 2.2.	yes
+Theorem 2.5	BoltzmannRelaxation.thm_D	PROVED GIVEN CITED RESULTS	Both statements for the L¹ distance of the rescaled s-particle correlation functions to the product of s Maxwellians, for α > 0, a nonnegative measurable planar profile of integral one and its measurable weak derivative, both with Gaussian bounds, and for T(ε) → ∞ with T(ε) = o((log |log ε|)^(1/2)): the bound ε^θ + C s exp(−λt) for all small ε, 0 ≤ t ≤ T(ε) and 1 ≤ s ≤ |log ε|, and the limit at the time T(ε) for each fixed integer s ≥ 1. C and λ do not depend on T. Assumes the same eight results and DHMInput.	yes
+Theorem 2.6	-	NOT IN LEAN	Added in version 2 of the paper (weak perturbations). Not formalized.	no
+Theorem 2.7	-	NOT IN LEAN	Added in version 2 of the paper (thin tubes). Not formalized.	no
+Theorem 2.8	-	NOT IN LEAN	Added in version 2 of the paper (small amplitude). Not formalized.	no
+Corollary 2.9	-	NOT IN LEAN	Added in version 2 of the paper (uniform rate for planar data). Not formalized.	no
+Theorem 2.10	-	NOT IN LEAN	Added in version 2 of the paper (Newtonian hard spheres, three-dimensional profiles). Not formalized.	no
+Corollary 8.5	-	NOT IN LEAN	Added in version 2 of the paper (weak convergence on finite time intervals). Not formalized.	no
+Proposition 10.1	-	NOT IN LEAN	Added in version 2 of the paper (a uniform Gaussian bound for data with Gaussian velocity decay, planar or not, whose solutions are global and converge to equilibrium). Theorem 2.4 is the planar case. Not formalized.	no
+Sections 8 to 10	-	NOT IN LEAN	The lemmas and propositions behind the results that version 2 added. Not formalized.	no

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "BoltzmannRelaxation.lem_barrier",
+    "BoltzmannRelaxation.thm_A",
+    "BoltzmannRelaxation.thm_G",
+    "BoltzmannRelaxation.thm_B",
+    "BoltzmannRelaxation.thm_C",
+    "BoltzmannRelaxation.thm_D"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
