@@ -17,16 +17,6 @@ namespace BoltzmannRelaxation
 open MeasureTheory Filter Set
 open scoped ENNReal Topology
 
-structure IsMild3DSolOn (p T : ℝ) (h : ℝ → Torus3 × Vec3 → ℝ) : Prop where
-  meas : Measurable (Function.uncurry h)
-  nonneg : ∀ t ∈ Icc (0 : ℝ) T, ∀ xv, 0 ≤ h t xv
-  bounded : ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ Icc (0 : ℝ) T, weightedSupENN3D p (h t) ≤ ENNReal.ofReal M
-  mild_eq : ∀ᵐ xv : Torus3 × Vec3 ∂volume, ∀ t ∈ Icc (0 : ℝ) T,
-    IntervalIntegrable
-      (fun s => Q (fun u => h s ((shift3D s xv).1, u)) xv.2) volume 0 t ∧
-    h t (shift3D t xv) =
-      h 0 xv + ∫ s in (0 : ℝ)..t, Q (fun u => h s ((shift3D s xv).1, u)) xv.2
-
 private abbrev CPhase := Torus3 × Vec3
 
 private lemma c_norm_nonneg (p : ℝ) (g : CPhase → ℝ) :

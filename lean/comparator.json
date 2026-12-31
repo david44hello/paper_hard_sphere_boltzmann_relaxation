@@ -7,7 +7,15 @@
     "BoltzmannRelaxation.thm_G",
     "BoltzmannRelaxation.thm_B",
     "BoltzmannRelaxation.thm_C",
-    "BoltzmannRelaxation.thm_D"
+    "BoltzmannRelaxation.thm_D",
+    "BoltzmannRelaxation.PartII.prop_gauss",
+    "BoltzmannRelaxation.PartII.thm_newton",
+    "BoltzmannRelaxation.PartII.thm_weak",
+    "BoltzmannRelaxation.PartII.cor_planar",
+    "BoltzmannRelaxation.PartII.thm_small",
+    "BoltzmannRelaxation.PartII.finite_unit_torus",
+    "BoltzmannRelaxation.PartII.thm_tube",
+    "BoltzmannRelaxation.PartII.finite_varying"
   ],
   "definition_names": [],
   "permitted_axioms": [

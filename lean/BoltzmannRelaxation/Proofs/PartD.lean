@@ -3863,21 +3863,41 @@ private lemma d_conv_marginal
   rw [← integral_sub hx hy]
   exact abs_integral_le_integral_abs
 
-private lemma d_cutoff_eq (u : ℕ → ℝ) (M N : ℕ)
-    (hM : ∀ j > M, u j = 0) (hN : ∀ j > N, u j = 0) :
-    (∑ j ∈ Finset.range (M + 1), u j) = ∑ j ∈ Finset.range (N + 1), u j := by
-  rcases le_total M N with h | h
-  · apply Finset.sum_subset (Finset.range_mono (Nat.add_le_add_right h 1))
-    intro j _ hj
-    apply hM
-    simp only [Finset.mem_range, not_lt] at hj
-    omega
-  · symm
-    apply Finset.sum_subset (Finset.range_mono (Nat.add_le_add_right h 1))
-    intro j _ hj
-    apply hN
-    simp only [Finset.mem_range, not_lt] at hj
-    omega
+/-- At fixed diameter a finite cover by sufficiently small balls gives a packing limit. -/
+private lemma packing_limit {ε : ℝ} (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ j > N, admissibleSet j ε = ∅ := by
+  classical
+  obtain ⟨s, _, hs, hcover⟩ := (isCompact_univ (X := Torus3)).finite_cover_balls
+    (show 0 < ε / 4 by positivity)
+  letI := hs.fintype
+  refine ⟨Fintype.card s, ?_⟩
+  intro j hj
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro z hz
+  have hnear (i : Fin j) : ∃ x : s, dist (z i).1 x.val < ε / 4 := by
+    have h := hcover (mem_univ (z i).1)
+    obtain ⟨x, hx, hd⟩ := mem_iUnion₂.mp h
+    exact ⟨⟨x, hx⟩, Metric.mem_ball.mp hd⟩
+  choose center hc using hnear
+  have hinj : Function.Injective center := by
+    intro i k he
+    by_contra hne
+    have hd : dist (z i).1 (z k).1 < ε / 2 := by
+      have hi := hc i
+      rw [he] at hi
+      linarith [dist_triangle_right (z i).1 (z k).1 (center k).val, hc k]
+    have hcoord (r : Fin 3) :
+        dist ((z i).1 r) ((z k).1 r) ^ 2 ≤ (ε / 2) ^ 2 :=
+      pow_le_pow_left₀ dist_nonneg ((dist_le_pi_dist _ _ r).trans hd.le) 2
+    have hsum := Finset.sum_le_sum (s := Finset.univ) (fun r _ => hcoord r)
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      Nat.cast_ofNat] at hsum
+    apply (hz i k hne).not_gt
+    unfold torus3Dist
+    exact (Real.sqrt_lt (by positivity) hε.le).2 (hsum.trans_lt (by nlinarith [sq_pos_of_pos hε]))
+  have := Fintype.card_le_of_injective center hinj
+  rw [Fintype.card_fin] at this
+  exact hj.not_ge this
 
 private lemma d_corr_cutoff
     (dhm : DHMInput) (n : DPhase → ℝ) (α ε t : ℝ) (s N : ℕ)
@@ -3891,24 +3911,7 @@ private lemma d_corr_cutoff
               ∫ y : Fin k → DPhase,
                 Set.indicator (admissibleSet (s + k) ε) (tensorPow3D n (s + k))
                   (dhm.flow ε (-t) (s + k) (Fin.append z y)) := by
-  classical
-  obtain ⟨M, hM, hc⟩ := dhm.corr_def n α ε t s hα hε ht
-  dsimp only at hc
-  have hz : gcPartition n α ε M = gcPartition n α ε N := by
-    unfold gcPartition
-    apply d_cutoff_eq
-    · intro j hj
-      simp [hM j hj]
-    · intro j hj
-      simp [hN j hj]
-  funext z
-  rw [hc z, hz]
-  congr 1
-  apply d_cutoff_eq
-  · intro j hj
-    simp [hM (s + j) (by omega)]
-  · intro j hj
-    simp [hN (s + j) (by omega)]
+  exact funext (dhm.corr_def n α ε t s hα hε ht N hN)
 
 private lemma d_partition_pos
     (n : DPhase → ℝ) (hn : ∀ x, 0 ≤ n x)
@@ -3942,7 +3945,7 @@ private lemma d_corr_conv
     (hmg : (∫ x, g x) = 1) :
     DConv (fun k => dhm.corr (f k) α ε t s) (dhm.corr g α ε t s) := by
   classical
-  obtain ⟨N, hN, _⟩ := dhm.corr_def g α ε t s hα hε ht
+  obtain ⟨N, hN⟩ := packing_limit hε
   let I (p : DPhase → ℝ) (j : ℕ) :=
     (admissibleSet j ε).indicator (tensorPow3D p j)
   have hI (j : ℕ) : DConv (fun k => I (f k) j) (I g j) :=

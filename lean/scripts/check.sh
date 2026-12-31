@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copyright (C) Dave Goel 2026--now. See LICENSE.
-# Version 1.00. Verify the source manifest, proof library, dependencies and six theorem comparisons.
+# Version 1.20. Verify the source manifest, proof library, dependencies and 14 theorem comparisons.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 (cd .. && sha256sum --quiet -c lean/FROZEN_STATEMENTS_SHA256SUMS)
@@ -16,4 +16,4 @@ fi
 lake --no-cache build
 lake --no-cache env lean PrintAxioms.lean | python3 -B scripts/audit.py --axioms
 lake --no-cache comparator
-echo 'PASS: six proofs match the six Lean statements.'
+echo 'PASS: 14 proofs match the 14 Lean statements.'

@@ -151,7 +151,9 @@ theorem thm_D
       ∀ (α K0 β0 : ℝ) (u : Vec3) (temp : ℝ)
         (n0 : Torus1 × Vec3 → ℝ) (dn0 : Torus1 × Vec3 → ℝ),
         0 < α → 0 < K0 → 0 < β0 → 0 < temp →
-        PlanarDatum 12 n0 1 u temp →
+        Measurable n0 → (∀ z, 0 ≤ n0 z) →
+        mass1D n0 = 1 → momentum1D n0 = (1 : ℝ) • u →
+        energy1D n0 = (1 : ℝ) * (‖u‖ ^ 2 + 3 * temp) →
         Measurable dn0 →
         -- Weak derivative relation in `x₁`
         (∀ φ : ℝ → ℝ, ContDiff ℝ 1 φ → Function.Periodic φ 1 →
@@ -178,7 +180,20 @@ theorem thm_D
               (fun ε => ∫ z : Fin s → Torus3 × Vec3,
                 |dhm.corr (liftPlanar n0) α ε (T ε) s z -
                   tensorPowVel (maxwellian 1 u temp) s z|)
-              (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) :=
-  thm_D_proved hZ2 hZ4 hZ5 hZ6 hGLPS hBD hCIP hGLPS3 dhm
+              (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) := by
+  obtain ⟨θ, hθ, hθ'⟩ := thm_D_proved hZ2 hZ4 hZ5 hZ6 hGLPS hBD hCIP hGLPS3 dhm
+  refine ⟨θ, hθ, ?_⟩
+  intro α K0 β0 u temp n0 dn0 hα hK hβ ht hm hn hmass hmom hen hdn hd hg
+  have hw : weightedSupENN1D 12 n0 < ⊤ := by
+    obtain ⟨A, _, hA⟩ := gaussian_weighted_bound (by norm_num : (0:ℝ) ≤ 12) hK hβ
+    refine lt_of_le_of_lt (b := ENNReal.ofReal A) ?_ ENNReal.ofReal_lt_top
+    refine essSup_le_of_ae_le _ ?_
+    filter_upwards [hg] with z hz
+    apply ENNReal.ofReal_le_ofReal
+    rw [abs_of_nonneg (hn z)]
+    exact (mul_le_mul_of_nonneg_left ((le_add_of_nonneg_right (abs_nonneg _)).trans hz)
+      (Real.rpow_nonneg (ang_pos z.2).le (12 : ℝ))).trans (hA z.2)
+  exact hθ' α K0 β0 u temp n0 dn0 hα hK hβ ht
+    ⟨by norm_num, hm, hn, zero_lt_one, ht, hw, hmass, hmom, hen⟩ hdn hd hg
 
 end BoltzmannRelaxation

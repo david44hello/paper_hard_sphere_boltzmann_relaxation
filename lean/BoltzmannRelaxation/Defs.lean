@@ -534,8 +534,8 @@ noncomputable def gcPartition (n0 : Torus3 × Vec3 → ℝ) (α ε : ℝ) (Nmax 
 /-- **Deng–Hani–Ma (`arXiv:2503.01800`, Definitions 1.1, 1.3 & Theorem 1):**
 The flow `flow ε t N` of `N` spheres is a parameter. Of the flow itself only the preservation of
 Lebesgue measure on `(𝕋³ × ℝ³)^N` is required. The rescaled `s`-particle correlation functions
-`corr` are given by the flow as in `[DHM, Definition 1.3]`, with finite sums, since `𝒟_N(ε)` is
-empty for large `N`. No continuity property is assumed. The field `thm1` is Theorem 1 of
+`corr` are given by the flow as in `[DHM, Definition 1.3]`, with the sums evaluated at any
+valid packing cutoff. The proof supplies the cutoff. No continuity property is assumed. The field `thm1` is Theorem 1 of
 Deng–Hani–Ma for these functions. -/
 structure DHMInput where
   /-- The flow of `N` spheres of diameter `ε` on `𝕋³`. The intended example is the Newtonian flow
@@ -546,7 +546,7 @@ structure DHMInput where
   corr : (Torus3 × Vec3 → ℝ) → ℝ → ℝ → ℝ → (s : ℕ) → (Fin s → Torus3 × Vec3) → ℝ
   corr_def :
     ∀ (n0 : Torus3 × Vec3 → ℝ) (α ε t : ℝ) (s : ℕ), 0 < α → 0 < ε → 0 ≤ t →
-      ∃ Nmax : ℕ, (∀ N > Nmax, admissibleSet N ε = ∅) ∧
+      ∀ Nmax : ℕ, (∀ N > Nmax, admissibleSet N ε = ∅) →
         let Z := gcPartition n0 α ε Nmax
         ∀ z : Fin s → Torus3 × Vec3,
           corr n0 α ε t s z =
@@ -583,4 +583,312 @@ structure DHMInput where
                       Set.indicator (admissibleSet s ε) (tensorPow3D (n t) s) z|)
                     ≤ ε ^ θ0
 
+namespace PartII
+
+open MeasureTheory Filter Set
+open scoped ENNReal Topology
+
+/-- Displacement in one periodic coordinate. -/
+def axis (j : Fin 3) (r : ℝ) : Torus3 := fun i => if i = j then (r : Torus1) else 0
+abbrev SpacePoint := Torus3 × Vec3
+
+/-- Periodic weak derivative on a.e. coordinate circle, parameterized by a base point. -/
+def WeakGradient (p : SpacePoint → ℝ) (dp : SpacePoint → Vec3) : Prop :=
+  ∀ i : Fin 3, ∀ φ : ℝ → ℝ, ContDiff ℝ 1 φ → Function.Periodic φ 1 →
+    ∀ᵐ y : SpacePoint ∂volume,
+      (∫ t in Ioc (0 : ℝ) 1, p ((axis i t, (0 : Vec3)) + y) * deriv φ t) =
+        -∫ t in Ioc (0 : ℝ) 1, dp ((axis i t, (0 : Vec3)) + y) i * φ t
+
+/-- Proposition 10.1. A nonnegative mild solution converging at any weight p > 6
+retains a Gaussian velocity bound uniformly for all nonnegative times.
+The Maxwellian need only have positive mass and temperature. -/
+def GaussianBound : Prop :=
+  ∀ (hZ4 : ZhuGainLossZ4) (hZ5 : ZhuCarlemanZ5)
+    {p m θ K₀ β₀ : ℝ} {u : Vec3} (hp : 6 < p) (hm : 0 < m) (hθ : 0 < θ)
+    (hK : 0 < K₀) (hβ : 0 < β₀) {f : ℝ → Torus3 × Vec3 → ℝ}
+    (hs : IsMild3DSol p f)
+    (hi : ∀ᵐ z ∂volume, f 0 z ≤ K₀ * Real.exp (-β₀ * ‖z.2‖ ^ 2))
+    (hc : Tendsto (fun t => weightedNorm3D p (fun z => f t z - maxwellian m u θ z.2))
+        atTop (𝓝 0)),
+    ∃ K β : ℝ, 0 < K ∧ 0 < β ∧ β ≤ β₀ ∧
+      ∀ t ≥ 0, ∀ᵐ z ∂volume, f t z ≤ K * Real.exp (-β * ‖z.2‖ ^ 2)
+
+/-- Theorem 2.10. The limiting Maxwellian has the moments of the unit-mass
+profile. The absolute power is chosen before the profile and the collision rate.
+The exponential constants are chosen before the observation window. -/
+def NewtonianRelaxation : Prop :=
+  ∀
+    (hZ4 : ZhuGainLossZ4) (hZ5 : ZhuCarlemanZ5)
+    (hCIP : CIPChapter3) (hGLPS3 : GLPS3DL2)
+    (dhm : DHMInput),
+    ∃ θ : ℝ, 0 < θ ∧
+      ∀ (α : ℝ) (n0 : Torus3 × Vec3 → ℝ) (u : Vec3) (temp : ℝ),
+        0 < α → Measurable n0 → (∀ z, 0 ≤ n0 z) → HasMoments3D n0 1 u temp →
+        (∃ (K0 β0 : ℝ) (dn0 : Torus3 × Vec3 → Vec3), 0 < K0 ∧ 0 < β0 ∧
+          Measurable dn0 ∧ WeakGradient n0 dn0 ∧
+          ∀ᵐ z ∂volume, n0 z + ‖dn0 z‖ ≤ K0 * Real.exp (-β0 * ‖z.2‖ ^ 2)) →
+        (∃ (p : ℝ) (f : ℝ → Torus3 × Vec3 → ℝ), 6 < p ∧ IsMild3DSol p f ∧
+          f 0 = (fun z => Real.pi * α * n0 z) ∧
+          Tendsto (fun t => weightedNorm3D p
+            (fun z => f t z - maxwellian (Real.pi * α) u temp z.2)) atTop (𝓝 0)) →
+        ∃ (C lam : ℝ), 0 < C ∧ 0 < lam ∧
+        ∀ T : ℝ → ℝ,
+        Tendsto T (nhdsWithin 0 (Ioi 0)) atTop →
+        Tendsto (fun ε => T ε / Real.sqrt (Real.log |Real.log ε|))
+          (nhdsWithin 0 (Ioi 0)) (nhds 0) →
+        ∃ ε0 : ℝ, 0 < ε0 ∧
+          (∀ ε ∈ Ioo (0 : ℝ) ε0,
+            ∀ t ∈ Icc (0 : ℝ) (T ε),
+              ∀ s : ℕ, 1 ≤ s → (s : ℝ) ≤ |Real.log ε| →
+                (∫ z : Fin s → Torus3 × Vec3,
+                  |dhm.corr n0 α ε t s z -
+                    tensorPowVel (maxwellian 1 u temp) s z|)
+                  ≤ ε ^ θ + C * (s : ℝ) * Real.exp (-lam * t)) ∧
+          (∀ s : ℕ, 1 ≤ s →
+            Tendsto
+              (fun ε => ∫ z : Fin s → Torus3 × Vec3,
+                |dhm.corr n0 α ε (T ε) s z -
+                  tensorPowVel (maxwellian 1 u temp) s z|)
+              (nhdsWithin 0 (Ioi 0)) (nhds 0))
+
+end PartII
+
+open Filter Set
+open scoped Topology
+
+structure IsMild3DSolOn (p T : ℝ) (h : ℝ → Torus3 × Vec3 → ℝ) : Prop where
+  meas : Measurable (Function.uncurry h)
+  nonneg : ∀ t ∈ Icc (0 : ℝ) T, ∀ xv, 0 ≤ h t xv
+  bounded : ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ Icc (0 : ℝ) T, weightedSupENN3D p (h t) ≤ ENNReal.ofReal M
+  mild_eq : ∀ᵐ xv : Torus3 × Vec3 ∂volume, ∀ t ∈ Icc (0 : ℝ) T,
+    IntervalIntegrable
+      (fun s => Q (fun u => h s ((shift3D s xv).1, u)) xv.2) volume 0 t ∧
+    h t (shift3D t xv) =
+      h 0 xv + ∫ s in (0 : ℝ)..t, Q (fun u => h s ((shift3D s xv).1, u)) xv.2
+
+namespace PartII
+
+open MeasureTheory Filter Set
+open scoped ENNReal Topology
+
+/-- A datum in Sections 8–10. The finite bound is on the extended norm. -/
+structure Datum (p : ℝ) (g : Torus3 × Vec3 → ℝ) : Prop where
+  meas : Measurable g
+  nonneg : ∀ z, 0 ≤ g z
+  mass : 0 < mass3D g
+  finite : weightedSupENN3D p g < ⊤
+
+/-- Membership of the global relaxation class at the indicated weight. -/
+def Good (p : ℝ) (g : Torus3 × Vec3 → ℝ) : Prop :=
+  Datum p g ∧ ∃ (f : ℝ → Torus3 × Vec3 → ℝ) (m : ℝ) (u : Vec3) (θ : ℝ),
+    IsMild3DSol p f ∧ f 0 = g ∧ HasMoments3D g m u θ ∧
+    Tendsto (fun t => weightedNorm3D p (fun z => f t z - maxwellian m u θ z.2)) atTop (𝓝 0)
+
+/-- Existence, uniqueness up to a null set at each time, and a specified exponential estimate. -/
+def Relaxes (p C rate : ℝ) (g : Torus3 × Vec3 → ℝ) : Prop :=
+  ∃ (f : ℝ → Torus3 × Vec3 → ℝ) (m : ℝ) (u : Vec3) (θ : ℝ),
+    IsMild3DSol p f ∧ f 0 = g ∧ HasMoments3D g m u θ ∧
+    (∀ k, IsMild3DSol p k → k 0 = g → ∀ t ≥ 0, k t =ᵐ[volume] f t) ∧
+    ∀ t ≥ 0, weightedSupENN3D p (fun z => f t z - maxwellian m u θ z.2) ≤
+      ENNReal.ofReal (C * Real.exp (-rate * t))
+
+/-- Weak convergence against continuous compactly supported functions. -/
+def WeakTo (h : ℕ → Torus3 × Vec3 → ℝ) (g : Torus3 × Vec3 → ℝ) : Prop :=
+  ∀ φ : Torus3 × Vec3 → ℝ, Continuous φ → HasCompactSupport φ →
+    Tendsto (fun n => ∫ z, (h n z - g z) * φ z) atTop (𝓝 0)
+
+/-- Uniform stabilization along a sequence bounded at weight p. -/
+def Stabilizes (p : ℝ) (h : ℕ → Torus3 × Vec3 → ℝ) : Prop :=
+  ∃ C rate : ℝ, 0 < C ∧ 0 < rate ∧ ∀ᶠ n in atTop, Relaxes p C rate (h n)
+
+/-- Finite tests for a neighborhood of a fixed datum. -/
+def TestNeighborhood (p M : ℝ) (g : Torus3 × Vec3 → ℝ) : Prop :=
+  ∃ (J : ℕ) (φ : Fin J → Torus3 × Vec3 → ℝ) (δ C rate : ℝ),
+    (∀ j, Continuous (φ j) ∧ HasCompactSupport (φ j)) ∧
+    0 < δ ∧ 0 < C ∧ 0 < rate ∧
+    ∀ h, Datum p h → weightedSupENN3D p h ≤ ENNReal.ofReal M →
+      (∀ j, |∫ z, (h z - g z) * φ j z| ≤ δ) → Good p h ∧ Relaxes p C rate h
+
+noncomputable abbrev stMeasure : Measure (ℝ × Torus3 × Vec3) :=
+  (volume.restrict (Ioo (0 : ℝ) 1)).prod volume
+
+noncomputable abbrev txMeasure : Measure (ℝ × Torus3) :=
+  (volume.restrict (Ioo (0 : ℝ) 1)).prod volume
+
+/-- Local velocity averaging of Golse, Lions, Perthame and Sentis on the
+three-torus. The transport equation holds on the physical time interval [0,T].
+Tests and the time cutoff use the normalized coordinate s = t/T. We use only
+bounded profiles and sources, so on each compact velocity set both are in L². -/
+def GLPSLocalBounded : Prop :=
+  ∀ (T B : ℝ), 0 < T → 0 ≤ B →
+  ∀ (g : ℕ → ℝ → Torus3 × Vec3 → ℝ) (S : ℕ → ℝ × Torus3 × Vec3 → ℝ),
+    (∀ n, Measurable (Function.uncurry (g n))) → (∀ n, Measurable (S n)) →
+    (∀ n, ∀ t ∈ Icc (0 : ℝ) T, ∀ᵐ z ∂volume, |g n t z| ≤ B ∧ |S n (t,z)| ≤ B) →
+    (∀ n, ∀ᵐ z ∂volume, ∀ t ∈ Icc (0 : ℝ) T,
+      IntervalIntegrable (fun s => S n (s,shift3D s z)) volume 0 t ∧
+      g n t (shift3D t z) = g n 0 z + ∫ s in (0 : ℝ)..t, S n (s,shift3D s z)) →
+    (∀ ψ : ℝ × Torus3 × Vec3 → ℝ, Integrable ψ stMeasure →
+      Tendsto (fun n => ∫ z, g n (T*z.1) z.2 * ψ z ∂stMeasure) atTop (𝓝 0)) →
+    ∀ (φ : Vec3 → ℝ) (χ : ℝ → ℝ), Continuous φ → HasCompactSupport φ →
+      ContDiff ℝ 1 χ → tsupport χ ⊆ Ioo (0:ℝ) 1 →
+      Tendsto (fun n => ∫⁻ tx : ℝ × Torus3, ENNReal.ofReal
+        (|χ tx.1| * |∫ v, g n (T*tx.1) (tx.2,v) * φ v|) ∂txMeasure) atTop (𝓝 0)
+
+/-- Relative transverse transport speed on the unit torus. -/
+class Stretch where
+  factor : ℝ
+  ge : 1 ≤ factor
+
+section
+variable [speed : Stretch]
+
+def multiplier (i : Fin 3) : ℝ := if i = 0 then 1 else speed.factor
+
+def v_shift3D (t : ℝ) (xv : Torus3 × Vec3) : Torus3 × Vec3 :=
+  (fun i => xv.1 i + ((t * (multiplier i * xv.2 i) : ℝ) : Torus1),xv.2)
+
+structure v_IsMild3DSol (p : ℝ) (h : ℝ → Torus3 × Vec3 → ℝ) : Prop where
+  meas : Measurable (Function.uncurry h)
+  nonneg : ∀ t ≥ 0, ∀ xv, 0 ≤ h t xv
+  bounded_on_Icc : ∀ T ≥ 0, ∃ M : ℝ, 0 ≤ M ∧
+    ∀ t ∈ Set.Icc (0 : ℝ) T, weightedSupENN3D p (h t) ≤ ENNReal.ofReal M
+  mild_eq : ∀ᵐ xv : Torus3 × Vec3 ∂volume, ∀ t ≥ 0,
+    IntervalIntegrable
+      (fun s => Q (fun u => h s ((v_shift3D s xv).1, u)) xv.2) volume 0 t ∧
+    h t (v_shift3D t xv) =
+      h 0 xv + ∫ s in (0 : ℝ)..t, Q (fun u => h s ((v_shift3D s xv).1, u)) xv.2
+
+structure v_IsMild3DSolOn (p T : ℝ) (h : ℝ → Torus3 × Vec3 → ℝ) : Prop where
+  meas : Measurable (Function.uncurry h)
+  nonneg : ∀ t ∈ Icc (0 : ℝ) T, ∀ xv, 0 ≤ h t xv
+  bounded : ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ Icc (0 : ℝ) T, weightedSupENN3D p (h t) ≤ ENNReal.ofReal M
+  mild_eq : ∀ᵐ xv : Torus3 × Vec3 ∂volume, ∀ t ∈ Icc (0 : ℝ) T,
+    IntervalIntegrable
+      (fun s => Q (fun u => h s ((v_shift3D s xv).1, u)) xv.2) volume 0 t ∧
+    h t (v_shift3D t xv) =
+      h 0 xv + ∫ s in (0 : ℝ)..t, Q (fun u => h s ((v_shift3D s xv).1, u)) xv.2
+
+def v_Relaxes (p C rate : ℝ) (g : Torus3 × Vec3 → ℝ) : Prop :=
+  ∃ (f : ℝ → Torus3 × Vec3 → ℝ) (m : ℝ) (u : Vec3) (θ : ℝ),
+    v_IsMild3DSol p f ∧ f 0 = g ∧ HasMoments3D g m u θ ∧
+    (∀ k, v_IsMild3DSol p k → k 0 = g → ∀ t ≥ 0, k t =ᵐ[volume] f t) ∧
+    ∀ t ≥ 0, weightedSupENN3D p (fun z => f t z - maxwellian m u θ z.2) ≤
+      ENNReal.ofReal (C * Real.exp (-rate * t))
+
+end
+
+/-- Fixed-speed local velocity averaging (Golse, Lions, Perthame and
+Sentis, Theorem 1, specialized to the periodic spatial domain).
+With all velocities in a common ball and bounded L² norms of the
+profiles and their transport derivatives, weak convergence of
+densities gives strong local L² convergence, hence also L¹.
+Time in the integrals is normalized to the unit interval. -/
+def GLPSFixedMoments : Prop :=
+  ∀ (T R : ℝ), 0 < T → 0 < R →
+  ∀ (F S : ℕ → ℝ → Torus3 × Vec3 → ℝ),
+    (∀ n, Measurable (Function.uncurry (F n))) →
+    (∀ n, Measurable (Function.uncurry (S n))) →
+    (∀ n t (z : Torus3 × Vec3), R < ‖z.2‖ → F n t z = 0 ∧ S n t z = 0) →
+    (∀ n, ∀ᵐ z ∂volume, ∀ t ∈ Icc (0:ℝ) T,
+      IntervalIntegrable (fun s => S n s (shift3D s z)) volume 0 t ∧
+      F n t (shift3D t z) = F n 0 z + ∫ s in (0:ℝ)..t, S n s (shift3D s z)) →
+    (∃ B : ℝ≥0∞, B < ⊤ ∧ ∀ᶠ n in atTop,
+      (∫⁻ t in Ioo (0:ℝ) 1, ∫⁻ z, ENNReal.ofReal ((F n (T*t) z)^2)) ≤ B ∧
+      (∫⁻ t in Ioo (0:ℝ) 1, ∫⁻ z, ENNReal.ofReal ((S n (T*t) z)^2)) ≤ B) →
+    ∀ H : ℝ × Torus3 → ℝ, Integrable H txMeasure →
+    let err := fun n (tx : ℝ × Torus3) => (∫ v, F n (T*tx.1) (tx.2,v)) - H tx
+    (∀ ψ : ℝ × Torus3 → ℝ, Continuous ψ →
+      Tendsto (fun n => ∫ x, ψ x * err n x ∂txMeasure) atTop (𝓝 0)) →
+    ∀ χ : ℝ → ℝ, ContDiff ℝ 1 χ → tsupport χ ⊆ Ioo (0:ℝ) 1 →
+      Tendsto (fun n => ∫⁻ x : ℝ × Torus3, ENNReal.ofReal ((χ x.1 * err n x)^2) ∂txMeasure) atTop (𝓝 0) ∧
+      Tendsto (fun n => ∫⁻ x : ℝ × Torus3, ENNReal.ofReal (|χ x.1| * |err n x|) ∂txMeasure) atTop (𝓝 0)
+
+/-- Normalized coordinates (x₁,x₂/ε,x₃/ε) on the rectangular torus.
+The measure on the unit torus gives exactly the mean per unit volume. -/
+def TubeRelaxes (ε p C r : ℝ) (g : Torus3 × Vec3 → ℝ) : Prop :=
+  ∃ a : Stretch, a.factor = ε⁻¹ ∧ @v_Relaxes a p C r g
+
+/-- Theorem 2.6. -/
+def Statement_thm_weak : Prop :=
+  ∀ (hZ4 : ZhuGainLossZ4) (hZ5 : ZhuCarlemanZ5)
+    (hBD : BDGainCompactness) (hGLPS : GLPSLocalBounded)
+    (hCIP : CIPChapter3) (hGLPS3 : GLPS3DL2)
+    {p M : ℝ} {g : Torus3 × Vec3 → ℝ} (hp : 6 < p) (hM : 0 < M)
+    (hg : Good p g),
+    TestNeighborhood p M g
+
+/-- Corollary 2.9. -/
+def Statement_cor_planar : Prop :=
+  ∀ (hZ2 : ZhuCollisionBoundZ2) (hZ4 : ZhuGainLossZ4)
+    (hZ5 : ZhuCarlemanZ5) (hZ6 : ZhuExpGrowthZ6)
+    (hGLPS : GLPSPlanar) (hBD : BDGainCompactness)
+    (hCIP : CIPChapter3) (hGLPS3 : GLPS3DL2)
+    (hLocal : GLPSLocalBounded) {p M m0 : ℝ} (hp : 6 < p) (hM : 0 < M) (hm0 : 0 < m0),
+    ∃ C rate : ℝ, 0 < C ∧ 0 < rate ∧
+      ∀ g : Torus1 × Vec3 → ℝ, Measurable g → (∀ z, 0 ≤ g z) →
+      weightedSupENN1D p g ≤ ENNReal.ofReal M → m0 ≤ mass1D g →
+      Relaxes p C rate (liftPlanar g) ∧
+      ∃ (f : ℝ → Torus1 × Vec3 → ℝ) (m : ℝ) (u : Vec3) (θ : ℝ),
+        IsMildPlanarSol p f ∧ f 0 = g ∧ PlanarDatum p g m u θ ∧
+        ∀ t ≥ 0, weightedSupENN1D p (fun z => f t z - maxwellian m u θ z.2) ≤
+          ENNReal.ofReal (C * Real.exp (-rate * t))
+
+/-- Theorem 2.8. -/
+def Statement_thm_small : Prop :=
+  ∀ (hZ2 : ZhuCollisionBoundZ2) (hZ4 : ZhuGainLossZ4)
+    (hZ5 : ZhuCarlemanZ5) (hZ6 : ZhuExpGrowthZ6)
+    (hGLPS : GLPSPlanar) (hBD : BDGainCompactness)
+    (hCIP : CIPChapter3) (hGLPS3 : GLPS3DL2)
+    (hLocal : GLPSLocalBounded) {p κ : ℝ} (hp : 6 < p) (hκ : 1 ≤ κ),
+    ∃ δ C r : ℝ, 0 < δ ∧ 0 < C ∧ 0 < r ∧
+      ∀ g : Torus3 × Vec3 → ℝ, Datum p g → weightedNorm3D p g ≤ δ →
+      weightedNorm3D p g ≤ κ * mass3D g →
+      Relaxes p (C * weightedNorm3D p g) (r * weightedNorm3D p g) g
+
+/-- Corollary 8.5 (fixed torus). -/
+def Statement_finite_unit_torus : Prop :=
+  ∀ (hZ4 : ZhuGainLossZ4) (hZ5 : ZhuCarlemanZ5)
+    (hBD : BDGainCompactness) (hGLPS : GLPSLocalBounded)
+    {p T M : ℝ} {f : ℝ → Torus3 × Vec3 → ℝ} {h : ℕ → Torus3 × Vec3 → ℝ}
+    (hp : 6 < p) (hT : 0 < T) (hf : IsMild3DSolOn p T f)
+    (hm : ∀ n, Measurable (h n)) (hn : ∀ n z, 0 ≤ h n z)
+    (hb : ∀ n, weightedSupENN3D p (h n) ≤ ENNReal.ofReal M)
+    (hw : WeakTo h (f 0)),
+    ∃ (P : ℝ) (u : ℕ → ℝ → Torus3 × Vec3 → ℝ), 0 < P ∧
+      (∀ᶠ n in atTop, IsMild3DSolOn p T (u n) ∧ u n 0 = h n ∧
+        ∀ t ∈ Icc (0 : ℝ) T, weightedSupENN3D p (u n t) ≤ ENNReal.ofReal P) ∧
+      ∀ t ∈ Icc (0 : ℝ) T, WeakTo (fun n => u n t) (f t)
+
+/-- Theorem 2.7. -/
+def Statement_thm_tube : Prop :=
+  ∀ (hZ2 : ZhuCollisionBoundZ2) (hZ4 : ZhuGainLossZ4)
+    (hZ5 : ZhuCarlemanZ5) (hZ6 : ZhuExpGrowthZ6)
+    (hBD : BDGainCompactness)
+    (hCIP : CIPChapter3) (hav : GLPSFixedMoments)
+    {p M m0 : ℝ} (hp : 6 < p) (hM : 0 < M) (hm0 : 0 < m0),
+    ∃ ε₀ C r : ℝ, 0 < ε₀ ∧ 0 < C ∧ 0 < r ∧
+      ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ → ∀ g : Torus3 × Vec3 → ℝ,
+        Measurable g → (∀ z, 0 ≤ g z) →
+        weightedSupENN3D p g ≤ ENNReal.ofReal M → m0 ≤ mass3D g →
+        TubeRelaxes ε p C r g
+
+/-- Corollary 8.5 (varying speeds). -/
+def Statement_finite_varying : Prop :=
+  ∀ (hZ4 : ZhuGainLossZ4) (hZ5 : ZhuCarlemanZ5) (hZ6 : ZhuExpGrowthZ6)
+    (hBD : BDGainCompactness) (hav : GLPSFixedMoments)
+    {a : ℕ → Stretch} {b : Stretch}
+    (ha : Tendsto (fun n => (a n).factor) atTop (𝓝 b.factor))
+    (ha2 : ∀ n, (a n).factor ≤ 2)
+    {p T M : ℝ} {f : ℝ → Torus3 × Vec3 → ℝ} {h : ℕ → Torus3 × Vec3 → ℝ}
+    (hp : 6 < p) (hT : 0 < T) (hf : @v_IsMild3DSolOn b p T f)
+    {g : Torus1 × Vec3 → ℝ} (h0 : f 0 = liftPlanar g) (hg : 0 < mass1D g)
+    (hm : ∀ n, Measurable (h n)) (hn : ∀ n z, 0 ≤ h n z)
+    (hb : ∀ n, weightedSupENN3D p (h n) ≤ ENNReal.ofReal M)
+    (hw : WeakTo h (f 0)),
+    ∃ (P : ℝ) (u : ℕ → ℝ → Torus3 × Vec3 → ℝ), 0 < P ∧
+      (∀ᶠ n in atTop, @v_IsMild3DSolOn (a n) p T (u n) ∧ u n 0 = h n ∧
+        ∀ t ∈ Icc (0 : ℝ) T, weightedSupENN3D p (u n t) ≤ ENNReal.ofReal P) ∧
+      ∀ t ∈ Icc (0 : ℝ) T, WeakTo (fun n => u n t) (f t)
+
+end PartII
 end BoltzmannRelaxation

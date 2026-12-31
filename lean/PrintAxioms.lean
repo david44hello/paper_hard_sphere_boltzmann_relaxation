@@ -14,3 +14,19 @@ import BoltzmannRelaxation
 #print axioms BoltzmannRelaxation.thm_C
 #check @BoltzmannRelaxation.thm_D
 #print axioms BoltzmannRelaxation.thm_D
+#check @BoltzmannRelaxation.PartII.prop_gauss
+#print axioms BoltzmannRelaxation.PartII.prop_gauss
+#check @BoltzmannRelaxation.PartII.thm_newton
+#print axioms BoltzmannRelaxation.PartII.thm_newton
+#check @BoltzmannRelaxation.PartII.thm_weak
+#print axioms BoltzmannRelaxation.PartII.thm_weak
+#check @BoltzmannRelaxation.PartII.cor_planar
+#print axioms BoltzmannRelaxation.PartII.cor_planar
+#check @BoltzmannRelaxation.PartII.thm_small
+#print axioms BoltzmannRelaxation.PartII.thm_small
+#check @BoltzmannRelaxation.PartII.finite_unit_torus
+#print axioms BoltzmannRelaxation.PartII.finite_unit_torus
+#check @BoltzmannRelaxation.PartII.thm_tube
+#print axioms BoltzmannRelaxation.PartII.thm_tube
+#check @BoltzmannRelaxation.PartII.finite_varying
+#print axioms BoltzmannRelaxation.PartII.finite_varying

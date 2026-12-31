@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (C) Dave Goel 2026--now. See LICENSE.
-# Version 1.00. Match the declared targets to the map, statement file and printed axioms.
+# Version 1.20. Match the declared targets to the map, statement file and printed axioms.
 import csv
 import json
 from pathlib import Path
@@ -19,7 +19,7 @@ def require(ok, reason):
 def targets():
     config = json.loads((ROOT / "comparator.json").read_text())
     names = config["theorem_names"]
-    require(len(set(names)) == len(names) == 6, "Expected six distinct targets")
+    require(len(set(names)) == len(names) == 14, "Expected 14 distinct targets")
     require(set(config["permitted_axioms"]) == FOUNDATIONS, "Unexpected axiom policy")
     return names
 

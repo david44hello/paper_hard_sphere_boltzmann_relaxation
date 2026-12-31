@@ -6120,7 +6120,7 @@ private lemma dissipTerm_lsc_nonneg {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z)
           exact (ENNReal.ofReal_lt_ofReal_iff (by linarith [M.coe_nonneg])).mpr hval
       exact le_antisymm le_top (by simpa using hlim_top.liminf_eq.ge)
   · rcases eq_or_lt_of_le hz with rfl | hzpos
-    · -- `y > 0, z = 0`: symmetric by `dissipTerm_symm`
+    · -- `y > 0, z = 0`: by symmetry of `dissipTerm` as shown below
       have hsymm : ∀ a b : ℝ, dissipTerm a b = dissipTerm b a := by
         intro a b; unfold dissipTerm
         by_cases h1 : a = 0 ∧ b = 0
