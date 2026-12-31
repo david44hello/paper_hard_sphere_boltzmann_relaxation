@@ -1,0 +1,114 @@
+version: "v0.4"
+project:
+  name: "Exponential relaxation for hard-sphere Boltzmann gases given kinetic estimates and collision invariants"
+  description: >-
+    Theorems 2.1 to 2.4, Theorems 2.6 to 2.8 and Corollary 2.9 of version 2. For the hard-sphere Boltzmann equation on the torus, the proofs give uniform bounds, exponential relaxation, propagation of Gaussian velocity bounds and stability under three-dimensional perturbations of planar data. They give stability under weak perturbations of relaxing data, uniform decay for thin square tubes, amplitude-dependent decay for small data of bounded norm-to-mass ratio, and uniform constants for bounded planar data of mass bounded below.
+    Each comparison assumes named outside estimates or classification results. The selection covers the kinetic equation. The particle-system theorems are outside this entry.
+  authors: ["Dave Goel"]
+  responsible_maintainers: ["Dave Goel"]
+  license: CC-BY-NC-SA-4.0
+classification:
+  arxiv: ["math.AP", "math-ph"]
+  msc2020: ["35Q20", "82C40", "35B40", "76P05"]
+sources:
+  - title: "Hard-Sphere Boltzmann Gases Varying in One Direction Relax Exponentially Fast, However Far From Equilibrium They Start"
+    authors: ["Dave Goel"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25767899"
+    location: "https://doi.org/10.5281/zenodo.25771235"
+    relationship: formalizes
+    note: "Version 2. The comparisons cover eight results on the kinetic equation."
+  - title: "Unconditional pointwise bounds for the hard-sphere Boltzmann equation in space dimension one"
+    authors: ["Y. Zhu"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.02164v1"
+    relationship: other
+    note: "Supplies hypotheses ZhuCollisionBoundZ2, ZhuGainLossZ4, ZhuCarlemanZ5 and ZhuExpGrowthZ6 (Zhu 2026, Lemmas 3.2 and 4.1, equation (4.1), Theorem 1.1 and Corollary 1.2)."
+  - title: "Regularity of the moments of the solution of a transport equation"
+    authors: ["F. Golse", "P.-L. Lions", "B. Perthame", "R. Sentis"]
+    type: paper
+    id: "https://doi.org/10.1016/0022-1236(88)90051-1"
+    location: "Journal of Functional Analysis 76 (1988), 110–125"
+    relationship: other
+    note: "Supplies fixed-speed velocity-averaging hypotheses GLPSPlanar, GLPS3DL2, GLPSLocalBounded and GLPSFixedMoments (Theorem 1). The change to varying speeds is proved in Lean."
+  - title: "A proof of the smoothing properties of the positive part of Boltzmann's kernel"
+    authors: ["F. Bouchut", "L. Desvillettes"]
+    type: paper
+    id: "https://doi.org/10.4171/RMI/233"
+    location: "Revista Matemática Iberoamericana 14 (1998), 47–61"
+    relationship: other
+    note: "Supplies hypothesis BDGainCompactness (Theorem 2.1, velocity smoothing of the gain term)."
+  - title: "The mathematical theory of dilute gases"
+    authors: ["C. Cercignani", "R. Illner", "M. Pulvirenti"]
+    type: book
+    id: "https://doi.org/10.1007/978-1-4612-4206-2"
+    location: "Applied Mathematical Sciences 106, Springer, 1994"
+    relationship: other
+    note: "Supplies hypothesis CIPChapter3 (Sections 3.1 and 3.2, equations (1.13), (1.14) and (2.6), collision invariant classification)."
+related_formalizations:
+  - id: "https://github.com/david44hello/paper_hard_sphere_boltzmann_relaxation/tree/8a90a33a7235969a92cb242130ba731c7d63d7d1/lean"
+    relationship: builds-on
+    note: "Uses the earlier planar and strong perturbation proofs from the same paper."
+status:
+  scope: >-
+    Theorems 2.1 to 2.4, Theorems 2.6 to 2.8 and Corollary 2.9 of version 2. For the hard-sphere Boltzmann equation on the torus, the proofs give uniform bounds, exponential relaxation, propagation of Gaussian velocity bounds and stability under three-dimensional perturbations of planar data. They give stability under weak perturbations of relaxing data, uniform decay for thin square tubes, amplitude-dependent decay for small data of bounded norm-to-mass ratio, and uniform constants for bounded planar data of mass bounded below.
+    All eight statements are conditional. Named inputs cover Zhu's four results, the classification results in Chapter 3 of Cercignani, Illner and Pulvirenti, smoothing of the gain by Bouchut and Desvillettes and fixed-speed velocity averaging by Golse, Lions, Perthame and Sentis. Three special forms are also derived from the single fixed-speed compactness input.
+    Theorems 2.5 and 2.10 concern a distinct particle limit. They are omitted, along with separate comparisons of Lemma 4.1, Corollary 8.5 and Proposition 10.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [Gemini, ChatGPT]
+      tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Mild solutions are bounded in weighted essential supremum on each [0,T] with T ≥ 0. Uniqueness is up to null sets at each nonnegative time. Only the two transverse coordinates are divided by the tube width and integrals use the mean per unit volume. The proof of the small-amplitude estimate uses only transverse periods for the planar limit. The comparison assumes fixed-speed velocity averaging and derives the varying-speed estimates.
+review:
+  status: machine-checked
+  reviewers: []
+alignment:
+  namespace: BoltzmannRelaxation
+  statements:
+    - source: "Theorem 2.1 in version 2"
+      lean: BoltzmannRelaxation.thm_A
+      module: RegistryChallenge
+      status: proved
+      note: "Fix p > 6, H₀ ≥ 0, positive mass and temperature and a mean velocity. All planar nonnegative measurable mild solutions bounded in ‖·‖ₚ on each [0,T] with T ≥ 0, with these moments, finite ‖f₀‖ₚ and initial relative entropy at most H₀, satisfy ‖f(t)‖ₚ ≤ C (1 + ‖f₀‖ₚ) for all t ≥ 0 with the same C. Assumes ZhuCollisionBoundZ2, ZhuGainLossZ4, ZhuCarlemanZ5, ZhuExpGrowthZ6."
+    - source: "Theorem 2.4 in version 2"
+      lean: BoltzmannRelaxation.thm_G
+      module: RegistryChallenge
+      status: proved
+      note: "For p > 6 take a nonnegative measurable planar mild solution bounded in ‖·‖ₚ on each [0,T] with T ≥ 0, with positive mass and temperature. If f₀ ≤ K₀ exp(−β₀|v|²) almost everywhere with K₀, β₀ > 0, then for some K > 0 and 0 < β ≤ β₀, at each t ≥ 0 one has f(t) ≤ K exp(−β|v|²) almost everywhere. Assumes ZhuCollisionBoundZ2, ZhuGainLossZ4, ZhuCarlemanZ5, ZhuExpGrowthZ6."
+    - source: "Theorem 2.2 in version 2"
+      lean: BoltzmannRelaxation.thm_B
+      module: RegistryChallenge
+      status: proved
+      note: "For p > 6 and fixed moments with positive mass and temperature, planar nonnegative measurable mild solutions bounded in ‖·‖ₚ on each [0,T] with T ≥ 0 with finite ‖f₀‖ₚ satisfy ‖f(t) − M‖ₚ ≤ C exp(−λt) for all t ≥ 0. The positive rate is fixed before the solution, the prefactor after it. Assumes the four results of Zhu, GLPSPlanar, BDGainCompactness, CIPChapter3 and GLPS3DL2."
+    - source: "Theorem 2.3 in version 2"
+      lean: BoltzmannRelaxation.thm_C
+      module: RegistryChallenge
+      status: proved
+      note: "Fix p > 6 and a nonnegative measurable planar mild solution bounded in ‖·‖ₚ on each [0,T] with T ≥ 0, with finite initial norm and positive mass and temperature. Nonnegative measurable data on 𝕋³ sufficiently close to its lifted initial datum in ‖·‖ₚ have a global mild solution. Uniqueness holds up to null sets at each t ≥ 0 among nonnegative measurable mild solutions bounded in ‖·‖ₚ on each [0,T] with T ≥ 0. The exponential rate in ‖·‖ₚ depends only on p and the new Maxwellian. Assumes the same eight results as Theorem 2.2."
+    - source: "Theorem 2.6 in version 2"
+      lean: BoltzmannRelaxation.PartII.thm_weak
+      module: RegistryChallenge
+      status: proved
+      note: "Fix p > 6, M > 0 and a nonnegative measurable datum on 𝕋³ of finite ‖·‖ₚ, positive mass and positive temperature. Assume a global nonnegative measurable mild solution bounded in ‖·‖ₚ on each [0,T] with T ≥ 0 converges to its Maxwellian in ‖·‖ₚ. Finitely many compactly supported continuous tests define a neighborhood in which nonnegative measurable data of positive mass with ‖h₀‖ₚ ≤ M have global mild solutions with a common exponential bound in that norm for all t ≥ 0. Uniqueness holds up to null sets at each t ≥ 0 among nonnegative measurable mild solutions bounded in ‖·‖ₚ on each [0,T] with T ≥ 0. Assumes ZhuGainLossZ4, ZhuCarlemanZ5, BDGainCompactness, GLPSLocalBounded, CIPChapter3 and GLPS3DL2."
+    - source: "Corollary 2.9 in version 2"
+      lean: BoltzmannRelaxation.PartII.cor_planar
+      module: RegistryChallenge
+      status: proved
+      note: "For p > 6, measurable nonnegative planar data with ‖f₀‖ₚ ≤ M and mass at least m₀, for M, m₀ > 0, admit global mild solutions with ‖f(t) − M_f‖ₚ ≤ C exp(−λt) for all t ≥ 0. Here M_f is the Maxwellian, and C, λ > 0 depend only on p, M and m₀. The same estimate holds for solutions with the lifted data on 𝕋³. Assumes the eight inputs of Theorem 2.2 and GLPSLocalBounded."
+    - source: "Theorem 2.8 in version 2"
+      lean: BoltzmannRelaxation.PartII.thm_small
+      module: RegistryChallenge
+      status: proved
+      note: "Fix p > 6 and κ ≥ 1. Nonnegative measurable data on 𝕋³ of positive mass and finite norm a = ‖h₀‖ₚ, with a sufficiently small and at most κ times the mass, give global mild solutions. Uniqueness holds up to null sets at each t ≥ 0 among nonnegative measurable mild solutions bounded in ‖·‖ₚ on each [0,T] with T ≥ 0. The distance to equilibrium in ‖·‖ₚ is at most C a exp(−r a t) at every t ≥ 0 with C, r > 0 depending only on p and κ. Assumes the eight inputs of Theorem 2.2 and GLPSLocalBounded."
+    - source: "Theorem 2.7 in version 2"
+      lean: BoltzmannRelaxation.PartII.thm_tube
+      module: RegistryChallenge
+      status: proved
+      note: "For p > 6, measurable nonnegative data with ‖h₀‖ₚ ≤ M and mean density at least m₀, where M, m₀ > 0, yield global mild solutions on square periodic tubes 𝕋 × (ε𝕋)² in normalized coordinates for 0 < ε ≤ ε₀. Uniqueness holds up to null sets at each t ≥ 0 among nonnegative measurable mild solutions bounded in ‖·‖ₚ on each [0,T] with T ≥ 0. The distance to equilibrium in ‖·‖ₚ is at most C exp(−λt) for t ≥ 0, with ε₀, C, λ > 0 depending only on p, M and m₀. Assumes the four results of Zhu, BDGainCompactness, CIPChapter3 and GLPSFixedMoments."
+acknowledgements: "The proofs use Lean, Mathlib and Lake Comparator. The proof guide gives the roles of the named mathematical inputs."
